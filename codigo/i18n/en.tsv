@@ -1,0 +1,591 @@
+Simule para ver a corrida|Simulate to watch the race
+digite para buscar|type to search
+Potencial da cavala|Uma potential
+do parente|of parent
+Parente|Parent
+Parentes|Parents
+Avó|Grandparent
+avó 1|grandparent 1
+avó 2|grandparent 2
+avó|grandparent
+Avós|Grandparents
+Cenário|Scenario
+Pista reta|Straight track
+Pista|Surface
+Terreno|Ground
+Humor|Mood
+Estratégia|Strategy
+Apt. distância|Distance apt.
+Apt. pista|Surface apt.
+Apt. estratégia|Strategy apt.
+Apt. estilo|Style apt.
+Adicionar skill à cavala|Add skill to Uma
+Adicionar skill|Add skill
++ Adicionar skill|+ Add skill
+Corrida a corrida|Race by race
+Corrida|Race
+Sua cavala|Your Uma
+Simular 100 corridas|Simulate 100 races
+Salvar em JSON|Save as JSON
+Importar JSON|Import JSON
+s vs anterior)|s vs previous)
+Sem dados de simulação:|No simulation data:
+Tempo médio|Average time
+Melhor tempo|Best time
+Pior tempo|Worst time
+Melhor|Best
+s, pior|s, worst
+s. Terminou com HP em|s. Finished with HP left in
+% das corridas.|% of races.
+Velocidade na primeira corrida (m/s ao longo da pista)|Speed in the first race (m/s along the track)
+Biblioteca|Library
+Adicionar dados|Add data
+Cavalas|Umas
+Não foi possível simular:|Could not simulate:
+Arquivo JSON inválido.|Invalid JSON file.
+sem foto|no photo
+Bônus de amizade|Friendship bonus
+Efeito de humor|Mood effect
+Eficácia de treino|Training effectiveness
+Vínculo inicial|Initial bond
+Prioridade de especialidade|Specialty priority
+Nível das dicas|Hint level
+Frequência de dicas|Hint frequency
+Bônus de corrida|Race bonus
+Bônus de fãs|Fan bonus
+Recuperação em eventos|Event recovery
+Eficácia em eventos|Event effectiveness
+Proteção contra falha|Failure protection
+Redução de custo de energia|Energy cost reduction
+Recuperação no treino de Wit com amizade|Wit friendship recovery
+Bônus de skill points|Skill point bonus
+Evoluída|Evolved
+Única|Unique
+Dourada|Gold
+Branca|White
+Distância|Distance
+Skill que ensina|Teaches skill
+Velocidade|Speed
+Aceleração|Acceleration
+Recuperação|Recovery
+Passiva|Passive
+">Detalhes|">Details
+Detalhes|Details
+Página anterior|Previous page
+Próxima página|Next page
+Páginas|Pages
+Página|Page
+Ir para<input|Go to<input
+Ir para|Go to
+Recuperação de HP|HP recovery
+Aumento de atributos|Stat increase
+Largada|Start
+Faixa e campo de visão|Lane and field of view
+Debuff nas rivais|Debuff on rivals
+Início da corrida|Early race
+Meio da corrida|Mid race
+Fase final|Late race
+Qualquer curva|Any corner
+Última curva (final corner)|Final corner
+Reta final|Final straight
+Reta oposta|Back straight
+Reta da largada|Opening straight
+Reta principal|Home straight
+Reta|Straight
+Subida|Uphill
+Descida|Downhill
+Duração|Duration
+Tipo de efeito (mostrar primeiro)|Effect type (show first)
+Quando ativa (mostrar primeiro)|Activation timing (show first)
+Status inicial (estrela base)|Initial stats (base star)
+Status iniciais|Initial stats
+Bônus de treino (%)|Training bonus (%)
+Bônus de treino|Training bonus
+Aptidão|Aptitude
+Aptidões|Aptitudes
+Efeito no limit break máximo|Effect at max limit break
+Duração base:|Base duration:
+Duração base (s)|Base duration (s)
+Padrão (por estrela)|Default (by stars)
+Padrão (por raridade)|Default (by rarity)
+Padrão (ordem do jogo)|Default (game order)
+Padrão (por fontes)|Default (by sources)
+Menor primeiro|Lowest first
+Maior primeiro|Highest first
+Ordenar por|Sort by
+Ordenar skills|Sort skills
+Ordenar|Sort
+resultados, página|results, page
+. Clique para ver os detalhes.|. Click to see details.
+Filtros|Filters
+Nada encontrado. Ajuste a busca ou os filtros.|Nothing found. Adjust the search or filters.
+Buscar nome, japonês ou skill|Search name, Japanese or skill
+NA (no Global)|NA (on Global)
+JP (só no Japão)|JP (Japan only)
+Limpar filtros|Clear filters
+Ver corrida|Watch race
+Ver o que a skill faz|See what the skill does
+Ver|Show
+Ver efeitos|View effects
+">Ver efeitos|">View effects
+Opção|Option
+Resultado final|Final result
+Resultado|Result
+Ainda não há dados de eventos deste item nas fontes usadas.|There is no event data for this item in the sources used yet.
+Sem dados|No data
+Nenhum|None
+Nenhuma|None
+Aumenta a eficácia do treino de amizade|Increases friendship training effectiveness
+Amplia o efeito do humor ao treinar junto|Boosts the mood effect when training together
+Aumenta os ganhos do treino feito junto|Increases gains from training together
+Aumenta o medidor de amizade no início da carreira|Raises the bond gauge at the start of the career
+Aparece mais vezes no treino da sua especialidade|Appears more often in its specialty training
+Aumenta o nível das dicas recebidas|Raises the level of hints received
+Aumenta a chance de receber dicas|Raises the chance of receiving hints
+Aumenta os status ganhos em corridas|Increases stats gained from races
+Aumenta os fãs ganhos em corridas|Increases fans gained from races
+Aumenta a energia recuperada nos eventos deste card|Increases energy recovered in this card's events
+Aumenta os status ganhos nos eventos deste card|Increases stats gained in this card's events
+Reduz a chance de falha no treino feito junto|Lowers failure chance when training together
+Reduz a energia gasta no treino feito junto|Lowers energy spent when training together
+Recupera mais energia no treino de Wit com amizade|Recovers more energy in friendship Wit training
+Aumenta os skill points ganhos no treino feito junto|Increases skill points from training together
+Aumenta o ganho de|Increases
+ao treinar junto|gain when training together
+Aumenta o|Increases
+no início da carreira|at the start of the career
+Efeito especial|Special effect
+A fonte não descreve este efeito|The source does not describe this effect
+Evolui de|Evolves from
+Evolui para|Evolves into
+Fontes nesta receita|Sources in this build
+Evolução de cenário, não pertence a uma cavala específica.|Scenario evolution, not tied to a specific Uma.
+Como age na corrida|How it works in the race
+Cavalas que têm esta skill|Umas with this skill
+Cards que dão esta skill|Cards that give this skill
+Detalhes da skill|Skill details
+Inatas|Innate
+Potencial (Lv 2 a 5)|Potential (Lv 2 to 5)
+Potencial (despertar)|Potential (awakening)
+Evoluídas|Evolved
+Versão herdada|Inherited version
+Eventos|Events
+Comuns a todas as cavalas|Shared by all Umas
+Objetivos|Goals
+Detalhes da cavala|Uma details
+(a partir do Lv|(from Lv
+, já somado nos efeitos abaixo)|, already included in the effects below)
+Efeito único|Unique effect
+Efeitos por limit break|Effects per limit break
+Efeitos|Effects
+Efeito|Effect
+Dicas de skills|Skill hints
+Dicas que o card ensina|Hints the card teaches
+Dicas|Hints
+Card de suporte|Support card
+Selecionado. Clique para remover.|Selected. Click to remove.
+Buscar skill|Search skill
+Buscar|Search
+Deixar vazio|Leave empty
+Escolher cavala|Choose Uma
+Escolher support card|Choose support card
+Escolher|Choose
+Trocar|Change
+Vazio|Empty
+Azul|Blue
+Rosa|Pink
+Verde (única)|Green (unique)
+Adicionar branca|Add white
+Só conta depois de escolher a avó ou ajustar uma spark.|Only counts after you pick the grandparent or adjust a spark.
+Sparks do parente|Parent sparks
+: sparks e avós|: sparks and grandparents
+>Comprar por|>Buy for
+skills. SP marcado:|skills. SP selected:
+Skills disponíveis|Available skills
+Aptidão final|Final aptitude
+Custo em SP|SP cost
+Nível da dica|Hint level
+Raridade|Rarity
+final" placeholder="|final" placeholder="
+Levar para a corrida|Take to race
+Limit break do card|Card limit break
+herança, depende de sorte|inheritance, depends on luck
+Skills na lista|Skills in the list
+Parente 1:|Parent 1:
+· Parente 2:|· Parent 2:
+Mesma personagem da cavala|Same character as your Uma
+Personagem já está no deck|Character already in the deck
+removido: não pode ser a mesma personagem da cavala.|removed: it cannot be the same character as your Uma.
+Card removido do deck:|Card removed from the deck:
+. Não é permitido card da própria cavala nem personagem repetida.|. Cards of your own Uma or repeated characters are not allowed.
+Mostrar a skill branca|Show the white skill
+Ocultar a skill branca e somar o custo|Hide the white skill and add its cost
+Mostrar a branca|Show white
+Ocultar a branca e somar o SP|Hide white and add its SP
+Voltar para a dourada|Back to gold
+Evoluir a skill|Evolve skill
+Evoluir|Evolve
+Diminuir nível de dica|Lower hint level
+Aumentar nível de dica|Raise hint level
+Única · já inclusa|Unique · already included
+">Sparks e avós|">Sparks and grandparents
+Estrelas|Stars
+% treino|% train.
+Voltar às aptidões iniciais|Reset aptitudes
+Nenhuma skill comprada. Clique no nome de uma skill para comprar.|No skill bought. Click a skill name to buy it.
+Escolha a cavala, um cenário, cards ou parentes para ver as skills.|Choose an Uma, a scenario, cards or parents to see the skills.
+Cavala|Uma
+Ponto de partida|Starting point
+">Disponíveis (|">Available (
+">Compradas (|">Bought (
+Salvar receita em JSON|Save build as JSON
+Todos os atributos|All stats
+quem tem a skill Sympathy|those with the Sympathy skill
+rivais no campo de visão|rivals in field of view
+as 4 primeiras colocadas|the top 4
+rivais à frente|rivals ahead
+rivais atrás|rivals behind
+companheiras de equipe|teammates
+rivais de um estilo específico|rivals of a specific style
+rivais ansiosas à frente|rushed rivals ahead
+rivais ansiosas atrás|rushed rivals behind
+rivais ansiosas de um estilo específico|rushed rivals of a specific style
+rivais que usam recuperação|rivals using recovery
+outras corredoras|other runners
+Drena|Drains
+Recupera|Recovers
+% do HP máximo|% of max HP
+Velocidade alvo (m/s)|Target speed (m/s)
+Velocidade alvo|Target speed
+Velocidade atual (m/s)|Current speed (m/s)
+Velocidade atual|Current speed
+m/s, com desaceleração natural|m/s, with natural deceleration
+Aceleração no Zenkai Spurt|Zenkai Spurt acceleration
+Aceleração (m/s²)|Acceleration (m/s²)
+Velocidade de troca de faixa|Lane change speed
+Muda de faixa (valor|Changes lane (value
+Campo de visão|Field of view
+Atraso na largada ×|Start delay ×
+Atraso na largada definido em|Start delay set to
+Chance de ansiedade (kakari)|Rushed (kakari) chance
+Duração da ansiedade (valor|Rushed duration (value
+Ativa|Activates
+skill(s) dourada(s) aleatória(s)|random gold skill(s)
+Duração desta e das próximas evoluídas ×|Duration of this and later evolved skills ×
+Ativa a skill Sympathy|Activates the Sympathy skill
+Muda o estilo para Runaway|Changes style to Runaway
+Efeito sem fórmula documentada (tipo|Effect with no documented formula (type
+, valor|, value
+Fase|Phase
+Ponto aleatório na fase|Random point in phase
+Primeira metade da fase|First half of phase
+Segunda metade da fase|Second half of phase
+Ponto aleatório na 1ª metade da fase|Random point in 1st half of phase
+Ponto aleatório na 2ª metade da fase|Random point in 2nd half of phase
+Ponto aleatório no 1º quarto da fase|Random point in 1st quarter of phase
+Posição|Position
+Posição no pelotão (% a partir da frente)|Position in the pack (% from the front)
+Percurso completado (%)|Course completed (%)
+Metros restantes|Meters remaining
+HP restante (%)|HP remaining (%)
+Curva número|Corner number
+Ponto aleatório na curva|Random point in corner
+Ponto aleatório em qualquer curva|Random point in any corner
+Ponto aleatório numa reta|Random point on a straight
+Ponto aleatório na reta final|Random point on the final straight
+Na última curva ou depois|On the final corner or later
+Ponto aleatório na última curva|Random point on the final corner
+Na reta final|On the final straight
+Ao entrar na reta final|On entering the final straight
+Em last spurt|During last spurt
+Ponto aleatório numa subida|Random point uphill
+Ponto aleatório numa descida|Random point downhill
+Estilo|Style
+Condição da pista|Ground condition
+Sentido da pista|Track direction
+Estação|Season
+Clima|Weather
+Hipódromo (código)|Racetrack (code)
+Distância do percurso (m)|Course distance (m)
+Distância múltipla de 400 m|Distance is a multiple of 400 m
+Disputando ultrapassagem|Competing to overtake
+Mudança de posição (negativo = ultrapassou)|Position change (negative = overtook)
+Ultrapassagens depois do meio da corrida|Overtakes after mid race
+Ultrapassagens após a última curva|Overtakes after the final corner
+Ultrapassagens no meio da corrida|Overtakes during mid race
+Distância para a da frente (corpos)|Gap to the one ahead (lengths)
+Distância para a de trás (corpos)|Gap to the one behind (lengths)
+Metros atrás da líder|Meters behind the leader
+Posição relativa entre líder e última (%)|Relative position between leader and last (%)
+Corredoras por perto|Runners nearby
+Bloqueada pela frente|Blocked in front
+Segundos bloqueada pela frente|Seconds blocked in front
+Segundos bloqueada pelos lados|Seconds blocked on the sides
+Cercada|Surrounded
+Há alguém por dentro atrás|Someone inside behind
+Vezes que ficou ansiosa|Times rushed
+Ansiosa agora|Rushed now
+Largou mal|Late start
+Popularidade|Popularity
+Número da baia|Gate number
+Motivação|Motivation
+Grau da corrida (código)|Race grade (code)
+Segundos de corrida|Race seconds
+Skills já ativadas|Skills already activated
+Recuperações já ativadas|Recoveries already activated
+Skills ativadas no início|Skills activated early
+Skills ativadas no meio|Skills activated mid race
+Skills ativadas na fase final|Skills activated late
+Alguma skill ativa|Any skill active
+Já usou a skill|Has used the skill
+Mudando de faixa|Changing lane
+Faixa|Range
+Sempre|Always
+Corredoras com o mesmo estilo|Runners with the same style
+Corredoras com a mesma skill|Runners with the same skill
+início|early
+último arranque|last spurt
+média|medium
+verão|summer
+primavera (sakura)|spring (sakura)
+diferente de|not
+Não:|Not:
+Sem dados de fórmula na fonte para esta skill.|The source has no formula data for this skill.
+Variação|Variant
+Antes precisa:|Requires first:
+a corrida inteira|the whole race
+instantâneo|instant
+s × distância ÷ 1000 (em 2000 m:|s × distance ÷ 1000 (at 2000 m:
+Recarga:|Cooldown:
+s × distância ÷ 1000|s × distance ÷ 1000
+pré:|pre:
+Ativa quando:|Activates when:
+Efeito:|Effect:
+Duração:|Duration:
+sempre|always
+HP máximo = distância + 0,8 × coeficiente do estilo × Stamina (Front 0,95; Pace 0,89; Late 1; End 0,995).|Max HP = distance + 0.8 × style coefficient × Stamina (Front 0.95; Pace 0.89; Late 1; End 0.995).
+Ativação garantida (sem teste de Wit).|Guaranteed activation (no Wit check).
+Chance de poder ativar: máx(100 − 9000 ÷ Wit; 20)%. Com 600 de Wit: 85%.|Chance of being able to activate: max(100 − 9000 ÷ Wit, 20)%. With 600 Wit: 85%.
+Sem descrição na fonte.|No description in the source.
+Skill única|Unique skill
+Skills inatas|Innate skills
+· efeitos no Lv|· effects at Lv
+(limit break máximo)|(max limit break)
+Skills de eventos|Event skills
+Copiar a cavala 1|Copy Uma 1
+Remover efeito|Remove effect
+Remover|Remove
+">Usar o Dream Uma atual|">Use current Dream Uma
+Carregar JSON|Load JSON
+Cavala 2|Uma 2
++ Comparar com outra|+ Compare with another
+">Cavala 1|">Uma 1
+Sol|Sunny
+Nublado|Cloudy
+Chuva|Rain
+Neve|Snow
+Algo mudou desde a última simulação. Simule de novo para atualizar.|Something changed since the last simulation. Simulate again to update.
+Hipódromo|Racetrack
+Semente|Seed
+Sortear outra semente|Roll another seed
+>Teste de Wit nas skills|>Wit check on skills
+Só afeta o estilo Front: considera que há outra Front por perto no início|Only affects Front style: assumes another Front runner is nearby at the start
+Simular|Simulate
+Início|Early
+Meio|Mid
+Final|Late
+Curva|Corner
+Percurso, velocidade e ativação das skills|Course, speed and skill activations
+Monte a cavala, escolha a corrida e clique em Simular|Build your Uma, choose the race and click Simulate
+corridas. Para comparar, abra a segunda cavala.|races. To compare, open the second Uma.
+Comparação|Comparison
+Resumo|Summary
+Ativação das skills|Skill activations
+Corpos por skill|Lengths per skill
+Velocidade máxima média|Average top speed
+HP restante médio|Average HP left
+HP zerou antes do fim|HP ran out before the end
+Last spurt completo|Full last spurt
+Ficou ansiosa (kakari)|Got rushed (kakari)
+m/s por|m/s for
+não começou|did not start
+não se aplica|not applicable
+Skills ativadas por corrida|Skills activated per race
+Empate na média|Tie on average
+chega em média|finishes on average
+à frente por|ahead by
+à frente|ahead
+, empates|, ties
+. Vitórias: cavala 1|. Wins: Uma 1
+, cavala 2|, Uma 2
+não ativou nesta corrida|did not activate in this race
+não ativou|did not activate
+O motor não simula:|The engine does not simulate:
+Ativou|Activated
+Posição média|Average position
+Duração média|Average duration
+">Tempo|">Time
+">Ativações|">Activations
+Na frente|Ahead
+Calculando cavala|Calculating Uma
+Recalcular|Recalculate
+Calcular|Calculate
+>Mais corpos por SP|>Most lengths per SP
+>Mais corpos|>Most lengths
+corpos por skill|lengths per skill
+Cada skill é testada nas mesmas|Each skill is tested on the same
+corridas, com e sem ela. 1 corpo = 2,5 m. Positivo quer dizer que ela faz chegar na frente. Skill de recuperação fica em 0 quando a cavala já termina com HP de sobra.|races, with and without it. 1 length = 2.5 m. Positive means it gets you ahead. A recovery skill stays at 0 when the Uma already finishes with HP to spare.
+única|unique
+Corpos (média)|Lengths (average)
+Pior / melhor|Worst / best
+Corpos por 100 SP|Lengths per 100 SP
+o que cada skill equipada rende|what each equipped skill gains
+o que renderia comprar (lista do Dream Uma)|what buying would gain (Dream Uma list)
+Nada encontrado|Nothing found
+‹ Anterior|‹ Previous
+Próxima ›|Next ›
+O Dream Uma ainda não tem uma cavala escolhida.|Dream Uma has no Uma selected yet.
+Chegada|Finish
+s · faltam|s · remaining
+lado a lado|side by side
+Sentido horário (direita)|Clockwise (right)
+Sentido anti-horário (esquerda)|Counter-clockwise (left)
+❚❚ Pausar|❚❚ Pause
+↻ Repetir|↻ Replay
+▶ Correr|▶ Run
+Momento da corrida|Race moment
+Skills desta corrida|Skills in this race
+· o percurso repete trechos: cada lado mostra a passagem atual|· the course repeats sections: each side shows the current pass
+Hipódromo com a posição das cavalas|Racetrack with the Umas' positions
+. Borda de dentro:|. Inner edge:
+. Borda de fora:|. Outer edge:
+. Desenho em esquema, não é o mapa real.|. Schematic drawing, not the real map.
+Trecho final|Final section
+ª vez)| pass)
+. Chance calculada em|. Chance calculated over
+corridas. Toque numa skill para ver na pista onde ela pode ativar.|races. Tap a skill to see on the track where it can activate.
+Nenhuma skill equipada.|No skill equipped.
+100% no simulador|100% in simulator
+Garantida|Guaranteed
+menos de 1%|less than 1%
+% de chance neste trecho|% chance in this section
+% de chance|% chance
+sem cálculo|no estimate
+calculando…|calculating…
+Não ativou em nenhuma das corridas.|Did not activate in any race.
+Passa antes pelo teste de Wit:|Must first pass the Wit check:
+% com|% with
+de Wit.|Wit.
+Depende da posição ou das rivais: o simulador supõe ou sorteia essa parte, então na corrida real a chance tende a ser menor.|Depends on position or rivals: the simulator assumes or randomizes that part, so the real chance tends to be lower.
+* depende da posição ou das outras corredoras.|* depends on position or other runners.
+Carregando seus dados…|Loading your data…
+Speed (+pontos)|Speed (+points)
+Stamina (+pontos)|Stamina (+points)
+Power (+pontos)|Power (+points)
+Guts (+pontos)|Guts (+points)
+Wit (+pontos)|Wit (+points)
+Ponto aleatório de uma curva|Random point in a corner
+Ponto aleatório de uma reta|Random point on a straight
+Na curva final|On the final corner
+No começo do meio da corrida|At the start of mid race
+Ponto aleatório do meio|Random point in mid race
+Ponto aleatório da fase final|Random point in late race
+No last spurt|During last spurt
+Na metade da prova|Halfway through
+Na largada|At the start
+Outra (escrever a condição)|Other (write the condition)
+Evento:|Event:
+Evento|Event
+Dica:|Hint:
+sem detalhes|no details
+Os dados ficam salvos neste navegador. Baixe uma cópia de vez em quando.|Data is saved in this browser. Download a copy now and then.
+Salvo na sua conta: aparece em qualquer aparelho que abrir esta página.|Saved to your account: available on any device that opens this page.
+Não consegui ler os dados salvos. Recarregue a página.|Could not read the saved data. Reload the page.
+Salvamento na conta indisponível aqui: os dados ficam só neste navegador.|Account saving is unavailable here: data stays in this browser only.
+Não consegui carregar os dados salvos.|Could not load the saved data.
+o navegador não deixou salvar|the browser did not allow saving
+" placeholder="Digite o nome e escolha">|" placeholder="Type the name and pick">
+Nome da personagem|Character name
+Título da roupa|Outfit title
+Nome em japonês (opcional)|Japanese name (optional)
+Está no Global|Available on Global
+Estrela base|Base star
+Skill única (nome)|Unique skill (name)
+Linhas 4★ e 5★ em branco repetem a estrela base.|Blank 4★ and 5★ rows repeat the base star.
+Se a única ainda não existe, cadastre primeiro na aba Skill.|If the unique skill does not exist yet, add it first in the Skill tab.
+Objetivos da carreira (um por linha)|Career goals (one per line)
+Título do card|Card title
+Tipo|Type
+no Lv|at Lv
+Skills ganhas em eventos|Skills gained from events
++ Adicionar efeito|+ Add effect
+Coluna em branco repete o valor anterior.|A blank column repeats the previous value.
+Nome da skill|Skill name
+Usar o ícone da skill|Use the icon of skill
+Quando ativa|When it activates
+Precisa passar no teste de Wit|Requires a Wit check
+Condição (formato do jogo)|Condition (game format)
+Pré-condição (opcional)|Precondition (optional)
+Valor|Value
+Descrição|Description
+Ex.: velocidade 0,15 · aceleração 0,2 · recuperação 1,5 (%). Status passivo vale a prova toda.|E.g.: speed 0.15 · acceleration 0.2 · recovery 1.5 (%). Passive stats last the whole race.
+Só o dono desta página pode adicionar dados.|Only the owner of this page can add data.
+Editar|Edit
+">Editar|">Edit
+Nova|New
+Começar copiando (opcional)|Start from a copy (optional)
+Escolha um existente para preencher os campos|Pick an existing one to fill the fields
+Foto escolhida|Chosen photo
+Ícone próprio (opcional)|Custom icon (optional)
+Tirar foto|Remove photo
+Foto|Photo
+Eventos (um por linha: Nome|Events (one per line: Name
+opção 1|option 1
+opção 2)|option 2)
+Confirmar|Confirm
+Excluir|Delete
+Nada cadastrado ainda. O que você salvar aparece na Biblioteca, no Dream Uma e na Corrida.|Nothing added yet. What you save shows up in Library, Dream Uma and Race.
+Salvar|Save
+Limpar|Clear
+Meus itens (|My items (
+Cópia dos dados|Data backup
+Baixar meus-dados.json|Download meus-dados.json
+Importar arquivo|Import file
+Preencha o nome.|Fill in the name.
+Preencha o título da roupa.|Fill in the outfit title.
+Preencha os cinco status de|Fill in the five stats for
+Já existe uma cavala com esse nome e título.|An Uma with this name and title already exists.
+Não achei a skill única. Cadastre-a na aba Skill ou escolha uma da lista.|Unique skill not found. Add it in the Skill tab or pick one from the list.
+Preencha pelo menos um efeito.|Fill in at least one effect.
+Preencha o valor de pelo menos um efeito.|Fill in the value of at least one effect.
+Já existe uma skill com esse nome.|A skill with this name already exists.
+Escreva a condição.|Write the condition.
+Escolha o ícone a partir de uma skill da lista.|Pick the icon from a skill in the list.
+O simulador não reconhece essa condição. Confira os nomes e valores no formato do jogo.|The simulator does not recognize this condition. Check the names and values in the game format.
+. Já está disponível no site.|. It is now available on the site.
+Não foi possível salvar:|Could not save:
+imagem inválida|invalid image
+Não consegui ler essa imagem.|Could not read this image.
+itens importados.|items imported.
+Arquivo inválido: use um meus-dados.json baixado aqui.|Invalid file: use a meus-dados.json downloaded here.
+Item excluído.|Item deleted.
+Não foi possível excluir:|Could not delete:
+Voltar|Back
+Fechar|Close
+(cavala|(Uma
+">meio</b>|">mid</b>
+">final</b>|">late</b>
+">subida</b> e <b|">uphill</b> and <b
+">descida</b>|">downhill</b>
+
+Afinidade deste parente:|This parent's affinity:
+(com a cavala|(with the Uma
+, avó 1|, grandparent 1
+, avó 2|, grandparent 2
+Igual à cavala: não soma afinidade|Same as the Uma: adds no affinity
+Avó igual à cavala não soma afinidade.|A grandparent equal to the Uma adds no affinity.
+Sem dados de afinidade:|No affinity data:
+Sem o bônus de vitórias em G1.|G1 win bonus not included.
+Escolha a cavala e os parentes.|Choose the Uma and the parents.
+· entre eles:|· between them:
+Afinidade|Affinity

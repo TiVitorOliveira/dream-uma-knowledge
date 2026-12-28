@@ -1,0 +1,89 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Dream Uma</title>
+<meta name="claude:search" content="Simulador de Uma Musume Pretty Derby em português e inglês: biblioteca de cavalas, support cards e skills, planejador de carreira Dream Uma e simulador de corridas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f3f8f4;--card:#fff;--ink:#163025;--line:#cfe0d4;--turf:#18794e;--pink:#c92a6b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d17;--card:#172b21;--ink:#e4f2e9;--line:#2d4a3a;--turf:#4cc38a;--pink:#ff7aab;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d17;--card:#172b21;--ink:#e4f2e9;--line:#2d4a3a;--turf:#4cc38a;--pink:#ff7aab;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px 'M PLUS Rounded 1c',sans-serif}
+main,header{max-width:1100px;margin:auto;padding:12px}header{border-bottom:6px double var(--turf)}h1{margin:0;color:var(--turf)}h3{margin:14px 0 6px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+button{cursor:pointer}button.on{background:var(--turf);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:end}label{display:grid;font-size:12px}input[type=number]{width:90px}
+.scroll{overflow:auto;max-height:60vh}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.pink{color:var(--pink)}canvas{width:100%;background:var(--card);border-radius:6px}</style></head><body>
+<header><h1>Dream Uma</h1><div class="row" id="nav"></div></header><main id="m"></main>
+<datalist id="dU"></datalist><datalist id="dC"></datalist><datalist id="dS"></datalist>
+<script>const D=/*DATA*/;</script><script>/*ENGINE*/</script><script>
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const ST=['Speed','Stamina','Power','Guts','Wit'],APT=['Turf','Dirt','Sprint','Mile','Medium','Long','Front','Pace','Late','End'],LV='GFEDCBAS',SCE=['URA Finale','Unity Cup (Aoharu)','Grand Live','Trackblazer (MANT)','Grand Masters',"L'Arc",'U.A.F.','Great Food Festival','Mecha'];
+const sn=i=>D.S[i]?.[0]||'#'+i,un=u=>`${u[1]} [${u[2]}]`,opt=(a,v)=>a.map(([k,t])=>`<option value="${k}"${k==v?' selected':''}>${esc(t)}</option>`).join('');
+const find={U:new Map(D.U.map(u=>[un(u),u])),C:new Map(D.C.map(c=>[`${c[1]} #${c[0]}`,c])),S:new Map(Object.entries(D.S).map(([i,s])=>[`${s[0]} #${i}`,+i]))};
+for(const k in find)$('#d'+k).innerHTML=[...find[k].keys()].map(n=>`<option value="${esc(n)}">`).join('');
+const sel=(id,lab,opts,v)=>`<label>${lab}<select data-k="${id}">${opt(opts,v)}</select></label>`,num=(id,lab,v)=>`<label>${lab}<input type="number" data-k="${id}" value="${v}"></label>`,pick=(id,lab,list,v='')=>`<label>${lab}<input list="${list}" data-k="${id}" value="${esc(v)}" placeholder="digite para buscar"></label>`;
+const gpar=()=>({uma:'',blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[]});
+const par=()=>({blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[],gp:[gpar(),gpar()]});
+let plan={uma:'',sce:-1,cards:['','','','','',''],parents:[par(),par()],buy:{},hint:{},lb:[4,4,4,4,4,4],final:['','','','',''],finalApt:[],inc:{par:true,sce:true,sup:true},merge:{},up:{}},
+race={name:'',stats:[1000,800,800,400,600],strategy:'Senkou',dist:'A',surf:'A',style:'A',mood:2,ground:1,skills:[]},tab='lib',lib='U',q='',glob=false,last,prev;
+const get=k=>k.split('.').reduce((o,x)=>o[x],{plan,race}),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],{plan,race})[l]=v};
+
+function libRows(){const m=q.toLowerCase(),f=(a,g,t)=>a.filter(x=>(!glob||x[g])&&t(x).toLowerCase().includes(m)),gl=v=>v?'Sim':'<span class="pink">Não</span>';
+let h,r;if(lib=='U'){h=['Cavala',...ST,'Global'];r=f(D.U,3,un).map(u=>[esc(un(u)),...u[4],gl(u[3])])}
+else if(lib=='C'){h=['Card','Tipo','Skills de dica','Global'];r=f(D.C,4,c=>c[1]+c[3]+c[5].map(sn)).map(c=>[esc(c[1]),c[3],esc(c[5].map(sn).join(', ')),gl(c[4])])}
+else{h=['Skill','Japonês','Custo SP','Global'];r=f(Object.values(D.S),3,s=>s[0]+s[4]).map(s=>[esc(s[0]),esc(s[4]),s[1],gl(s[3])])}
+$('#list').innerHTML=`<p>${r.length} resultados${r.length>100?', mostrando 100 (refine a busca)':''}</p><div class="scroll"><table><tr>${h.map(x=>'<th>'+x).join('')}</tr>${r.slice(0,100).map(x=>'<tr>'+x.map(y=>'<td>'+y).join('')).join('')}</table></div>`}
+
+function calc(){const u=find.U.get(plan.uma),cards=plan.cards.map(c=>find.C.get(c)).filter(Boolean),stats=u?[...(u[15][plan.star]||u[15][Object.keys(u[15]).sort()[0]])]:[0,0,0,0,0],apt=u?u[6].flat().map(x=>LV.indexOf(x)):Array(10).fill(0),H={},pk={};
+const add=(id,src,lv=0)=>{if(!D.S[id])return;const h=H[id]||(H[id]={src:[],lv:0});h.src.push(src);h.lv=Math.min(5,h.lv+lv)};
+plan.cards.forEach((v,n)=>{const c=find.C.get(v);if(!c||plan.inc?.sup===false)return;const at=cardLv(c,n),fxv=k=>c[9][k]?.[at]||0;['speed','stamina','power','guts','wisdom'].forEach((k,i)=>stats[i]+=fxv('initial_'+k));c[5].forEach(i=>add(i,'Dica: '+c[1],1+fxv('hint_levels')));for(const i in D.S)if(D.S[i][5].includes(c[0]))add(i,'Evento: '+c[1])});
+u?.[7].forEach(i=>add(i,'Potencial da cavala'));
+const inc=plan.inc||{},par_=inc.par!==false,add2=(...x)=>{if(par_)add(...x)};
+plan.parents.forEach((p,n)=>{const P='Parente '+(n+1);stats[p.blue]+=[5,12,21][p.bs-1];pk[p.pink]=(pk[p.pink]||0)+ +p.ps;const g=find.S.get(p.green);if(g)add2(D.S[g][8]||g,P+' (verde '+p.gs+'★)',1);p.white.forEach(w=>add2(w.id,`${P} (branca ${w.s}★)`,1))});
+plan.parents.forEach((p,n)=>(p.gp||(p.gp=[gpar(),gpar()])).forEach((g,m)=>{if(!g.uma&&!g.on)return;const P=`Avó ${m+1} do parente ${n+1}`;stats[g.blue]+=[5,12,21][g.bs-1];pk[g.pink]=(pk[g.pink]||0)+ +g.ps;const gs=find.S.get(g.green);if(gs)add2(D.S[gs][8]||gs,P+' (verde '+g.gs+'★)',1);g.white.forEach(w=>add2(w.id,`${P} (branca ${w.s}★)`,1))}));
+if(inc.sce!==false)for(const i in D.S)if(D.S[i][6].includes(+plan.sce+1))add(i,'Cenário',H[i]?1:0);
+for(const k in pk)apt[k]=Math.max(apt[k],Math.min(6,apt[k]+1+Math.floor((pk[k]-1)/3)));
+const lv=i=>plan.hint?.[i]??H[i]?.lv??0,cost=i=>Math.floor(D.S[i][1]*(100-[0,10,20,30,35,40][lv(i)])/100);
+return{u,cards,stats,apt,H,lv,cost,total:Object.keys(plan.buy).filter(i=>H[i]).reduce((a,i)=>a+cost(i),0)}}
+
+function campaign(){const c=calc(),ids=Object.keys(c.H).sort((a,b)=>c.H[b].src.length-c.H[a].src.length);
+return`<div class="row">${pick('plan.uma','Cavala','dU',plan.uma)}${sel('plan.sce','Cenário',SCE.map((s,i)=>[i,s]),plan.sce)}</div>
+<h3>Support cards</h3><div class="row">${plan.cards.map((v,i)=>pick('plan.cards.'+i,'Card '+(i+1),'dC',v)).join('')}</div>
+<div class="cols">${plan.parents.map((p,n)=>{const k=`plan.parents.${n}.`,s=[1,2,3].map(x=>[x,x+'★']);return`<div><h3>Parente ${n+1}</h3><div class="row">${sel(k+'blue','Azul',ST.map((x,i)=>[i,x]),p.blue)}${sel(k+'bs','★',s,p.bs)}${sel(k+'pink','Rosa',APT.map((x,i)=>[i,x]),p.pink)}${sel(k+'ps','★',s,p.ps)}${pick(k+'green','Verde (única)','dS',p.green)}${sel(k+'gs','★',s,p.gs)}<label>Adicionar branca<input list="dS" data-white="${n}"></label></div>${p.white.map((w,i)=>`<button data-rm="${n}.${i}">${esc(sn(w.id))} ✕</button> `).join('')}</div>`}).join('')}</div>
+<h3>Ponto de partida</h3><p>${ST.map((s,i)=>`${s} <b>${c.stats[i]}</b> (+${c.u?.[5][i]||0}%)`).join(' | ')}<br>${APT.map((a,i)=>a+' '+LV[c.apt[i]]).join(' | ')}</p>
+<p>Azuis e card stats entram direto; rosas consideram as estrelas somadas na herança inicial. Brancas, verdes, dicas e eventos dependem de sorte.</p>
+<h3>Skills possíveis (${ids.length}). SP das compradas: <span class="pink">${c.total}</span></h3><div class="scroll"><table><tr><th>Comprar<th>Skill<th>Fontes<th>Nível<th>Custo<th>Global${ids.map(i=>{const h=c.H[i];return`<tr><td><input type="checkbox" data-buy="${i}" ${plan.buy[i]?'checked':''}><td>${esc(sn(i))}<td><details><summary>${h.src.length} fonte(s)</summary>${h.src.map(esc).join('<br>')}</details><td>${h.lv}<td>${c.cost(i)}<td>${D.S[i][3]?'Sim':'Não'}`}).join('')}</table></div>
+<div class="row"><button data-act="export">Salvar receita em JSON</button><button data-act="send">Levar para a corrida</button></div>`}
+
+function send(c){syncAll();c=calc();const s=[...Object.keys(plan.buy).filter(i=>c.H[i]).map(Number)];for(const g of s.filter(i=>tier(i)==1)){for(const w of whitesOf(c,g)){const n=s.indexOf(+w);if(n>=0)s.splice(n,1)}const e=upOf(c,g);if(e)s[s.indexOf(g)]=+e}race.uma=plan.uma;race.uniq=+uniqueOf(c)||null;race.stats=race.stats.map((v,i)=>+plan.final?.[i]||c.stats[i]||v);if(c.u){const own=uniqueOf(c);if(own)s.push(+own);}if(c.u||plan.finalApt?.some(Boolean)){race.apt=finalApt(c);const s=race.apt.slice(6).map(x=>LV.indexOf(x)),cur=STRAT.indexOf(race.strategy);if(s[cur]<Math.max(...s))race.strategy=STRAT[s.indexOf(Math.max(...s))];applyApt()}
+race.skills=[...new Set(s)];tab='race';render()}
+
+function raceView(){const L=[...LV].reverse().map(x=>[x,x]);return`<div class="cols"><div><h3>Corrida</h3>${sel('race.name','Pista',D.R.map((r,i)=>[i,`${r[0]} (${r[2]} ${r[3]}m ${r[4]==1?'turf':'dirt'})`]),race.name||0)}
+<div class="row">${sel('race.ground','Terreno',[[1,'Firm'],[2,'Good'],[3,'Soft'],[4,'Heavy']],race.ground)}${sel('race.mood','Humor',[[2,'Great'],[1,'Good'],[0,'Normal'],[-1,'Bad'],[-2,'Awful']],race.mood)}</div></div>
+<div><h3>Sua cavala</h3><div class="row">${ST.map((s,i)=>num('race.stats.'+i,s,race.stats[i])).join('')}</div><div class="row">${sel('race.strategy','Estratégia',[['Nige','Front'],['Senkou','Pace'],['Sasi','Late'],['Oikomi','End']],race.strategy)}${sel('race.dist','Apt. distância',L,race.dist)}${sel('race.surf','Apt. pista',L,race.surf)}${sel('race.style','Apt. estratégia',L,race.style)}</div>
+${pick('addskill','Adicionar skill','dS')}<p>${race.skills.map((i,n)=>`<button data-del="${n}">${esc(sn(i))} ✕</button> `).join('')}</p></div></div>
+<div class="row"><button class="on" data-act="run">Simular 100 corridas</button><button data-act="export">Salvar em JSON</button><label>Importar JSON<input type="file" accept=".json" id="imp"></label></div><div id="out"></div>`}
+
+function run(){const r=D.R[race.name||0],used={},miss=[];let b=new UMA.RaceSolverBuilder(100).seed(2026).course(r[1]).ground(+race.ground).mood(+race.mood).season(r[5]||1).numUmas(r[6]).horse({speed:+race.stats[0],stamina:+race.stats[1],power:+race.stats[2],guts:+race.stats[3],wisdom:+race.stats[4],strategy:race.strategy,distanceAptitude:race.dist,surfaceAptitude:race.surf,strategyAptitude:race.style}).useDefaultPacer();
+race.skills.forEach(i=>{try{const t=b.fork();t.addSkill(''+i);t.build().next();b.addSkill(''+i)}catch(e){miss.push(sn(i))}});
+let seen;b.onSkillActivate((s,id)=>{seen.add(id)});const T=[];let ok=0,trace;const g=b.build();
+for(let n=0;n<100;n++){seen=new Set();const s=g.next().value,tr=[];let k=0;while(s.pos<s.course.distance&&k<9000){s.step(1/15);if(!n&&!(k%8))tr.push([s.pos,s.currentSpeed]);k++}T.push(s.accumulatetime.t*1.18);if(s.hp.hasRemainingHp())ok++;seen.forEach(i=>used[i]=(used[i]||0)+1);if(!n)trace=tr}
+T.sort((a,b)=>a-b);const avg=T.reduce((a,b)=>a+b)/100;prev=last?.name===(race.name||0)?last:null;last={name:race.name||0,avg,ok};
+$('#out').innerHTML=`<h3>Tempo médio ${avg.toFixed(3)}s ${prev?`<span class="pink">(${(avg-prev.avg>0?'+':'')+(avg-prev.avg).toFixed(3)}s vs anterior)</span>`:''}</h3><p>Melhor ${T[0].toFixed(3)}s, pior ${T[99].toFixed(3)}s. Terminou com HP em ${ok}% das corridas.</p><p>${race.skills.map(i=>`${esc(sn(i))}: ${used[i]||0}%`).join('<br>')}</p>${miss.length?`<p class="pink">Sem dados de simulação: ${esc(miss.join(', '))}</p>`:''}<p>Velocidade na primeira corrida (m/s ao longo da pista)</p><canvas id="cv" width="1000" height="220"></canvas>`;
+const x=$('#cv').getContext('2d'),d=r[3];x.strokeStyle='#18794e';x.fillStyle='#888';x.lineWidth=3;x.beginPath();trace.forEach(([p,v],i)=>x[i?'lineTo':'moveTo'](p/d*1000,200-(v-14)*17));x.stroke();x.font='16px sans-serif';for(let v=16;v<=24;v+=4)x.fillText(v,4,200-(v-14)*17);x.fillText('0m',4,218);x.fillText(d+'m',940,218)}
+
+async function save(){const c=calc(),data=JSON.stringify(tab=='race'?{race}:{plan,race,resumo:{spTotal:c.total,skills:Object.keys(plan.buy).filter(i=>c.H[i]).map(i=>({nome:sn(i),nivelDica:c.lv(i),custoSP:c.cost(i)}))}},null,2),filename='dream-uma.json';
+try{if(window.showSaveFilePicker){const w=await(await showSaveFilePicker({suggestedName:filename})).createWritable();await w.write(data);return w.close()}}catch(e){if(e.name=='AbortError')return}
+try{const dl=window.claude&&await claude.use('downloads');if(dl)return await dl.save({filename,data})}catch(e){return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
+
+function render(){$('#nav').innerHTML=[['lib','Biblioteca'],['camp','Dream Uma'],['race','Corrida'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
+if(tab=='lib'){$('#m').innerHTML=`<div class="row">${[['U','Cavalas'],['C','Support cards'],['S','Skills']].map(([k,t])=>`<button data-lib="${k}" class="${lib==k?'on':''}">${t}</button>`).join('')}<input id="q" placeholder="Buscar" value="${esc(q)}"><button data-act="glob" class="${glob?'on':''}">Só no Global</button></div><div id="list"></div>`;libRows()}
+else $('#m').innerHTML=tab=='add'?addView():tab=='camp'?campaign():raceView()}
+const keep=()=>{const y=scrollY,s=$('.scroll')?.scrollTop;render();scrollTo(0,y);if($('.scroll'))$('.scroll').scrollTop=s};
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.tab){tab=d.tab;render()}else if(d.lib){lib=d.lib;render()}else if(d.rm){const[n,i]=d.rm.split('.');plan.parents[n].white.splice(i,1);keep()}else if(d.del){race.skills.splice(d.del,1);keep()}else if(d.act=='glob'){glob=!glob;render()}else if(d.act=='export')save();else if(d.act=='send')send(calc());else if(d.act=='run'){try{run()}catch(x){$('#out').textContent='Não foi possível simular: '+x.message}}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;libRows()}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;if(t.id=='imp'){try{const j=JSON.parse(await t.files[0].text());Object.assign(plan,j.plan);Object.assign(race,j.race);if(j.resumo)send(calc());else keep()}catch(x){$('#out').textContent='Arquivo JSON inválido.'}}
+else if(d.buy){t.checked?plan.buy[d.buy]=1:delete plan.buy[d.buy];keep()}else if(d.white){const id=find.S.get(t.value);if(id){plan.parents[d.white].white.push({id,s:2});keep()}}
+else if(d.k=='addskill'){const id=find.S.get(t.value);if(id){race.skills.push(id);keep()}}else if(d.k){set(d.k,t.value);keep()}});
+render();
+</script></body></html>

@@ -1,1 +1,19 @@
-# dream-uma-knowledge
+# DREAM UMA KNOWLEDGE
+
+Planejador de carreira e simulador de corridas de Uma Musume Pretty Derby. Projeto de fã, não oficial e sem fins lucrativos.
+
+## Como usar
+Baixe o repositório e abra `dream-uma.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
+
+## Licença
+- **Código do Dream Uma:** GPL-3.0-or-later (arquivo `LICENSE`).
+- **Motor de corrida:** uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-or-later, modificado em 2026.
+
+A licença **não** cobre o que é de terceiros:
+- Uma Musume Pretty Derby, personagens, artes e dados do jogo: © Cygames, Inc.
+- Dados: UmaTools (daftuyda), GPL-3.0; origem em GameTora e GameWith.
+- Afinidade: GameTora, sem licença declarada.
+- Imagens: umamusumedb (MIT vale para o repositório, não para as artes).
+
+Créditos completos em `LEIA-ME.txt`. Antes de tornar o repositório público, leia as
+[regras da Cygames para obras de fãs](https://umamusume.com/fan-createdguide/).

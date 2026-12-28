@@ -1,0 +1,37 @@
+﻿DREAM UMA
+
+COMO USAR
+Extraia o zip e abra dream-uma.html no navegador (Chrome, Edge ou Firefox).
+Ele funciona sozinho e sem internet: fotos, dados e simulador estão dentro dele.
+Sem internet, só a fonte das letras muda.
+
+ADICIONAR DADOS
+A aba "Adicionar dados" cadastra cavalas, support cards e skills. Aberto do seu
+computador, o que você salvar fica no navegador: use "Baixar meus-dados.json" para
+guardar uma cópia. Para embutir os dados no próprio dream-uma.html, coloque o
+meus-dados.json dentro de codigo/ e rode o montar.py.
+
+PASTAS
+fotos/   imagens originais separadas: cavalas, support cards e ícones de skill.
+         indice.csv liga cada arquivo ao nome.
+codigo/  fontes do site. Para gerar o dream-uma.html de novo (precisa de Python 3,
+         da biblioteca Pillow e Node.js):  pip install pillow  e depois  python codigo/montar.py
+         O montar.py reaproveita as fotos da pasta fotos/ (o número no começo do
+         nome do arquivo é o id e não deve ser mudado).
+
+CRÉDITOS E LICENÇAS
+Uma Musume: Pretty Derby, personagens, artes, nomes e dados do jogo (c) Cygames, Inc.
+Projeto de fã, não oficial, sem fins lucrativos. Regras da Cygames para obras de fãs:
+  https://umamusume.com/fan-createdguide/
+Código do Dream Uma: GPL-3.0-or-later (LICENSE-GPL-3.0.txt), sem qualquer garantia.
+Motor de corrida: uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-or-later,
+  modificado em 2026.  https://github.com/alpha123/uma-skill-tools
+Dados: UmaTools (daftuyda), GPL-3.0  https://github.com/daftuyda/UmaTools
+  (origem: GameTora e GameWith)
+Imagens: umamusumedb, MIT  https://github.com/shiyuzi-ship-it/umamusumedb
+  (a licença vale para o repositório; as artes são da Cygames)
+Afinidade: GameTora  https://gametora.com/umamusume/compatibility
+  (dados do jogo, propriedade da Cygames; usados sem licença declarada)
+Spot Struggle: https://umamusu.wiki
+Tradução (ferramenta de montagem): acorn, MIT (codigo/i18n/LICENSE-acorn.txt)
+Fonte: M PLUS Rounded 1c, SIL Open Font License (Google Fonts)
