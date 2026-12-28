@@ -9,6 +9,8 @@ Baixe o repositório e abra `dream-uma.html` no navegador. Para remontar o HTML 
 - **Código do Dream Uma:** GPL-3.0-or-later (arquivo `LICENSE`).
 - **Motor de corrida:** uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-or-later, modificado em 2026.
 
+**Projeto de fã, não oficial, sem vínculo com a Cygames.**
+
 A licença **não** cobre o que é de terceiros:
 - Uma Musume Pretty Derby, personagens, artes e dados do jogo: © Cygames, Inc.
 - Dados: UmaTools (daftuyda), GPL-3.0; origem em GameTora e GameWith.
@@ -17,3 +19,6 @@ A licença **não** cobre o que é de terceiros:
 
 Créditos completos em `LEIA-ME.txt`. Antes de tornar o repositório público, leia as
 [regras da Cygames para obras de fãs](https://umamusume.com/fan-createdguide/).
+
+## Pedidos de retirada
+Projeto de fã, não oficial, sem vínculo com a Cygames. Detentores de direitos podem pedir a remoção de qualquer conteúdo abrindo um pedido na aba [Issues](https://github.com/TiVitorOliveira/dream-uma-knowledge/issues), e ele será retirado.
