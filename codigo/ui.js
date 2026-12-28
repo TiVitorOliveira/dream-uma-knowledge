@@ -1,5 +1,7 @@
 const T=/*IMGS*/;
-const img=(k,id)=>T[k+id]?`<img alt="" src="data:image/webp;base64,${T[k+id]}">`:`<span class="ph">${id?'sem foto':'+'}</span>`;
+/* as imagens chegam em pacotes depois que o site abre; até lá o lugar fica reservado (data-img) */
+const temImg=key=>!!T[key]||IMGK.has(key),pic=(key,at='src')=>T[key]?`${at}="data:image/webp;base64,${T[key]}"`:`data-img="${key}"`;
+const img=(k,id)=>temImg(k+id)?`<img alt="" ${pic(k+id)}>`:`<span class="ph">${id?'sem foto':'+'}</span>`;
 const LB={speed:'Speed',stamina:'Stamina',power:'Power',guts:'Guts',wisdom:'Wit',intelligence:'Wit',friend:'Friend',group:'Group'},
 BN={friendship_bonus:'Bônus de amizade',motivation_bonus:'Efeito de humor',training_bonus:'Eficácia de treino',initial_bond:'Vínculo inicial',specialty_priority:'Prioridade de especialidade',hint_levels:'Nível das dicas',hint_frequency:'Frequência de dicas',race_bonus:'Bônus de corrida',fan_bonus:'Bônus de fãs',event_recovery:'Recuperação em eventos',event_effectiveness:'Eficácia em eventos',failure_protection:'Proteção contra falha',energy_cost_reduction:'Redução de custo de energia',wisdom_friendship_recovery:'Recuperação no treino de Wit com amizade',skill_point_bonus:'Bônus de skill points'};
 for(const[k,n]of[['speed','Speed'],['stamina','Stamina'],['power','Power'],['guts','Guts'],['wisdom','Wit']]){BN[k+'_bonus']='Bônus de '+n;BN['initial_'+k]=n+' inicial'}
@@ -66,7 +68,7 @@ function go(v){if(dlg.open&&cur){cur.y=dlg.scrollTop;hist.push(cur)}else hist=[]
 const detail=(k,id)=>go({t:'d',k,id});
 function setTab(n){dlg.querySelectorAll('[data-tb]').forEach((x,i)=>x.classList.toggle('on',i==n));dlg.querySelectorAll('.pane').forEach((x,i)=>x.hidden=i!=n)}
 const tabs=list=>`<div class="tabs" role="tablist">${list.map(([n],i)=>`<button role="tab" data-tb="${i}">${n}</button>`).join('')}</div>${list.map(([,h])=>`<div class="pane">${h}</div>`).join('')}`;
-const sic=i=>T['S'+D.S[i]?.[11]]?`<img class="sic" alt="" src="data:image/webp;base64,${T['S'+D.S[i][11]]}">`:'<span class="sic"></span>';
+const sic=i=>temImg('S'+D.S[i]?.[11])?`<img class="sic" alt="" ${pic('S'+D.S[i][11])}>`:'<span class="sic"></span>';
 const sk=(i,hint)=>`<button class="sk k${cl(D.S[i])}" data-open="S.${i}">${hint?`<em>Hint Lvl ${hint}</em>`:''}${sic(i)}<span>${esc(sn(i))}</span></button>`;
 const chips=a=>a.length?`<div class="skg">${a.map(i=>sk(i)).join('')}</div>`:'<p>Sem dados</p>';
 const table=rows=>`<div class="scroll"><table>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c).join('')).join('')}</table></div>`;
@@ -387,7 +389,7 @@ h+=line(d,'fin','Chegada');if(vis(segAt(seg,0)))h+=line(0,'ini','Largada');
 const sel=hip.sel&&hip.sel.split('.').map(Number),od=sel&&rres.odds?.[sel[0]]?.[sel[1]];if(od&&od.pos.length){const W=d/80,bins=[];od.pos.forEach(p=>{const k=Math.min(79,Math.floor(p/W));bins[k]=(bins[k]||0)+1});const top=Math.max(...bins.filter(Boolean));bins.forEach((c,k)=>{if(c)h+=`<path d="${hipPath(C,seg,k*W,(k+1)*W,0)}" fill="none" stroke="#fff" stroke-width="56" opacity="${(.18+.55*c/top).toFixed(2)}"><title>${Math.round(k*W)} a ${Math.round((k+1)*W)} m: ${f(c/od.total*100,0)}%</title></path>`})}
 /* ponto numerado em cada ativação (o número é o da lista ao lado) */
 sides.forEach((s,i)=>hipList(i).forEach(e=>{if(e.at==null)return;const on=hip.sel==i+'.'+e.id;if(!on&&(timeAt(s.runs[rview].tr,e.at)>hip.t||!vis(segAt(seg,e.at))))return;const[x,y]=hipXY(C,seg,e.at,i?46:-48),[px,py]=hipXY(C,seg,e.at,i?16:-16),R=on?17:11;h+=`<g class="hpin" data-hsel="${i}.${e.id}"><title>${esc(e.name)}, ${Math.round(e.at)} m</title><line x1="${px}" y1="${py}" x2="${x}" y2="${y}" stroke="${SIDE[i]}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${R}" fill="${SIDE[i]}" stroke="#fff" stroke-width="${on?4:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" class="num">${e.n}</text></g>`}));
-sides.forEach((s,i)=>{const[x,y]=hipXY(C,seg,st[i][0],sides[1]?(i?13:-13):0),x0=find.U.get(sideObj(i)?.uma);h+=`<g><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${SIDE[i]}" stroke-width="4"/>${x0&&T['U'+x0[0]]?`<image x="${x-15}" y="${y-15}" width="30" height="30" preserveAspectRatio="xMidYMin slice" clip-path="circle(50%)" href="data:image/webp;base64,${T['U'+x0[0]]}"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" class="num">${i+1}</text>`}</g>`});
+sides.forEach((s,i)=>{const[x,y]=hipXY(C,seg,st[i][0],sides[1]?(i?13:-13):0),x0=find.U.get(sideObj(i)?.uma);h+=`<g><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${SIDE[i]}" stroke-width="4"/>${x0&&temImg('U'+x0[0])?`<image x="${x-15}" y="${y-15}" width="30" height="30" preserveAspectRatio="xMidYMin slice" clip-path="circle(50%)" ${pic('U'+x0[0],'href')}/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" class="num">${i+1}</text>`}</g>`});
 /* miolo: tempo, distância, diferença e últimas skills */
 const top=C.corners.length?170:70;
 if(!sides.length)h+=`<text x="${HCX}" y="${HCY}" text-anchor="middle" class="hbig">${d} m</text><text x="${HCX}" y="${HCY+28}" text-anchor="middle" class="hsm" style="fill:#fff">Simule para ver a corrida</text>`;

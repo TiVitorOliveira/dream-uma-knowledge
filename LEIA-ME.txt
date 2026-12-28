@@ -2,7 +2,8 @@
 
 COMO USAR
 Extraia o zip e abra index.html no navegador (Chrome, Edge ou Firefox).
-Ele funciona sozinho e sem internet: fotos, dados e simulador estão dentro dele.
+Funciona sem internet. Mantenha a pasta img/ junto do index.html: é dela que o site
+carrega as imagens, depois de abrir.
 Sem internet, só a fonte das letras muda.
 
 ADICIONAR DADOS

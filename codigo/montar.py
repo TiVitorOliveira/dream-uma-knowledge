@@ -45,12 +45,27 @@ import subprocess
 i=h.rindex('<script>');j=h.rindex('</script>');app=h[i+8:j].replace('const T=/*IMGS*/;','const T=IMGS;').replace('/*SEED*/','')
 _open('i18n/pt.js','w',encoding='utf-8').write(app)
 subprocess.run(['node','i18n/tr.js','i18n/pt.js','i18n/en.js'],check=True)
+# imagens fora do HTML: pacotes .js (funcionam abrindo do computador, no GitHub Pages e no artifact)
+import hashlib
+imgdir=os.path.join(os.path.dirname('../index.html'),'img');os.makedirs(imgdir,exist_ok=True)
+for f in glob.glob(os.path.join(imgdir,'*.js')): os.remove(f)
+packs=[]
+for letter,parts in (('S',1),('U',2),('C',4)):
+    keys=sorted(k for k in T if k[0]==letter);n=-(-len(keys)//parts)
+    for p in range(parts):
+        body='duImgs('+json.dumps({k:T[k] for k in keys[p*n:(p+1)*n]},separators=(',',':'))+')'
+        name=f'{letter.lower()}{p+1}.{hashlib.sha1(body.encode()).hexdigest()[:8]}.js'
+        _open(os.path.join(imgdir,name),'w').write(body);packs.append('img/'+name)
+loader=('const IMGS={},IMGK=new Set('+json.dumps(sorted(T),separators=(',',':'))+');'
+ "window.duImgs=o=>{Object.assign(IMGS,o);document.querySelectorAll('[data-img]').forEach(e=>{const v=o[e.getAttribute('data-img')];if(v){e.setAttribute(e.tagName=='IMG'?'src':'href','data:image/webp;base64,'+v);e.removeAttribute('data-img')}})};"
+ 'window.duPacks='+json.dumps(packs)+';')
 seed='const SEED='+json.dumps(json.load(_open('meus-dados.json',encoding='utf-8'))['extras']).replace('</','<\\/')+';' if os.path.exists('meus-dados.json') else ''
-h=h[:i]+'<script>const IMGS='+json.dumps(T)+';'+seed+'</script>\n<script type="text/plain" id="app-pt">'+app+'</script>\n<script type="text/plain" id="app-en">'+_open('i18n/en.js',encoding='utf-8').read()+'</script>\n<script>'+_open('i18n/boot.js',encoding='utf-8').read()+'</script>'+h[j+9:]
+h=h[:i]+'<script>'+loader+seed+'</script>\n<script type="text/plain" id="app-pt">'+app+'</script>\n<script type="text/plain" id="app-en">'+_open('i18n/en.js',encoding='utf-8').read()+'</script>\n<script>'+_open('i18n/boot.js',encoding='utf-8').read()+'</script>'+h[j+9:]
 # cabeçalho com a mesma largura em todas as abas e botão de idioma ao lado do título em telas estreitas
 assert '</style>' in h
 h=h.replace('</style>','html{scrollbar-gutter:stable}.hin{max-width:1640px}@media(max-width:960px){.hin{column-gap:12px}.hin h1{order:1}#langbtn{order:2}header #nav{order:3;flex-basis:100%}}@media(max-width:480px){header h1{padding:10px 0}#langbtn{font-size:12px;padding:4px 10px}header #nav{gap:0;justify-content:space-between}header #nav button,header #nav button.on{font-size:12px;padding:8px 3px}.rstats .stats b{font-size:10px;letter-spacing:-.02em}}@media(max-width:430px){html:not([lang=en]) header #nav{display:grid;grid-template-columns:1fr 1fr}}</style>',1)
 h=h.replace('</style>','.fold{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer}.fold i{width:8px;height:8px;border:solid #5cb80d;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.fold[aria-expanded=false] i{transform:rotate(-45deg)}.btabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;margin:0 2px}.btabs>div{display:flex;justify-content:center;align-items:flex-start;min-width:0}.btab{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:1px 6px 3px;background:#6cc113;color:#fff;border-radius:0 0 10px 10px;line-height:1.15}.btab b{font-size:12px}.btab small{font-size:9.5px}.btab::before,.btab::after{content:"";position:absolute;top:0;width:8px;height:8px}.btab::before{right:100%;background:radial-gradient(circle at 0 100%,#0000 7.5px,#6cc113 8px)}.btab::after{left:100%;background:radial-gradient(circle at 100% 100%,#0000 7.5px,#6cc113 8px)}</style>',1)
+h=h.replace('</style>','.tile img[data-img],.head img[data-img],img.sic[data-img]{background:#8884;border-radius:8px;animation:imgw 1s ease-in-out infinite alternate}@keyframes imgw{to{opacity:.35}}@media(prefers-reduced-motion:reduce){[data-img]{animation:none!important}}</style>',1)
 # tela de carregamento: vem antes dos dados pesados, para aparecer enquanto o resto da página baixa
 assert h.count('<header><div class="hin">')==1
 h=h.replace('<header><div class="hin">','<div id="splash" role="status" aria-label="Loading"><b>Dream Uma</b><p aria-hidden="true"><i></i><i></i><i></i></p></div>\n<style>#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#14211b;color:#fff;font:800 clamp(34px,11vw,76px)/1.1 \'M PLUS Rounded 1c\',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-align:center;transition:opacity .35s}#splash.gone{opacity:0;pointer-events:none}#splash p{display:flex;gap:16px;margin:0}#splash i{width:14px;height:14px;border-radius:50%;background:#7fe03a;opacity:.2;animation:dot 1.2s infinite ease-in-out}#splash i:nth-child(2){animation-delay:.2s}#splash i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,70%,100%{opacity:.2;transform:scale(.85)}35%{opacity:1;transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){#splash i{transform:none!important}}html:has(#splash){scrollbar-gutter:auto;overflow:hidden}</style>\n<script>window.addEventListener&&window.addEventListener(\'load\',()=>setTimeout(()=>document.getElementById(\'splash\')?.remove(),1500))</script>\n'+'<header><div class="hin">')
