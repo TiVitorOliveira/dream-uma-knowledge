@@ -3,7 +3,7 @@
 Planejador de carreira e simulador de corridas de Uma Musume Pretty Derby. Projeto de fã, não oficial e sem fins lucrativos.
 
 ## Como usar
-Baixe o repositório e abra `main.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
+Baixe o repositório e abra `index.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
 
 ## Licença
 - **Código do Dream Uma:** GPL-3.0-or-later (arquivo `LICENSE`).
