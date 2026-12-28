@@ -127,7 +127,7 @@ const val=i=>{if(D.EVO[i])i=D.EVO[i][0];return hsort.k=='sp'?c.cost(i):hsort.k==
 const best=l=>(hsort.asc?Math.min:Math.max)(...l.filter(i=>!D.EVO[i]||l.length==1).map(val)),uni=l=>+l.some(i=>tier(i)==4),dir=hsort.asc?1:-1;
 return[...g.values()].sort((a,b)=>uni(b)-uni(a)||dir*(best(a)-best(b))).map(l=>l.sort((a,b)=>tier(b)-tier(a)||a-b))}
 const hsortUI=()=>`<div class="tools hs"><span class="sortpill"><select data-hsort="1" aria-label="Ordenar skills">${[['','Padrão (por fontes)'],['sp','Custo em SP'],['hint','Nível da dica'],['rar','Raridade']].map(([k,n])=>`<option value="${k}" ${k==hsort.k?'selected':''}>${n}</option>`).join('')}</select></span><button data-hdir="1" class="dirbtn">${hsort.asc?'↑ Menor primeiro':'↓ Maior primeiro'}</button></div>`;
-const folded={ptA:false,ptB:true},help={ptA:false,ptB:false};
+const folded={ptA:false,ptB:false},help={ptA:false,ptB:false};
 const HELP={ptA:'Calculado com o que você escolheu: a cavala, os support cards e os parentes. É de onde ela começa, antes do treino.',ptB:'Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills marcadas na lista, que são o seu plano de skills. Campo vazio usa o valor inicial.'};
 const helpBtn=k=>`<button type="button" class="inf help" data-help="${k}" aria-expanded="${help[k]}" aria-label="Explicação">i</button>`;
 const helpText=k=>help[k]?`<p class="hint">${HELP[k]}</p>`:'';
