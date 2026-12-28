@@ -1,20 +1,20 @@
 ﻿DREAM UMA
 
 COMO USAR
-Extraia o zip e abra dream-uma.html no navegador (Chrome, Edge ou Firefox).
+Extraia o zip e abra main.html no navegador (Chrome, Edge ou Firefox).
 Ele funciona sozinho e sem internet: fotos, dados e simulador estão dentro dele.
 Sem internet, só a fonte das letras muda.
 
 ADICIONAR DADOS
 A aba "Adicionar dados" cadastra cavalas, support cards e skills. Aberto do seu
 computador, o que você salvar fica no navegador: use "Baixar meus-dados.json" para
-guardar uma cópia. Para embutir os dados no próprio dream-uma.html, coloque o
+guardar uma cópia. Para embutir os dados no próprio main.html, coloque o
 meus-dados.json dentro de codigo/ e rode o montar.py.
 
 PASTAS
 fotos/   imagens originais separadas: cavalas, support cards e ícones de skill.
          indice.csv liga cada arquivo ao nome.
-codigo/  fontes do site. Para gerar o dream-uma.html de novo (precisa de Python 3,
+codigo/  fontes do site. Para gerar o main.html de novo (precisa de Python 3,
          da biblioteca Pillow e Node.js):  pip install pillow  e depois  python codigo/montar.py
          O montar.py reaproveita as fotos da pasta fotos/ (o número no começo do
          nome do arquivo é o id e não deve ser mudado).

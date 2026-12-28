@@ -49,4 +49,4 @@ seed='const SEED='+json.dumps(json.load(_open('meus-dados.json',encoding='utf-8'
 h=h[:i]+'<script>const IMGS='+json.dumps(T)+';'+seed+'</script>\n<script type="text/plain" id="app-pt">'+app+'</script>\n<script type="text/plain" id="app-en">'+_open('i18n/en.js',encoding='utf-8').read()+'</script>\n<script>'+_open('i18n/boot.js',encoding='utf-8').read()+'</script>'+h[j+9:]
 header=_open('i18n/header.txt',encoding='utf-8').read()
 h=h.replace('<!doctype html>','<!doctype html>\n'+header,1)
-_open('../dream-uma.html','w').write(h)
+_open('../main.html','w').write(h)
