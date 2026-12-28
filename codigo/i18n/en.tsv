@@ -595,3 +595,9 @@ Arquivo inválido: use uma receita salva em JSON nesta aba.|Invalid file: use a 
 treino|train.
 Status iniciais / Aptidão|Initial stats / Aptitude
 Status finais / Aptidão|Final stats / Aptitude
+Calculado com o que você escolheu: a cavala, os support cards e os parentes. É de onde ela começa, antes do treino.|Calculated from what you picked: the Uma, support cards and parents. It is where she starts, before training.
+Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills marcadas na lista, que são o seu plano de skills. Campo vazio usa o valor inicial.|Enter how the Uma actually ended up, to take her to the race. The skills marked in the list go with her: they are your skill plan. An empty field uses the initial value.
+Toque numa skill para adicioná-la como comprada.|Tap a skill to add it as bought.
+Explicação|Explanation
+Evento aleatório|Random event
+Nada encontrado.|Nothing found.
