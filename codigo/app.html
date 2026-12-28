@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Dream Uma</title>
-<meta name="claude:search" content="Simulador de Uma Musume Pretty Derby em português e inglês: biblioteca de cavalas, support cards e skills, planejador de carreira Dream Uma e simulador de corridas.">
+<meta name="claude:search" content="Simulador de Uma Musume Pretty Derby em português e inglês: biblioteca de cavalas, support cards e skills, planejador de carreira e simulador de corridas.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;800&display=swap" rel="stylesheet">
 <style>:root{--bg:#f3f8f4;--card:#fff;--ink:#163025;--line:#cfe0d4;--turf:#18794e;--pink:#c92a6b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -76,7 +76,7 @@ try{if(window.showSaveFilePicker){const w=await(await showSaveFilePicker({sugges
 try{const dl=window.claude&&await claude.use('downloads');if(dl)return await dl.save({filename,data})}catch(e){return}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
 
-function render(){$('#nav').innerHTML=[['lib','Biblioteca'],['camp','Dream Uma'],['race','Corrida'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
+function render(){$('#nav').innerHTML=[['lib','Biblioteca'],['camp','Faça uma cavala'],['race','Corrida'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
 if(tab=='lib'){$('#m').innerHTML=`<div class="row">${[['U','Cavalas'],['C','Support cards'],['S','Skills']].map(([k,t])=>`<button data-lib="${k}" class="${lib==k?'on':''}">${t}</button>`).join('')}<input id="q" placeholder="Buscar" value="${esc(q)}"><button data-act="glob" class="${glob?'on':''}">Só no Global</button></div><div id="list"></div>`;libRows()}
 else $('#m').innerHTML=tab=='add'?addView():tab=='camp'?campaign():raceView()}
 const keep=()=>{const y=scrollY,s=$('.scroll')?.scrollTop;render();scrollTo(0,y);if($('.scroll'))$('.scroll').scrollTop=s};

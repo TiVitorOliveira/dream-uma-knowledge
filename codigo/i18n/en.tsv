@@ -375,7 +375,7 @@ Skills de eventos|Event skills
 Copiar a cavala 1|Copy Uma 1
 Remover efeito|Remove effect
 Remover|Remove
-">Usar o Dream Uma atual|">Use current Dream Uma
+">Usar a cavala criada|">Use the Uma you made
 Carregar JSON|Load JSON
 Cavala 2|Uma 2
 + Comparar com outra|+ Compare with another
@@ -440,11 +440,11 @@ Corpos (média)|Lengths (average)
 Pior / melhor|Worst / best
 Corpos por 100 SP|Lengths per 100 SP
 o que cada skill equipada rende|what each equipped skill gains
-o que renderia comprar (lista do Dream Uma)|what buying would gain (Dream Uma list)
+o que renderia comprar (lista da cavala criada)|what buying would gain (list from the Uma you made)
 Nada encontrado|Nothing found
 ‹ Anterior|‹ Previous
 Próxima ›|Next ›
-O Dream Uma ainda não tem uma cavala escolhida.|Dream Uma has no Uma selected yet.
+Você ainda não escolheu a cavala em Faça uma cavala.|You have not picked an Uma in Make a Uma yet.
 Chegada|Finish
 s · faltam|s · remaining
 lado a lado|side by side
@@ -544,7 +544,7 @@ opção 1|option 1
 opção 2)|option 2)
 Confirmar|Confirm
 Excluir|Delete
-Nada cadastrado ainda. O que você salvar aparece na Biblioteca, no Dream Uma e na Corrida.|Nothing added yet. What you save shows up in Library, Dream Uma and Race.
+Nada cadastrado ainda. O que você salvar aparece na Biblioteca, em Faça uma cavala e na Corrida.|Nothing added yet. What you save shows up in Library, Make a Uma and Race.
 Salvar|Save
 Limpar|Clear
 Meus itens (|My items (
@@ -577,7 +577,6 @@ Fechar|Close
 ">final</b>|">late</b>
 ">subida</b> e <b|">uphill</b> and <b
 ">descida</b>|">downhill</b>
-
 Afinidade deste parente:|This parent's affinity:
 (com a cavala|(with the Uma
 , avó 1|, grandparent 1
@@ -590,3 +589,6 @@ Escolha a cavala e os parentes.|Choose the Uma and the parents.
 · entre eles:|· between them:
 Afinidade|Affinity
 corridas|races
+Faça uma cavala|Make a Uma
+Receita importada.|Recipe imported.
+Arquivo inválido: use uma receita salva em JSON nesta aba.|Invalid file: use a recipe saved as JSON on this tab.

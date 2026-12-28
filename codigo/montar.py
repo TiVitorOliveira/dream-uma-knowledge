@@ -49,7 +49,7 @@ seed='const SEED='+json.dumps(json.load(_open('meus-dados.json',encoding='utf-8'
 h=h[:i]+'<script>const IMGS='+json.dumps(T)+';'+seed+'</script>\n<script type="text/plain" id="app-pt">'+app+'</script>\n<script type="text/plain" id="app-en">'+_open('i18n/en.js',encoding='utf-8').read()+'</script>\n<script>'+_open('i18n/boot.js',encoding='utf-8').read()+'</script>'+h[j+9:]
 # cabeçalho com a mesma largura em todas as abas e botão de idioma ao lado do título em telas estreitas
 assert '</style>' in h
-h=h.replace('</style>','html{scrollbar-gutter:stable}.hin{max-width:1640px}@media(max-width:960px){.hin{column-gap:12px}.hin h1{order:1}#langbtn{order:2}header #nav{order:3;flex-basis:100%}}@media(max-width:480px){header h1{padding:10px 0}#langbtn{font-size:12px;padding:4px 10px}header #nav{gap:0;justify-content:space-between}header #nav button,header #nav button.on{font-size:12px;padding:8px 3px}}</style>',1)
+h=h.replace('</style>','html{scrollbar-gutter:stable}.hin{max-width:1640px}@media(max-width:960px){.hin{column-gap:12px}.hin h1{order:1}#langbtn{order:2}header #nav{order:3;flex-basis:100%}}@media(max-width:480px){header h1{padding:10px 0}#langbtn{font-size:12px;padding:4px 10px}header #nav{gap:0;justify-content:space-between}header #nav button,header #nav button.on{font-size:12px;padding:8px 3px}.rstats .stats b{font-size:10px;letter-spacing:-.02em}}@media(max-width:430px){html:not([lang=en]) header #nav{display:grid;grid-template-columns:1fr 1fr}}</style>',1)
 header=_open('i18n/header.txt',encoding='utf-8').read()
 h=h.replace('<!doctype html>','<!doctype html>\n'+header,1)
 _open('../index.html','w').write(h)
