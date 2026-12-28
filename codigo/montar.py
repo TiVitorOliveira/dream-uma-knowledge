@@ -50,6 +50,12 @@ h=h[:i]+'<script>const IMGS='+json.dumps(T)+';'+seed+'</script>\n<script type="t
 # cabeçalho com a mesma largura em todas as abas e botão de idioma ao lado do título em telas estreitas
 assert '</style>' in h
 h=h.replace('</style>','html{scrollbar-gutter:stable}.hin{max-width:1640px}@media(max-width:960px){.hin{column-gap:12px}.hin h1{order:1}#langbtn{order:2}header #nav{order:3;flex-basis:100%}}@media(max-width:480px){header h1{padding:10px 0}#langbtn{font-size:12px;padding:4px 10px}header #nav{gap:0;justify-content:space-between}header #nav button,header #nav button.on{font-size:12px;padding:8px 3px}.rstats .stats b{font-size:10px;letter-spacing:-.02em}}@media(max-width:430px){html:not([lang=en]) header #nav{display:grid;grid-template-columns:1fr 1fr}}</style>',1)
+# tela de carregamento: vem antes dos dados pesados, para aparecer enquanto o resto da página baixa
+assert h.count('<header><div class="hin">')==1
+h=h.replace('<header><div class="hin">','<div id="splash" role="status" aria-label="Loading"><b>Dream Uma</b><p aria-hidden="true"><i></i><i></i><i></i></p></div>\n<style>#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#14211b;color:#fff;font:800 clamp(34px,11vw,76px)/1.1 \'M PLUS Rounded 1c\',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-align:center;transition:opacity .35s}#splash.gone{opacity:0;pointer-events:none}#splash p{display:flex;gap:16px;margin:0}#splash i{width:14px;height:14px;border-radius:50%;background:#7fe03a;opacity:.2;animation:dot 1.2s infinite ease-in-out}#splash i:nth-child(2){animation-delay:.2s}#splash i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,70%,100%{opacity:.2;transform:scale(.85)}35%{opacity:1;transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){#splash i{transform:none!important}}html:has(#splash){scrollbar-gutter:auto;overflow:hidden}</style>\n<script>window.addEventListener&&window.addEventListener(\'load\',()=>setTimeout(()=>document.getElementById(\'splash\')?.remove(),1500))</script>\n'+'<header><div class="hin">')
+# a fonte não pode segurar a primeira pintura
+a='rel="stylesheet">';assert h.count(a)==1
+h=h.replace(a,'rel="stylesheet" media="print" onload="this.media=\'all\'">')
 header=_open('i18n/header.txt',encoding='utf-8').read()
 h=h.replace('<!doctype html>','<!doctype html>\n'+header,1)
 _open('../index.html','w').write(h)
