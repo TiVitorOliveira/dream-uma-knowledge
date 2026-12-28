@@ -306,7 +306,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rcat]');if
 function raceView(){race.seed??=2026;race.spot??=true;race.wit??=true;race.weather??=1;aptOf(race);const r=D.R[race.name||0],shown=()=>D.R.map((x,i)=>i).filter(i=>!rcat||catOf(D.R[i])==rcat);if(rcat&&catOf(r)!=rcat)rcat=0;const venues=[...new Set(shown().map(i=>D.R[i][2]))];
 return`<div class="race"><aside class="rleft"><div class="seg"><button data-rside="0" class="${rside?'':'on'}">Cavala 1</button><button data-rside="1" class="${rside?'on':''}">${race.rival?'Cavala 2':'+ Comparar com outra'}</button></div>${sidePanel(rside&&race.rival?1:0)}</aside>
 <div class="rright"><div class="row rctl"><div class="rcat" role="group" aria-label="Tipo de corrida"><span>Tipo de corrida</span>${['Todas','Sprint','Mile','Medium','Long'].map((n,i)=>`<button type="button" data-rcat="${i}" class="${i==rcat?'on':''}" aria-pressed="${i==rcat}">${n}</button>`).join('')}</div><label>Hipódromo<select data-venue="1">${venues.map(v=>`<option value="${esc(v)}" ${v==r[2]?'selected':''}>${esc(VEN[v]||v)}</option>`).join('')}</select></label>${sel('race.name','Corrida',D.R.map((x,i)=>[i,`${x[0]} (${x[3]}m ${x[4]==1?'turf':'dirt'})`]).filter(([i])=>D.R[i][2]==r[2]&&(!rcat||catOf(D.R[i])==rcat)),race.name||0)}${sel('race.ground','Terreno',[[1,'Firm'],[2,'Good'],[3,'Soft'],[4,'Heavy']],race.ground)}${sel('race.weather','Clima',[[1,'Sol'],[2,'Nublado'],[3,'Chuva'],[4,'Neve']],race.weather)}<label>Semente<input type="number" data-k="race.seed" value="${race.seed}"></label><button data-rdice="1" title="Sortear outra semente" aria-label="Sortear outra semente">🎲</button><label class="ck"><input type="checkbox" data-wit="1" ${race.wit?'checked':''}>Teste de Wit nas skills</label><label class="ck" title="Só afeta o estilo Front: considera que há outra Front por perto no início"><input type="checkbox" data-spot="1" ${race.spot?'checked':''}>Spot Struggle</label><button class="on run" data-act="run">Simular ${NR} corridas</button></div>
-${rmsg?`<p class="warn">${esc(rmsg)}</p>`:''}${rres&&rres.sig!=sig()?'<p class="warn">Algo mudou desde a última simulação. Simule de novo para atualizar.</p>':''}${chart()}${results()}
+${optBox()}${rmsg?`<p class="warn">${esc(rmsg)}</p>`:''}${rres&&rres.sig!=sig()?'<p class="warn">Algo mudou desde a última simulação. Simule de novo para atualizar.</p>':''}${chart()}${results()}
 <div class="row"><button data-act="export">Salvar em JSON</button><label class="filebtn">Importar JSON<input type="file" accept=".json" id="imp"></label></div><div id="out"></div></div></div>`}
 function simulate(i,list,N=NR){const lite=N!=NR;const s=sideObj(i),r=D.R[race.name||0],a=aptOf(s),miss=[],ids=[];
 const make=()=>new UMA.RaceSolverBuilder(N).seed(mix(+race.seed||1)).course(r[1]).ground(+race.ground).weather(+race.weather).mood(+(s.mood??race.mood)).season(r[5]||1).numUmas(r[6]).horse({speed:+s.stats[0],stamina:+s.stats[1],power:+s.stats[2],guts:+s.stats[3],wisdom:+s.stats[4],strategy:s.strategy,distanceAptitude:a[distIdx()],surfaceAptitude:a[r[4]==1?0:1],strategyAptitude:a[6+STRAT.indexOf(s.strategy)]}).useDefaultPacer();
@@ -584,7 +584,7 @@ function evalUma({stats,apt,skills,star,ulv,uniq}){const st=stats.reduce((n,v)=>
 for(const id of skills){if(!D.S[id]||tier(id)==4)continue;const k=famOf(id),p=skillPts(id,apt);if(!best.has(k)||p>best.get(k))best.set(k,p)}
 const sk=[...best.values()].reduce((a,b)=>a+b,0),un=uniq?ulv*(star<=2?120:170):0,total=Math.max(0,st+sk+un);let n=0;while(D.RK[n+1]&&total>=D.RK[n+1][0])n++;return{st,sk,un,total,rank:D.RK[n][1],next:D.RK[n+1]}}
 /* skills que a cavala criada leva: compradas, com a dourada/evoluída no lugar das anteriores */
-function boughtSkills(c){const s=[...Object.keys(plan.buy).filter(i=>c.H[i]).map(Number)];for(const g of s.filter(i=>tier(i)==1)){for(const w of whitesOf(c,g)){const n=s.indexOf(+w);if(n>=0)s.splice(n,1)}const e=upOf(c,g);if(e)s[s.indexOf(g)]=+e}return s}
+function boughtSkills(c){const s=[...Object.keys(plan.buy).filter(i=>c.H[i]).map(Number)];for(const g of s.filter(i=>tier(i)==1)){for(const w of whitesOf(c,g)){const n=s.indexOf(+w);if(n>=0)s.splice(n,1)}const e=upOf(c,g);if(e)s[s.indexOf(g)]=+e}return semDuplaBolinha(s)}
 function evalInput(who){if(who=='p'){const c=calc();return{stats:c.stats.map((v,i)=>+plan.final?.[i]||v),apt:finalApt(c),skills:boughtSkills(c),star:c.u?star(c.u,plan.star):3,ulv:plan.ulv||3,uniq:!!c.u,empty:!c.u&&!plan.final?.some(Boolean)}}
 const s=sideObj(+who);return{stats:s.stats,apt:aptOf(s),skills:s.skills,star:s.star||3,ulv:s.ulv||3,uniq:!!(s.uma||s.uniq),empty:false}}
 const rankTone=r=>/^L/.test(r)?'l':/^U/.test(r)?'u':r.startsWith('SS')?'ss':r[0].toLowerCase();
@@ -606,3 +606,48 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-skopen]'))skSet
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab],[data-act="send"],[data-rside]'))skOpen=false},true);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&skOpen&&!document.querySelector('dialog[open]'))skSet(false)});
 if(typeof window!='undefined'&&window.matchMedia)window.matchMedia('(max-width:700px)')?.addEventListener?.('change',()=>keep());
+
+/* melhor uso do SP: escolhe, entre as skills disponíveis na cavala criada, o conjunto que mais rende na corrida */
+const OPT={sp:'',busy:false,msg:'',res:null};
+const optKey=i=>JSON.stringify([{...race,skills:0,rival:race.rival&&{...race.rival,skills:0}},i,plan.uma,plan.hint,plan.lb,plan.cards,plan.extra,plan.up,plan.inc]);
+const optSide=()=>rside&&race.rival?1:0;
+function optOptions(c){const ids=Object.keys(c.H).map(Number).filter(i=>D.S[i]&&tier(i)<2&&!sn(i).includes('×'));
+return ids.map(id=>{if(tier(id)==1){const req=reqOf(c,id).map(Number);return{id,sim:+(upOf(c,id)||id),fam:famOf(id),buy:[id,...req],cost:[id,...req].reduce((n,x)=>n+c.cost(x),0)}}
+const pre=sn(id).includes('◎')?ids.filter(x=>x!=id&&famOf(x)==famOf(id)&&tier(x)==0&&sn(x).includes('○')):[];return{id,sim:id,fam:famOf(id),buy:[...pre,id],cost:[...pre,id].reduce((n,x)=>n+c.cost(x),0)}})}
+async function optimize(){const i=optSide(),sp=Math.floor(+OPT.sp);if(OPT.busy)return;if(!(sp>0)){OPT.msg='Informe quantos SP você tem.';OPT.res=null;return keep()}
+const c=calc(),N=40,key=optKey(i),stop={},say=t=>{OPT.msg=t;const p=$('#oprog');if(p)p.textContent=t};OPT.busy=true;OPT.res=null;say('Testando skills…');keep();
+try{const own=uniqueOf(c),base=own?[+own]:[];
+const sim=async(list,n=N,seed=0)=>{await new Promise(z=>setTimeout(z));if(optKey(i)!=key)throw stop;const s=race.seed;race.seed=(+s||1)+seed;try{return simulate(i,list,n)}finally{race.seed=s}};
+/* ganho em corpos, corrida a corrida com o mesmo sorteio */
+const gain=(a,b)=>avg(a.runs.map((r,k)=>(b.runs[k].raw-r.raw)*r.tr.at(-1)[2]/2.5));
+const zero=await sim(base),ev={},value=async set=>{const l=[...base,...set.map(o=>o.sim)],k=[...l].sort().join();return ev[k]??(ev[k]=gain(await sim(l),zero))};
+let all=optOptions(c).filter(o=>o.cost<=sp),skipped=0;const usable=[];
+for(let n=0;n<all.length;n++){say(`Testando skill ${n+1} de ${all.length}…`);const o=all[n],run=await sim([...base,o.sim]);if(run.miss.includes(o.sim)){skipped++;continue}o.one=gain(run,zero);ev[[...base,o.sim].sort().join()]=o.one;usable.push(o)}
+const cost=set=>set.reduce((n,o)=>n+o.cost,0),swap=(set,o)=>[...set.filter(x=>x.fam!=o.fam),o];
+/* 1) escolha passo a passo: a que mais soma por SP ao que já foi escolhido (pega combinações, como recuperação) */
+let set=[],val=0,step=0;const rank=new Map(usable.map(o=>[o,{r:o.one/Math.max(1,o.cost),at:0}]));
+for(;;){say(`Montando a melhor combinação (${set.length} escolhidas)…`);const can=usable.filter(o=>!set.includes(o)&&cost(swap(set,o))<=sp);if(!can.length)break;let best=null,tries=0;
+while(tries<15){can.sort((a,b)=>rank.get(b).r-rank.get(a).r);const o=can.find(x=>rank.get(x).at!=step+1);if(!o||(rank.get(can[0]).at==step+1&&rank.get(can[0]).r>0))break;const next=swap(set,o),v=await value(next),d=v-val,extra=cost(next)-cost(set);rank.set(o,{r:d/Math.max(1,extra),at:step+1,d,v});tries++}
+for(const o of can){const x=rank.get(o);if(x.at==step+1&&x.d>=.03&&(!best||x.r>rank.get(best).r))best=o}
+if(!best)break;set=swap(set,best);val=rank.get(best).v;step++}
+/* 2) combinação pela soma dos ganhos individuais; fica a que render mais */
+const dp=Array.from({length:sp+1},()=>({v:0,s:[]})),fams=new Map();for(const o of usable.filter(o=>o.one>=.03)){if(!fams.has(o.fam))fams.set(o.fam,[]);fams.get(o.fam).push(o)}
+for(const g of fams.values())for(let m=sp;m>0;m--)for(const o of g)if(o.cost<=m&&dp[m-o.cost].v+o.one>dp[m].v+1e-9&&!dp[m-o.cost].s.some(x=>x.fam==o.fam))dp[m]={v:dp[m-o.cost].v+o.one,s:[...dp[m-o.cost].s,o]};
+say('Comparando as combinações…');if(dp[sp].s.length){const v=await value(dp[sp].s);if(v>val){set=dp[sp].s;val=v}}
+/* tira o que não faz falta, para não gastar SP à toa */
+for(const o of [...set].sort((a,b)=>b.cost-a.cost)){const rest=set.filter(x=>x!=o),v=await value(rest);if(v>=val-.02){set=rest;val=Math.max(v,0)}}
+/* conferência em corridas com outro sorteio */
+say('Conferindo em 100 corridas novas…');const z2=await sim(base,100,7919),after=await sim([...base,...set.map(o=>o.sim)],100,7919),now=await sim(sideObj(i).skills,100,7919);
+const rows=[];for(const o of set){const without=await sim([...base,...set.filter(x=>x!=o).map(x=>x.sim)],100,7919);rows.push({...o,loss:gain(after,without)})}
+OPT.res={key,i,sp,used:cost(set),rows:rows.sort((a,b)=>b.loss-a.loss),total:gain(after,z2),now:gain(now,z2),hp:after.runs.filter(r=>r.out).length,skipped,base,tested:usable.length};OPT.msg=''}
+catch(x){OPT.msg=x===stop?'A cavala ou a corrida mudou. Calcule de novo.':'Não foi possível calcular: '+x.message}finally{OPT.busy=false;keep()}}
+const posDep=id=>(D.F[id]?.[1]||[]).some(x=>POSDEP.test((x[1]||'')+'&'+(x[2]||'')));
+function optBox(){const i=optSide(),ok=plan.uma&&sideObj(i).uma==plan.uma,r=OPT.res&&OPT.res.i==i&&OPT.res.key==optKey(i)?OPT.res:null;
+if(!ok)return`<div class="optbox"><h3>Melhor uso do SP</h3><p class="hint">Monte a cavala na aba de criação e use o botão "Usar a cavala criada". Aí o site escolhe, entre as skills disponíveis para ela, o que comprar para esta corrida.</p></div>`;
+return`<div class="optbox"><h3>Melhor uso do SP</h3><p class="hint">Escolhe, entre as skills disponíveis na cavala criada (com os descontos das dicas), as que mais rendem nesta corrida.</p><div class="row"><label>SP disponível<input type="number" id="osp" min="0" max="9999" inputmode="numeric" placeholder="1800" value="${esc(OPT.sp)}"></label><button type="button" class="on" data-opt="1" ${OPT.busy?'disabled':''}>Calcular melhor compra</button></div><p id="oprog" role="status">${esc(OPT.msg)}</p>
+${r?(r.rows.length?`<p class="verdict"><span>Ganho estimado</span>: <b>${f(r.total)} corpos</b> <span>à frente de correr só com a única.</span> <span>Com as skills atuais</span>: ${f(r.now)}. <span>SP usado</span>: <b>${r.used}</b> / ${r.sp}.</p><div class="scrollx"><table class="rt"><tr><th>Comprar</th><th>SP</th><th>Corpos que perde sem ela</th></tr>${r.rows.map(o=>`<tr><th><button type="button" class="lnk" data-open="S.${o.sim}">${esc(sn(o.sim))}</button>${posDep(o.sim)?' *':''}${o.buy.length>1?`<small class="opre">+ ${o.buy.filter(x=>x!=o.id).map(x=>esc(sn(x))).join(', ')}</small>`:''}</th><td>${o.cost}</td><td>${f(o.loss)}</td></tr>`).join('')}</table></div>${r.rows.some(o=>posDep(o.sim))?`<p class="hint">* depende da posição ou das outras corredoras.</p>`:''}${r.hp?`<p class="warn"><span>Ainda fica sem HP antes do fim em</span> ${r.hp}/100.</p>`:''}<div class="row"><button type="button" data-optuse="1">Usar estas skills na corrida</button></div>`:`<p class="warn">Nenhuma skill disponível fez diferença que dê para medir com esse SP nesta corrida.</p>`)+`<p class="hint"><span>Skills testadas</span>: ${r.tested}. <span>É uma estimativa do simulador: não há adversárias de verdade, e skills que dependem de posição são sorteadas.</span></p>`:''}</div>`}
+document.addEventListener('input',e=>{if(e.target.id=='osp')OPT.sp=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='osp')optimize()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-opt]'))return optimize();if(!e.target.closest('[data-optuse]'))return;const r=OPT.res;if(!r)return;plan.buy={};for(const o of r.rows)for(const x of o.buy)plan.buy[x]=1;sideObj(r.i).skills=[...r.base,...r.rows.map(o=>o.sim)];rres=null;OPT.msg='Skills aplicadas na corrida e marcadas na cavala criada. Agora simule para ver.';keep()});
+/* ◎ substitui ○: os dois podem estar comprados, mas só um corre */
+function semDuplaBolinha(l){const top=new Set(l.filter(i=>sn(i).includes('◎')).map(i=>famOf(i)));return l.filter(i=>!(top.has(famOf(i))&&sn(i).includes('○')))}
