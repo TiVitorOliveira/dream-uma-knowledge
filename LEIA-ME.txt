@@ -35,3 +35,6 @@ Afinidade: GameTora  https://gametora.com/umamusume/compatibility
 Spot Struggle: https://umamusu.wiki
 Tradução (ferramenta de montagem): acorn, MIT (codigo/i18n/LICENSE-acorn.txt)
 Fonte: M PLUS Rounded 1c, SIL Open Font License (Google Fonts)
+
+Projeto em teste: pode apresentar falhas e resultados diferentes dos do jogo.
+Suporte, sugestões, reviews e melhorias: vaprivateworkout@gmail.com

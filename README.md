@@ -22,3 +22,7 @@ Créditos completos em `LEIA-ME.txt`. Antes de tornar o repositório público, l
 
 ## Pedidos de retirada
 Projeto de fã, não oficial, sem vínculo com a Cygames. Detentores de direitos podem pedir a remoção de qualquer conteúdo abrindo um pedido na aba [Issues](https://github.com/TiVitorOliveira/dream-uma-knowledge/issues), e ele será retirado.
+
+## Contato
+Projeto em teste: pode apresentar falhas, e os resultados das simulações podem ser diferentes dos do jogo.
+Suporte, sugestões, reviews e melhorias: vaprivateworkout@gmail.com
