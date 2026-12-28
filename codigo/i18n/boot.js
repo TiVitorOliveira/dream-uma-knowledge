@@ -29,7 +29,7 @@ document.querySelector('header .hin').appendChild(btn);
 const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t||u.replace('https://','')}</a>`,L=(pt,eng)=>en?eng:pt;
 const items=[
  [L('Motor de corrida','Race engine'),`uma-skill-tools, Copyright © 2022 pecan (alpha123), GPL-3.0-or-later. ${L('Modificado para o Dream Uma (skills próprias e Spot Struggle), em 2026.','Modified for Dream Uma (custom skills and Spot Struggle) in 2026.')} ${a('https://github.com/alpha123/uma-skill-tools')}`],
- [L('Cavalas, skills, cards e corridas','Umas, skills, cards and races'),`UmaTools (daftuyda), GPL-3.0. ${a('https://github.com/daftuyda/UmaTools')}. ${L('Dados originais de','Original data from')} ${a('https://gametora.com/umamusume','GameTora')} ${L('e','and')} ${a('https://gamewith.jp','GameWith')}.`],
+ [L('Cavalas, skills, cards, corridas e avaliação (rank)','Umas, skills, cards, races and rating (rank)'),`UmaTools (daftuyda), GPL-3.0. ${a('https://github.com/daftuyda/UmaTools')}. ${L('Dados originais de','Original data from')} ${a('https://gametora.com/umamusume','GameTora')} ${L('e','and')} ${a('https://gamewith.jp','GameWith')}.`],
  [L('Afinidade','Affinity'),`${a('https://gametora.com/umamusume/compatibility','GameTora')}. ${L('Dados do jogo, propriedade da Cygames.','Game data, property of Cygames.')}`],
  [L('Imagens e ícones','Images and icons'),`umamusumedb (MIT, © 2025 UmamusumeDB Contributors) ${a('https://github.com/shiyuzi-ship-it/umamusumedb')}. ${L('As artes são da Cygames e vieram do GameTora; a licença MIT não vale para elas.','The artwork belongs to Cygames and came from GameTora; the MIT license does not cover it.')}`],
  [L('Números do Spot Struggle','Spot Struggle numbers'),a('https://umamusu.wiki','umamusu.wiki')],

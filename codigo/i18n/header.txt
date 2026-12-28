@@ -11,6 +11,7 @@ Motor de corrida: uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-
   modificado em 2026 (skills próprias; Spot Struggle aplicado sobre o motor).
   https://github.com/alpha123/uma-skill-tools
 Dados: UmaTools (daftuyda), GPL-3.0, https://github.com/daftuyda/UmaTools (origem: GameTora e GameWith)
+Avaliação (rank): fórmula, faixas e valor das skills da calculadora da UmaTools, GPL-3.0
 Afinidade: GameTora, https://gametora.com/umamusume/compatibility (dados do jogo, Cygames)
 Spot Struggle: valores de https://umamusu.wiki
 Fonte: M PLUS Rounded 1c, SIL Open Font License (Google Fonts)

@@ -128,7 +128,7 @@ const best=l=>(hsort.asc?Math.min:Math.max)(...l.filter(i=>!D.EVO[i]||l.length==
 return[...g.values()].sort((a,b)=>uni(b)-uni(a)||dir*(best(a)-best(b))).map(l=>l.sort((a,b)=>tier(b)-tier(a)||a-b))}
 const hsortUI=()=>`<div class="tools hs"><span class="sortpill"><select data-hsort="1" aria-label="Ordenar skills">${[['','Padrão (por fontes)'],['sp','Custo em SP'],['hint','Nível da dica'],['rar','Raridade']].map(([k,n])=>`<option value="${k}" ${k==hsort.k?'selected':''}>${n}</option>`).join('')}</select></span><button data-hdir="1" class="dirbtn">${hsort.asc?'↑ Menor primeiro':'↓ Maior primeiro'}</button></div>`;
 const folded={ptA:false,ptB:false},help={ptA:false,ptB:false};
-const HELP={ptA:'Calculado com o que você escolheu: a cavala, os support cards e os parentes. É de onde ela começa, antes do treino.',ptB:'Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills marcadas na lista, que são o seu plano de skills. Campo vazio usa o valor inicial.'};
+const HELP={ptA:'Calculado com o que você escolheu: a cavala, os support cards e os parentes. É de onde ela começa, antes do treino.',ptB:'Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills marcadas na lista, que são o seu plano de skills. Campo vazio usa o valor inicial. A avaliação (rank) usa a conta da calculadora da UmaTools: status, nível da única e skills compradas.'};
 const helpBtn=k=>`<button type="button" class="inf help" data-help="${k}" aria-expanded="${help[k]}" aria-label="Explicação">i</button>`;
 const helpText=k=>help[k]?`<p class="hint">${HELP[k]}</p>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){help[b.dataset.help]=!help[b.dataset.help];keep();$(`[data-help="${b.dataset.help}"]`)?.focus({preventScroll:true})}});
@@ -144,7 +144,7 @@ else if(d.xadd){(plan.extra||(plan.extra=[])).push(+d.xadd);plan.buy[d.xadd]=1;k
 else{plan.extra=plan.extra.filter(i=>i!=d.xdel);if(!calc().H[d.xdel])delete plan.buy[d.xdel];keep()}});
 const foldHead=(k,t)=>`<h3><button type="button" class="fold" data-fold="${k}" aria-expanded="${!folded[k]}">${t}<i></i></button></h3>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(b){folded[b.dataset.fold]=!folded[b.dataset.fold];keep();$(`[data-fold="${b.dataset.fold}"]`)?.focus({preventScroll:true})}});
-const finalBox=c=>`<div class="fhead"><div class="ftitle">${foldHead('ptB','Status finais / Aptidão')}${helpBtn('ptB')}</div><button class="on" data-act="send">Levar para a corrida</button></div>${helpText('ptB')}<div ${folded.ptB?'hidden':''}><div class="stats final">${ST.map((s,i)=>`<div><b>${s}</b><span>${rank(+plan.final?.[i]||c.stats[i])}<input type="number" min="1" max="2500" inputmode="numeric" data-final="${i}" aria-label="${s} final" placeholder="${c.stats[i]||race.stats[i]}" value="${plan.final?.[i]??''}"></span></div>`).join('')}</div>`;
+const finalBox=c=>`<div class="fhead"><div class="ftitle">${foldHead('ptB','Status finais / Aptidão')}${helpBtn('ptB')}</div><button class="on" data-act="send">Levar para a corrida</button></div>${helpText('ptB')}${evalCard('p')}<div ${folded.ptB?'hidden':''}><div class="stats final">${ST.map((s,i)=>`<div><b>${s}</b><span>${rank(+plan.final?.[i]||c.stats[i])}<input type="number" min="1" max="2500" inputmode="numeric" data-final="${i}" aria-label="${s} final" placeholder="${c.stats[i]||race.stats[i]}" value="${plan.final?.[i]??''}"></span></div>`).join('')}</div>`;
 document.addEventListener('input',e=>{const t=e.target,i=t.dataset.final;if(i==null)return;(plan.final||(plan.final=['','','','','']))[i]=t.value;const tmp=document.createElement('span');tmp.innerHTML=rank(+t.value||calc().stats[i]);t.previousElementSibling.replaceWith(tmp.firstChild)});
 document.addEventListener('change',e=>{if(!e.target.dataset.hsort)return;hsort.k=e.target.value;keep();$('[data-hsort]')?.focus()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-hdir]')){hsort.asc=!hsort.asc;keep();$('[data-hdir]')?.focus()}const b=e.target.closest('[data-mg],[data-up]');if(!b)return;const c=calc(),g=b.dataset.mg||b.dataset.up;plan.merge||(plan.merge={});plan.up||(plan.up={});
@@ -283,12 +283,12 @@ function raceUma(i,label){const s=sideObj(i),x=find.U.get(label);if(!x){s.uma=''
 const old=s.uniq,l=Object.keys(D.S).filter(k=>D.S[k][7].includes(x[0])&&D.S[k][2]>=3&&D.S[k][2]<6).sort((a,b)=>D.S[b][2]-D.S[a][2]);
 s.apt=x[6].flat();s.uniq=l[0]?+l[0]:null;s.skills=s.skills.filter(k=>+k!==+old);if(s.uniq&&!s.skills.includes(s.uniq))s.skills.unshift(s.uniq);
 const g=s.apt.slice(6).map(a=>LV.indexOf(a));s.strategy=STRAT[g.indexOf(Math.max(...g))];const st=x[15][Object.keys(x[15]).sort()[0]];if(s.stats.every(v=>!+v)||s.fresh){s.stats=[...st];s.fresh=false}}
-const newRival=()=>({uma:'',stats:[...race.stats],strategy:race.strategy,mood:race.mood,skills:[...race.skills],apt:[...aptOf(race)],uniq:race.uniq});
+const newRival=()=>({uma:'',stats:[...race.stats],strategy:race.strategy,mood:race.mood,skills:[...race.skills],apt:[...aptOf(race)],uniq:race.uniq,star:race.star,ulv:race.ulv});
 /* carrega uma receita do Dream Uma numa das cavalas, sem mexer na receita aberta */
-function loadPlan(i,p){const keepPlan=plan,first={...race};plan=p;const c=calc();send(c);const got={uma:plan.uma,stats:[...race.stats],strategy:race.strategy,skills:[...race.skills],apt:race.apt?[...race.apt]:null,uniq:+uniqueOf(c)||null};plan=keepPlan;Object.assign(race,first);
+function loadPlan(i,p){const keepPlan=plan,first={...race};plan=p;const c=calc();send(c);const got={uma:plan.uma,stats:[...race.stats],strategy:race.strategy,skills:[...race.skills],apt:race.apt?[...race.apt]:null,uniq:+uniqueOf(c)||null,star:c.u?star(c.u,plan.star):3,ulv:plan.ulv||3};plan=keepPlan;Object.assign(race,first);
 const t=i?(race.rival||(race.rival=newRival())):race;Object.assign(t,got);aptOf(t);rside=i;rres=null;keep()}
 function sidePanel(i){const s=sideObj(i),k=sidePath(i)+'.',a=aptOf(s),L=[...LV].reverse().map(x=>[x,x]),r=D.R[race.name||0],surf=r[4]==1?0:1,di=distIdx(),si=6+Math.max(0,STRAT.indexOf(s.strategy));
-return`<div class="rhead">${face('U',s.uma,k+'uma')}<div class="rstats"><div class="stats final">${ST.map((n,j)=>`<div><b>${n}</b><span>${rank(+s.stats[j])}<input type="number" min="1" max="2500" data-k="${k}stats.${j}" aria-label="${n}" value="${s.stats[j]}"></span></div>`).join('')}</div>
+return`<div class="rhead">${face('U',s.uma,k+'uma')}<div class="rstats"><div class="stats final">${ST.map((n,j)=>`<div><b>${n}</b><span>${rank(+s.stats[j])}<input type="number" min="1" max="2500" data-k="${k}stats.${j}" aria-label="${n}" value="${s.stats[j]}"></span></div>`).join('')}</div>${evalCard(i)}
 <div class="row">${sel(k+'apt.'+surf,'Apt. '+(surf?'Dirt':'Turf'),L,a[surf])}${sel(k+'apt.'+di,'Apt. '+['Sprint','Mile','Medium','Long'][di-2],L,a[di])}${sel(k+'strategy','Estilo',STRAT.map(x=>[x,GL[x]]),s.strategy)}${sel(k+'apt.'+si,'Apt. estilo',L,a[si])}${sel(k+'mood','Humor',[[2,'Great'],[1,'Good'],[0,'Normal'],[-1,'Bad'],[-2,'Awful']],s.mood??race.mood)}</div></div></div>
 <div class="row"><button data-rplan="${i}">Usar a cavala criada</button><label class="filebtn">Carregar JSON<input type="file" accept=".json" data-rimp="${i}"></label>${i?`<button data-rcopy="1">Copiar a cavala 1</button><button data-rdrop="1">Remover</button>`:''}</div>
 <h3>Skills (${s.skills.length})</h3><div class="rskills">${s.skills.map((id,n)=>`<div class="rsk"><button class="sk k${cl(D.S[id])}" data-open="S.${id}">${sic(id)}<span>${esc(sn(id))}</span></button><button class="x" data-rdel="${i}.${n}" aria-label="Remover ${esc(sn(id))}">×</button></div>`).join('')}<button class="add" data-radd="${i}">+ Adicionar skill</button></div>`}
@@ -559,3 +559,30 @@ else if(d.exdel){if(EX.del!=d.exdel){EX.del=d.exdel;return keep()}EX.del='';try{
 else if(d.exsave){const data=JSON.stringify({extras:EX.items}),filename='meus-dados.json';try{const dl=window.claude&&await claude.use('downloads');if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}}catch(x){}return}
 keep()});
 setTimeout(exStart);
+
+/* avaliação geral (rank), mesma conta da calculadora da UmaTools (GPL-3.0) */
+const RSC=(()=>{const A=[5,8,10,13,16,18,21,24,26,28,29,30,31,33,34,35,39,41,42,43,52,55,66,68,68],B=[79,80,81,83,84,85,86,88,89,90,92,93,94,96,97,98,100,101,102,103,105,106,107,109,110,111,113,114,115,117,118,119,121,122,123,124,126,127,128,130,131,132,134,135,136,138,139,140,141,143,144,145,147,148,149,151,152,153,155,156,157,159,160,161,162,164,165,166,168,169,170,172,173,174,176,177,178,179,181,182,182];
+const t=[0];let r=0,i=0;for(let c=1;c<=1200;c++){if(c<=49)i=0;else if(c<=99)i=1;else if(c%50==0)i++;r+=A[i];t[c]=Math.round(r/10)}
+r=38413;i=0;for(let c=1201;c<=2000;c++){if(c<=1209)i=0;else if(c<=1219)i=1;else if(c%10==0)i++;r+=B[i];t[c]=Math.round(r/10)}
+r=142796;i=0;let q=183;for(let c=2001;c<=2500;c++){if(i>=25){q++;i=0}r+=q;i++;t[c]=Math.round(r/10)}return t})();
+const RMUL={S:1.1,A:1.1,B:.9,C:.9,D:.8,E:.8,F:.8,G:.7},RROLE=['Sprint','Mile','Medium','Long','Front','Pace','Late','End'];
+function skillPts(id,apt){const v=D.SV[id];if(v==null)return 0;if(typeof v=='number')return v;const[base,role,...by]=v,L=role.split('/').filter(x=>RROLE.includes(x)),grade=x=>apt[2+RROLE.indexOf(x)]||'G';
+if(role.includes('/')){let val=Math.fround(base);for(const g of [L.filter(x=>RROLE.indexOf(x)<4),L.filter(x=>RROLE.indexOf(x)>=4)])if(g.length)val=Math.fround(val*Math.fround(Math.max(...g.map(x=>RMUL[grade(x)]))));return L.length?Math.round(val):base}
+if(!L.length)return base;const m=RMUL[grade(L[0])];return by[m==1.1?0:m==.9?1:m==.8?2:3]}
+/* numa mesma família vale só a melhor (dourada substitui a branca, ◎ substitui ○); a única conta pelo nível */
+function evalUma({stats,apt,skills,star,ulv,uniq}){const st=stats.reduce((n,v)=>n+RSC[Math.max(0,Math.min(2500,Math.floor(+v)||0))],0),best=new Map();
+for(const id of skills){if(!D.S[id]||tier(id)==4)continue;const k=famOf(id),p=skillPts(id,apt);if(!best.has(k)||p>best.get(k))best.set(k,p)}
+const sk=[...best.values()].reduce((a,b)=>a+b,0),un=uniq?ulv*(star<=2?120:170):0,total=Math.max(0,st+sk+un);let n=0;while(D.RK[n+1]&&total>=D.RK[n+1][0])n++;return{st,sk,un,total,rank:D.RK[n][1],next:D.RK[n+1]}}
+/* skills que a cavala criada leva: compradas, com a dourada/evoluída no lugar das anteriores */
+function boughtSkills(c){const s=[...Object.keys(plan.buy).filter(i=>c.H[i]).map(Number)];for(const g of s.filter(i=>tier(i)==1)){for(const w of whitesOf(c,g)){const n=s.indexOf(+w);if(n>=0)s.splice(n,1)}const e=upOf(c,g);if(e)s[s.indexOf(g)]=+e}return s}
+function evalInput(who){if(who=='p'){const c=calc();return{stats:c.stats.map((v,i)=>+plan.final?.[i]||v),apt:finalApt(c),skills:boughtSkills(c),star:c.u?star(c.u,plan.star):3,ulv:plan.ulv||3,uniq:!!c.u,empty:!c.u&&!plan.final?.some(Boolean)}}
+const s=sideObj(+who);return{stats:s.stats,apt:aptOf(s),skills:s.skills,star:s.star||3,ulv:s.ulv||3,uniq:!!(s.uma||s.uniq),empty:false}}
+const rankTone=r=>/^L/.test(r)?'l':/^U/.test(r)?'u':r.startsWith('SS')?'ss':r[0].toLowerCase();
+const fmt=n=>n.toLocaleString(document.documentElement?.lang||'en');
+const evalSel=(lab,attr,who,val,opts)=>`<label>${lab}<select data-${attr}="${who}">${opts.map(([v,n])=>`<option value="${v}" ${v==val?'selected':''}>${n}</option>`).join('')}</select></label>`;
+function evalCard(who){const x=evalInput(who);if(x.empty)return`<div class="evalc" data-eval="${who}"><p class="hint">Escolha uma cavala para ver a avaliação.</p></div>`;const r=evalUma(x);
+return`<div class="evalc" data-eval="${who}"><b class="erank t-${rankTone(r.rank)}">${r.rank}</b><div class="etxt"><span>Avaliação</span><strong>${fmt(r.total)}</strong><small><span>Status</span> ${fmt(r.st)} · <span>Skills</span> ${fmt(r.sk)} · <span>Única</span> ${fmt(r.un)}</small>${r.next?`<small><span>Próximo rank</span> ${r.next[1]} (+${fmt(r.next[0]-r.total)})</small>`:''}</div>
+<div class="eopt">${who=='p'?'':evalSel('Estrelas','est',who,x.star,[1,2,3,4,5].map(n=>[n,n+'★']))}${x.uniq?evalSel('Nível da única','ulv',who,x.ulv,[1,2,3,4,5,6].map(n=>[n,'Lv '+n])):''}</div></div>`}
+const evalRefresh=()=>document.querySelectorAll('[data-eval]').forEach(el=>{const t=document.createElement('template');t.innerHTML=evalCard(el.dataset.eval);el.replaceWith(t.content.firstChild)});
+document.addEventListener('input',e=>{if(e.target.matches('input[data-final]'))setTimeout(evalRefresh)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset,who=d.ulv??d.est;if(who==null)return;const o=who=='p'?plan:sideObj(+who);o[d.ulv!=null?'ulv':'star']=+t.value;keep();$(`[data-${d.ulv!=null?'ulv':'est'}="${who}"]`)?.focus({preventScroll:true})});
