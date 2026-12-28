@@ -608,46 +608,62 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&skOpen&&!document.qu
 if(typeof window!='undefined'&&window.matchMedia)window.matchMedia('(max-width:700px)')?.addEventListener?.('change',()=>keep());
 
 /* melhor uso do SP: escolhe, entre as skills disponíveis na cavala criada, o conjunto que mais rende na corrida */
-const OPT={sp:'',busy:false,msg:'',res:null};
+const OPT={sp:'',busy:false,msg:'',res:null,own:[],uma:''};
+/* skills já confirmadas como compradas nesta análise: valem só para a mesma cavala */
+const owned=()=>{if(OPT.uma!=plan.uma){OPT.uma=plan.uma;OPT.own=[]}return OPT.own};
 const optKey=i=>JSON.stringify([{...race,skills:0,rival:race.rival&&{...race.rival,skills:0}},i,plan.uma,plan.hint,plan.lb,plan.cards,plan.extra,plan.up,plan.inc]);
 const optSide=()=>rside&&race.rival?1:0;
 function optOptions(c){const ids=Object.keys(c.H).map(Number).filter(i=>D.S[i]&&tier(i)<2&&!sn(i).includes('×'));
 return ids.map(id=>{if(tier(id)==1){const req=reqOf(c,id).map(Number);return{id,sim:+(upOf(c,id)||id),fam:famOf(id),buy:[id,...req],cost:[id,...req].reduce((n,x)=>n+c.cost(x),0)}}
-const pre=sn(id).includes('◎')?ids.filter(x=>x!=id&&famOf(x)==famOf(id)&&tier(x)==0&&sn(x).includes('○')):[];return{id,sim:id,fam:famOf(id),buy:[...pre,id],cost:[...pre,id].reduce((n,x)=>n+c.cost(x),0)}})}
-async function optimize(){const i=optSide(),sp=Math.floor(+OPT.sp);if(OPT.busy)return;if(!(sp>0)){OPT.msg='Informe quantos SP você tem.';OPT.res=null;return keep()}
-const c=calc(),N=40,key=optKey(i),stop={},say=t=>{OPT.msg=t;const p=$('#oprog');if(p)p.textContent=t};OPT.busy=true;OPT.res=null;say('Testando skills…');keep();
-try{const own=uniqueOf(c),base=own?[+own]:[];
+const need=sn(id).includes('◎')?ids.find(x=>famOf(x)==famOf(id)&&tier(x)==0&&sn(x).includes('○')):undefined,buy=need?[need,id]:[id];return{id,sim:id,fam:famOf(id),need,buy,cost:buy.reduce((n,x)=>n+c.cost(x),0)}})}
+/* degrau dentro da família: ○ (ou branca) < ◎ < dourada */
+const lvl=o=>tier(o.id)==1?2:sn(o.id).includes('◎')?1:0;
+async function optimize(){const i=optSide(),sp=Math.floor(+OPT.sp);if(OPT.busy)return;const mine=[...owned()];if(!(sp>0)&&!mine.length){OPT.msg='Informe quantos SP você tem.';OPT.res=null;return keep()}
+const c=calc(),N=30,key=optKey(i),stop={},say=t=>{OPT.msg=t;const p=$('#oprog');if(p)p.textContent=t};OPT.busy=true;OPT.res=null;say('Testando skills…');keep();
+try{const own=uniqueOf(c),base=own?[+own]:[],have=new Set(mine.flatMap(o=>o.buy));
 const sim=async(list,n=N,seed=0)=>{await new Promise(z=>setTimeout(z));if(optKey(i)!=key)throw stop;const s=race.seed;race.seed=(+s||1)+seed;try{return simulate(i,list,n)}finally{race.seed=s}};
 /* ganho em corpos, corrida a corrida com o mesmo sorteio */
 const gain=(a,b)=>avg(a.runs.map((r,k)=>(b.runs[k].raw-r.raw)*r.tr.at(-1)[2]/2.5));
-const zero=await sim(base),ev={},value=async set=>{const l=[...base,...set.map(o=>o.sim)],k=[...l].sort().join();return ev[k]??(ev[k]=gain(await sim(l),zero))};
-let all=optOptions(c).filter(o=>o.cost<=sp),skipped=0;const usable=[];
-for(let n=0;n<all.length;n++){say(`Testando skill ${n+1} de ${all.length}…`);const o=all[n],run=await sim([...base,o.sim]);if(run.miss.includes(o.sim)){skipped++;continue}o.one=gain(run,zero);ev[[...base,o.sim].sort().join()]=o.one;usable.push(o)}
-const cost=set=>set.reduce((n,o)=>n+o.cost,0),swap=(set,o)=>[...set.filter(x=>x.fam!=o.fam),o];
-/* 1) escolha passo a passo: a que mais soma por SP ao que já foi escolhido (pega combinações, como recuperação) */
-let set=[],val=0,step=0;const rank=new Map(usable.map(o=>[o,{r:o.one/Math.max(1,o.cost),at:0}]));
-for(;;){say(`Montando a melhor combinação (${set.length} escolhidas)…`);const can=usable.filter(o=>!set.includes(o)&&cost(swap(set,o))<=sp);if(!can.length)break;let best=null,tries=0;
-while(tries<15){can.sort((a,b)=>rank.get(b).r-rank.get(a).r);const o=can.find(x=>rank.get(x).at!=step+1);if(!o||(rank.get(can[0]).at==step+1&&rank.get(can[0]).r>0))break;const next=swap(set,o),v=await value(next),d=v-val,extra=cost(next)-cost(set);rank.set(o,{r:d/Math.max(1,extra),at:step+1,d,v});tries++}
-for(const o of can){const x=rank.get(o);if(x.at==step+1&&x.d>=.03&&(!best||x.r>rank.get(best).r))best=o}
-if(!best)break;set=swap(set,best);val=rank.get(best).v;step++}
-/* 2) combinação pela soma dos ganhos individuais; fica a que render mais */
-const dp=Array.from({length:sp+1},()=>({v:0,s:[]})),fams=new Map();for(const o of usable.filter(o=>o.one>=.03)){if(!fams.has(o.fam))fams.set(o.fam,[]);fams.get(o.fam).push(o)}
-for(const g of fams.values())for(let m=sp;m>0;m--)for(const o of g)if(o.cost<=m&&dp[m-o.cost].v+o.one>dp[m].v+1e-9&&!dp[m-o.cost].s.some(x=>x.fam==o.fam))dp[m]={v:dp[m-o.cost].v+o.one,s:[...dp[m-o.cost].s,o]};
-say('Comparando as combinações…');if(dp[sp].s.length){const v=await value(dp[sp].s);if(v>val){set=dp[sp].s;val=v}}
+/* numa mesma família a dourada substitui a branca já escolhida ou comprada */
+const swap=(set,o)=>[...set.filter(x=>x.fam!=o.fam),o],full=set=>set.reduce(swap,mine),price=o=>o.buy.filter(x=>!have.has(x)).reduce((n,x)=>n+c.cost(x),0),cost=set=>set.reduce((n,o)=>n+price(o),0),ids=set=>[...base,...full(set).map(o=>o.sim)];
+const ready=(o,set)=>!o.need||full(set).some(x=>x.id==o.need);
+const zero=await sim(base),ev={},value=async set=>{const l=ids(set),k=[...l].sort().join();return ev[k]??(ev[k]=gain(await sim(l),zero))};
+const start=await value([]),usable=[];let skipped=0;
+const all=optOptions(c).filter(o=>!have.has(o.id)&&price(o)<=sp&&!mine.some(x=>x.fam==o.fam&&lvl(x)>=lvl(o)));
+for(const o of all){const run=await sim([o.sim],N);if(run.miss.includes(o.sim)){skipped++;continue}usable.push(o)}
+/* a cada skill escolhida, todas as que sobraram são testadas de novo junto com o que já está no conjunto */
+let set=[],val=start,n=0;
+for(;;){const can=usable.filter(o=>!set.includes(o)&&!set.some(x=>x.fam==o.fam&&lvl(x)>=lvl(o))&&ready(o,set)&&cost(swap(set,o))<=sp);if(!can.length)break;let best=null;
+for(let k=0;k<can.length;k++){say(`Escolhendo a ${set.length+1}ª skill: teste ${k+1} de ${can.length}…`);const o=can[k],next=swap(set,o),v=await value(next),d=v-val,extra=cost(next)-cost(set),r=d/Math.max(1,extra);if(!set.length&&!o.need)o.one=d;if(d>=.03&&(!best||r>best.r))best={o,r,v}}
+if(!best)break;set=swap(set,best.o);val=best.v;if(++n>60)break}
+/* combinação pela soma dos ganhos individuais; fica a que render mais */
+say('Comparando as combinações…');const dp=Array.from({length:sp+1},()=>({v:0,s:[]})),fams=new Map();for(const o of usable.filter(o=>!o.need&&o.one>=.03)){if(!fams.has(o.fam))fams.set(o.fam,[]);fams.get(o.fam).push(o)}
+for(const g of fams.values())for(let m=sp;m>0;m--)for(const o of g){const p=price(o);if(p<=m&&dp[m-p].v+o.one>dp[m].v+1e-9&&!dp[m-p].s.some(x=>x.fam==o.fam))dp[m]={v:dp[m-p].v+o.one,s:[...dp[m-p].s,o]}}
+if(dp[sp].s.length){const v=await value(dp[sp].s);if(v>val){set=dp[sp].s;val=v}}
 /* tira o que não faz falta, para não gastar SP à toa */
-for(const o of [...set].sort((a,b)=>b.cost-a.cost)){const rest=set.filter(x=>x!=o),v=await value(rest);if(v>=val-.02){set=rest;val=Math.max(v,0)}}
+for(const o of [...set].sort((a,b)=>price(b)-price(a))){const rest=set.filter(x=>x!=o),v=await value(rest);if(v>=val-.02){set=rest;val=v}}
+/* um ◎ que não faz falta volta a ser só o ○ */
+for(const o of set.filter(x=>x.need)){const lower=usable.find(x=>x.id==o.need);if(!lower)continue;const next=swap(set,lower),v=await value(next);if(v>=val-.02){set=next;val=v}}
+/* ordem de compra: a cada passo, a que mais soma por SP ao que já foi comprado */
+say('Definindo a ordem de compra…');const rows=[];let done=[],cur=start;const left=set.flatMap(o=>{const lower=o.need&&!have.has(o.need)&&usable.find(x=>x.id==o.need);return lower?[lower,o]:[o]});
+while(left.length){let best=null;for(const o of left.filter(o=>ready(o,done))){const next=swap(done,o),v=await value(next),extra=cost(next)-cost(done),r=(v-cur)/Math.max(1,extra);if(!best||r>best.r)best={o,r,v,extra,next}}if(!best)break;rows.push({...best.o,cost:best.extra,add:best.v-cur});done=best.next;cur=best.v;left.splice(left.indexOf(best.o),1)}
 /* conferência em corridas com outro sorteio */
-say('Conferindo em 100 corridas novas…');const z2=await sim(base,100,7919),after=await sim([...base,...set.map(o=>o.sim)],100,7919),now=await sim(sideObj(i).skills,100,7919);
-const rows=[];for(const o of set){const without=await sim([...base,...set.filter(x=>x!=o).map(x=>x.sim)],100,7919);rows.push({...o,loss:gain(after,without)})}
-OPT.res={key,i,sp,used:cost(set),rows:rows.sort((a,b)=>b.loss-a.loss),total:gain(after,z2),now:gain(now,z2),hp:after.runs.filter(r=>r.out).length,skipped,base,tested:usable.length};OPT.msg=''}
+say('Conferindo em 100 corridas novas…');const z2=await sim(base,100,7919),after=await sim(ids(set),100,7919),now=await sim(sideObj(i).skills,100,7919);
+OPT.res={key,i,sp,used:cost(set),rows,total:gain(after,z2),now:gain(now,z2),hp:after.runs.filter(r=>r.out).length,skipped,base,tested:usable.length,final:ids(set)};OPT.msg=''}
 catch(x){OPT.msg=x===stop?'A cavala ou a corrida mudou. Calcule de novo.':'Não foi possível calcular: '+x.message}finally{OPT.busy=false;keep()}}
 const posDep=id=>(D.F[id]?.[1]||[]).some(x=>POSDEP.test((x[1]||'')+'&'+(x[2]||'')));
 function optBox(){const i=optSide(),ok=plan.uma&&sideObj(i).uma==plan.uma,r=OPT.res&&OPT.res.i==i&&OPT.res.key==optKey(i)?OPT.res:null;
 if(!ok)return`<div class="optbox"><h3>Melhor uso do SP</h3><p class="hint">Monte a cavala na aba de criação e use o botão "Usar a cavala criada". Aí o site escolhe, entre as skills disponíveis para ela, o que comprar para esta corrida.</p></div>`;
-return`<div class="optbox"><h3>Melhor uso do SP</h3><p class="hint">Escolhe, entre as skills disponíveis na cavala criada (com os descontos das dicas), as que mais rendem nesta corrida.</p><div class="row"><label>SP disponível<input type="number" id="osp" min="0" max="9999" inputmode="numeric" placeholder="1800" value="${esc(OPT.sp)}"></label><button type="button" class="on" data-opt="1" ${OPT.busy?'disabled':''}>Calcular melhor compra</button></div><p id="oprog" role="status">${esc(OPT.msg)}</p>
-${r?(r.rows.length?`<p class="verdict"><span>Ganho estimado</span>: <b>${f(r.total)} corpos</b> <span>à frente de correr só com a única.</span> <span>Com as skills atuais</span>: ${f(r.now)}. <span>SP usado</span>: <b>${r.used}</b> / ${r.sp}.</p><div class="scrollx"><table class="rt"><tr><th>Comprar</th><th>SP</th><th>Corpos que perde sem ela</th></tr>${r.rows.map(o=>`<tr><th><button type="button" class="lnk" data-open="S.${o.sim}">${esc(sn(o.sim))}</button>${posDep(o.sim)?' *':''}${o.buy.length>1?`<small class="opre">+ ${o.buy.filter(x=>x!=o.id).map(x=>esc(sn(x))).join(', ')}</small>`:''}</th><td>${o.cost}</td><td>${f(o.loss)}</td></tr>`).join('')}</table></div>${r.rows.some(o=>posDep(o.sim))?`<p class="hint">* depende da posição ou das outras corredoras.</p>`:''}${r.hp?`<p class="warn"><span>Ainda fica sem HP antes do fim em</span> ${r.hp}/100.</p>`:''}<div class="row"><button type="button" data-optuse="1">Usar estas skills na corrida</button></div>`:`<p class="warn">Nenhuma skill disponível fez diferença que dê para medir com esse SP nesta corrida.</p>`)+`<p class="hint"><span>Skills testadas</span>: ${r.tested}. <span>É uma estimativa do simulador: não há adversárias de verdade, e skills que dependem de posição são sorteadas.</span></p>`:''}</div>`}
+const mine=owned();return`<div class="optbox"><h3>Melhor uso do SP</h3><p class="hint">Escolhe, entre as skills disponíveis na cavala criada (com os descontos das dicas), as que mais rendem nesta corrida.</p><div class="row"><label>SP disponível<input type="number" id="osp" min="0" max="9999" inputmode="numeric" placeholder="1800" value="${esc(OPT.sp)}"></label><button type="button" class="on" data-opt="1" ${OPT.busy?'disabled':''}>Calcular melhor compra</button></div><p id="oprog" role="status">${esc(OPT.msg)}</p>
+${mine.length?`<p class="hint"><span>Já compradas nesta análise</span>: ${mine.map(o=>esc(sn(o.sim))).join(', ')}. <button type="button" class="lnk" data-optreset="1" ${OPT.busy?'disabled':''}>Recomeçar</button></p>`:''}
+${r?(r.rows.length?`<p class="verdict"><span>Ganho estimado</span>: <b>${f(r.total)} corpos</b> <span>à frente de correr só com a única.</span> <span>Com as skills atuais</span>: ${f(r.now)}. <span>SP usado</span>: <b>${r.used}</b> / ${r.sp}.</p><div class="scrollx"><table class="rt"><tr><th>Ordem de compra</th><th>SP</th><th>Corpos a mais</th><th></th></tr>${r.rows.map((o,n)=>`<tr><th>${n+1}. <button type="button" class="lnk" data-open="S.${o.sim}">${esc(sn(o.sim))}</button>${posDep(o.sim)?' *':''}${o.buy.length>1&&!o.need?`<small class="opre">+ ${o.buy.filter(x=>x!=o.id).map(x=>esc(sn(x))).join(', ')}</small>`:''}</th><td>${o.cost}</td><td>${f(o.add)}</td><td><button type="button" data-optgot="${n}">Comprei</button></td></tr>`).join('')}</table></div>${r.rows.some(o=>posDep(o.sim))?`<p class="hint">* depende da posição ou das outras corredoras.</p>`:''}${r.hp?`<p class="warn"><span>Ainda fica sem HP antes do fim em</span> ${r.hp}/100.</p>`:''}<div class="row"><button type="button" data-optuse="1">Usar estas skills na corrida</button></div>`:`<p class="warn">Nenhuma skill disponível fez diferença que dê para medir com esse SP nesta corrida.</p>`)+`<p class="hint"><span>Skills testadas</span>: ${r.tested}. <span>É uma estimativa do simulador: não há adversárias de verdade, e skills que dependem de posição são sorteadas.</span></p>`:''}</div>`}
 document.addEventListener('input',e=>{if(e.target.id=='osp')OPT.sp=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='osp')optimize()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-opt]'))return optimize();if(!e.target.closest('[data-optuse]'))return;const r=OPT.res;if(!r)return;plan.buy={};for(const o of r.rows)for(const x of o.buy)plan.buy[x]=1;sideObj(r.i).skills=[...r.base,...r.rows.map(o=>o.sim)];rres=null;OPT.msg='Skills aplicadas na corrida e marcadas na cavala criada. Agora simule para ver.';keep()});
-/* ◎ substitui ○: os dois podem estar comprados, mas só um corre */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-opt],[data-optuse],[data-optgot],[data-optreset]');if(!t||OPT.busy)return;const d=t.dataset,r=OPT.res;
+if(d.opt)return optimize();
+if(d.optreset){OPT.own=[];OPT.res=null;OPT.msg='';return keep()}
+if(!r)return;
+if(d.optgot!=null){const o=r.rows[+d.optgot],{cost,add,one,...pick}=o,had=new Set(owned().flatMap(x=>x.buy)),c=calc(),paid=o.buy.filter(x=>!had.has(x)).reduce((n,x)=>n+c.cost(x),0);OPT.own=[...owned().filter(x=>x.fam!=o.fam),pick];OPT.sp=String(Math.max(0,r.sp-paid));for(const x of o.buy)plan.buy[x]=1;sideObj(r.i).skills=[...r.base,...OPT.own.map(x=>x.sim)];rres=null;return optimize()}
+plan.buy={};for(const o of [...owned(),...r.rows])for(const x of o.buy)plan.buy[x]=1;sideObj(r.i).skills=[...r.final];rres=null;OPT.msg='Skills aplicadas na corrida e marcadas na cavala criada. Agora simule para ver.';keep()});
+/* ◎ é a melhoria do ○: com os dois marcados, vale o ◎ */
 function semDuplaBolinha(l){const top=new Set(l.filter(i=>sn(i).includes('◎')).map(i=>famOf(i)));return l.filter(i=>!(top.has(famOf(i))&&sn(i).includes('○')))}
