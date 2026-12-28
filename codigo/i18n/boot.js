@@ -15,11 +15,13 @@ if(en){
  const b=document.querySelector('#back');b.title='Back';b.setAttribute('aria-label','Back');
  const x=document.querySelector('.x');x.title='Close';x.setAttribute('aria-label','Close');
  document.querySelector('#nav').setAttribute('aria-label','Main');
+}else{
+ /* descrições em português; o original em inglês fica em s[12] e aparece ao passar o mouse */
+ for(const k in D.S){const s=D.S[k];if(D.PT[k]){s[12]=s[9];s[9]=D.PT[k]}}
 }
 const s=document.createElement('script');s.textContent=document.getElementById(en?'app-en':'app-pt').textContent;document.body.appendChild(s);
 if(saved){Object.assign(plan,saved.plan);Object.assign(race,saved.race);tab=saved.tab;lib=saved.lib;render();try{sessionStorage.removeItem('dreamUmaState')}catch(e){}}
-const btn=document.createElement('button');btn.id='langbtn';btn.type='button';btn.textContent=en?'Português':'English';btn.lang=en?'pt-BR':'en';
-btn.setAttribute('aria-label',en?'Mudar para português':'Switch to English');
+const btn=document.createElement('button');btn.id='langbtn';btn.type='button';btn.textContent=en?'Change to Portuguese':'Mudar para inglês';
 btn.onclick=()=>{const next=en?'pt':'en';let ok=false;try{localStorage.setItem('dreamUmaLang',next);ok=localStorage.getItem('dreamUmaLang')==next}catch(e){}
  window.name=ok?'':'du:'+next;try{sessionStorage.setItem('dreamUmaState',JSON.stringify({plan,race,tab,lib}))}catch(e){}location.reload()};
 document.querySelector('header .hin').appendChild(btn);
