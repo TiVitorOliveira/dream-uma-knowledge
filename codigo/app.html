@@ -23,7 +23,7 @@ for(const k in find)$('#d'+k).innerHTML=[...find[k].keys()].map(n=>`<option valu
 const sel=(id,lab,opts,v)=>`<label>${lab}<select data-k="${id}">${opt(opts,v)}</select></label>`,num=(id,lab,v)=>`<label>${lab}<input type="number" data-k="${id}" value="${v}"></label>`,pick=(id,lab,list,v='')=>`<label>${lab}<input list="${list}" data-k="${id}" value="${esc(v)}" placeholder="digite para buscar"></label>`;
 const gpar=()=>({uma:'',blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[]});
 const par=()=>({blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[],gp:[gpar(),gpar()]});
-let plan={uma:'',sce:-1,cards:['','','','','',''],parents:[par(),par()],buy:{},hint:{},lb:[4,4,4,4,4,4],final:['','','','',''],finalApt:[],inc:{par:true,sce:true,sup:true},merge:{},up:{},extra:[]},
+let plan={uma:'',sce:-1,cards:['','','','','',''],parents:[par(),par()],buy:{},hint:{},lb:[4,4,4,4,4,4],final:['','','','',''],finalApt:[],inc:{par:true,sce:true,sup:true},merge:{},up:{},extra:[],skip:{}},
 race={name:'',stats:[1000,800,800,400,600],strategy:'Senkou',dist:'A',surf:'A',style:'A',mood:2,ground:1,skills:[]},tab='lib',lib='U',q='',glob=false,last,prev;
 const get=k=>k.split('.').reduce((o,x)=>o[x],{plan,race}),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],{plan,race})[l]=v};
 

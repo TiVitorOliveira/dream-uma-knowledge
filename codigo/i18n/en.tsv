@@ -596,7 +596,7 @@ treino|train.
 Status iniciais / Aptidão|Initial stats / Aptitude
 Status finais / Aptidão|Final stats / Aptitude
 Calculado com o que você escolheu: a cavala, os support cards e os parentes. É de onde ela começa, antes do treino.|Calculated from what you picked: the Uma, support cards and parents. It is where she starts, before training.
-Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills marcadas na lista, que são o seu plano de skills. Campo vazio usa o valor inicial.|Enter how the Uma actually ended up, to take her to the race. The skills marked in the list go with her: they are your skill plan. An empty field uses the initial value.
+Informe como a cavala terminou de verdade, para levar à corrida. Vão junto as skills compradas. Campo vazio usa o valor inicial.|Enter how the Uma actually ended up, to take her to the race. The bought skills go with her. An empty field uses the initial value.
 Toque numa skill para adicioná-la como comprada.|Tap a skill to add it as bought.
 Explicação|Explanation
 Evento aleatório|Random event
@@ -644,3 +644,13 @@ Comprei|Bought it
 Escolhendo a |Choosing skill #
 ª skill: teste |: test 
 Definindo a ordem de compra…|Working out the buying order…
+Selecionada|Selected
+Selecionadas (|Selected (
+Entra na análise de compra|Included in the purchase analysis
+Compradas: |Bought: 
+Toque numa skill para adicioná-la às selecionadas.|Tap a skill to add it to the selected ones.
+Parte do que você já comprou e testa, uma a uma, as skills selecionadas na cavala criada (com os descontos das dicas).|Starts from what you have already bought and tests, one by one, the selected skills of the Uma you made (with hint discounts).
+Já compradas|Already bought
+à frente de correr com o que você já comprou.|ahead of running with what you have already bought.
+Testar estas skills na corrida|Test these skills in the race
+Skills colocadas na corrida para testar. Nada foi marcado como comprado.|Skills put in the race for testing. Nothing was marked as bought.
