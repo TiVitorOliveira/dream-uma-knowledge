@@ -1,6 +1,6 @@
 /* Dream Uma: escolhe o idioma, carrega o app e mostra os créditos. GPL-3.0-or-later. */
 (()=>{
-let lang='pt',saved=null;
+let lang='en',saved=null;
 try{lang=localStorage.getItem('dreamUmaLang')||lang}catch(e){}
 if(/^du:/.test(window.name))lang=window.name.slice(3);
 try{saved=JSON.parse(sessionStorage.getItem('dreamUmaState'))}catch(e){}
