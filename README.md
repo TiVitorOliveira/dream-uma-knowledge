@@ -5,6 +5,9 @@ Planejador de carreira e simulador de corridas de Uma Musume Pretty Derby. Proje
 ## Como usar
 Baixe o repositório e abra `index.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
 
+## Importar do jogo
+Em **Faça uma cavala**, escolha **Importar do jogo** e envie prints (jogo em inglês, celular em pé): detalhes da cavala (abas Skills e Inspiration) e a tela de comprar skills. A leitura é feita no aparelho.
+
 ## Licença
 - **Código do Dream Uma:** GPL-3.0-or-later (arquivo `LICENSE`).
 - **Motor de corrida:** uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-or-later, modificado em 2026.
@@ -17,6 +20,7 @@ A licença **não** cobre o que é de terceiros:
 - Sparks brancas de corrida: conferidas em uma.guide e umamusu.wiki.
 - Avaliação (rank): fórmula, faixas e valor das skills da calculadora da UmaTools, GPL-3.0.
 - Afinidade: GameTora, sem licença declarada.
+- Leitura de prints: tesseract.js, Apache-2.0.
 - Imagens: umamusumedb (MIT vale para o repositório, não para as artes).
 
 Créditos completos em `LEIA-ME.txt`. Antes de tornar o repositório público, leia as

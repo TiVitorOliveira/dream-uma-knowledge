@@ -1,0 +1,205 @@
+/* ===== Importar do jogo: lê prints do Umamusume (em inglês, tela de celular) =====
+   Tudo acontece no aparelho. A posição de cada coisa é medida a partir do cabeçalho verde
+   (telas de detalhes) ou do painel de Skill Points (tela de compra), numa largura de 900 px. */
+let campMode='';
+const IMP={busy:false,msg:'',err:false,list:null,sp:'',reset:true,done:''};
+const TES='https://cdn.jsdelivr.net/npm/';
+let ocrW=null;
+function ocrLib(){return typeof Tesseract!='undefined'?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=TES+'tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('rede'))};document.head.appendChild(s)})}
+async function ocrWorker(){if(ocrW)return ocrW;await ocrLib();let t;const w=await Promise.race([Tesseract.createWorker('eng',1,{workerPath:TES+'tesseract.js@5.1.1/dist/worker.min.js',corePath:TES+'tesseract.js-core@5.1.1'}),new Promise((_,no)=>t=setTimeout(()=>no(new Error('tempo')),90000))]);clearTimeout(t);await w.setParameters({tessedit_pageseg_mode:'6'});return ocrW=w}
+
+/* imagem: coordenadas sempre em 900 px de largura; os recortes saem da resolução original */
+async function loadShot(file){const bmp=await createImageBitmap(file),cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+const k=bmp.width/900,H=Math.round(bmp.height/k),data=g.getImageData(0,0,cv.width,cv.height).data;
+const px=(x,y)=>{const i=(Math.min(cv.height-1,Math.max(0,Math.round(y*k)))*cv.width+Math.min(cv.width-1,Math.max(0,Math.round(x*k))))*4;return[data[i],data[i+1],data[i+2]]};
+return{cv,k,H,px}}
+const isGreen=([r,g,b])=>g>135&&g-b>60&&g-r>15;
+const isBg=([r,g,b])=>Math.min(r,g,b)>232&&Math.max(r,g,b)-Math.min(r,g,b)<9;
+const isGold=([r,g,b])=>r>215&&g>145&&b<150&&r-b>90;
+const sat=([r,g,b])=>Math.max(r,g,b)-Math.min(r,g,b);
+/* trechos seguidos em que o teste vale */
+function runs(y0,y1,test,min){const out=[];let s=-1;for(let y=y0;y<=y1;y++){const v=y<y1&&test(y);if(v&&s<0)s=y;if(!v&&s>=0){if(y-s>=min)out.push([s,y]);s=-1}}return out}
+
+/* recorte em preto e branco, ampliado, para o leitor. light = texto branco sobre cor */
+function textCanvas(sh,x,y,w,h,light){const{cv,k}=sh,z=2.4,c=document.createElement('canvas'),W=Math.round(w*z),H=Math.round(h*z),P=24;c.width=W+P*2;c.height=H+P*2;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(cv,x*k,y*k,w*k,h*k,P,P,W,H);
+const im=g.getImageData(P,P,W,H),d=im.data,lum=new Uint8Array(W*H),hist=new Array(256).fill(0);for(let i=0;i<W*H;i++){const j=i*4;lum[i]=(d[j]*299+d[j+1]*587+d[j+2]*114)/1000;hist[lum[i]]++}
+let acc=0,med=0;while(med<255&&(acc+=hist[med])<W*H*.6)med++;
+const ink=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const j=i*4,t=light==='r_dk'?lum[i]<138:light?Math.min(d[j],d[j+1],d[j+2])>188:lum[i]<med-Math.max(38,med*.27);ink[i]=t?1:0;d[j]=d[j+1]=d[j+2]=t?0:255}
+g.putImageData(im,P,P);return{c,ink,W,H,z}}
+async function readText(sh,x,y,w,h,light){const t=textCanvas(sh,x,y,w,h,light),wk=await ocrWorker(),r=await wk.recognize(t.c);return{text:r.data.text.replace(/\s+/g,' ').trim(),t}}
+/* recorte colorido pequeno, mostrado na revisão */
+function thumb(sh,x,y,w,h){const c=document.createElement('canvas');c.width=Math.round(w*.6);c.height=Math.round(h*.6);c.getContext('2d').drawImage(sh.cv,x*sh.k,y*sh.k,w*sh.k,h*sh.k,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+
+/* o leitor não distingue ○ de ◎: olha o último símbolo da última linha e vê se há algo no meio */
+function circleMark({ink,W,H}){const rows=runs(0,H,y=>{for(let x=0;x<W;x++)if(ink[y*W+x])return true;return false},14);if(!rows.length)return'';const[y0,y1]=rows.at(-1),cols=runs(0,W,x=>{for(let y=y0;y<y1;y++)if(ink[y*W+x])return true;return false},3);if(cols.length<2)return'';
+const[x0,x1]=cols.at(-1),r=runs(y0,y1,y=>{for(let x=x0;x<x1;x++)if(ink[y*W+x])return true;return false},1);if(!r.length)return'';const a=r[0][0],b=r.at(-1)[1],w=x1-x0,h=b-a;if(w<22||h<22||w/h<.8||w/h>1.25)return'';
+const count=(fx,fy,s)=>{let n=0;const cx=x0+w*fx,cy=a+h*fy,rx=Math.max(1,w*s),ry=Math.max(1,h*s);for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++)n+=ink[y*W+x]||0;return n};
+/* cantos vazios e bordas cheias = círculo */
+if(count(.08,.08,.05)||count(.92,.92,.05)||!count(.5,.05,.08)||!count(.05,.5,.08))return'';return count(.5,.5,.2)>3?'◎':'○'}
+
+const key=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+function lev(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
+const simi=(a,b)=>a&&b?1-lev(a,b)/Math.max(a.length,b.length):0;
+const inhName=/\s*\((herdada|inherited)\)$/;
+const bare=i=>D.S[i][0].replace(inhName,'').replace(/[○◎×]/g,'').trim();
+const unbare=s=>s.replace(/\bLvl?\.?\s*\d+\s*$/i,'').replace(/\s+[Oo0©®@Q°]{1,2}\)?\s*$/,'');
+/* cls: cor do card (branca, dourada, única, evoluída), comprável ou nada (qualquer) */
+const clsOk={r_w:i=>D.S[i][2]==1,r_g:i=>D.S[i][2]==2,r_u:i=>D.S[i][2]>=3&&D.S[i][2]<6,r_e:i=>D.S[i][2]==6,r_buy:i=>D.S[i][1]>0};
+function findSkill(text,cls,mark){const q=key(unbare(text)),full=key(text);if(q.length<3)return null;
+const all=Object.keys(D.S).filter(i=>!D.S[i][0].includes('×'));
+const score=i=>{const n=key(bare(i));return Math.max(simi(q,n),simi(full,n))};
+const best=l=>l.reduce((b,i)=>{const v=score(i);return v>b.v?{i,v}:b},{i:null,v:0});
+let r=best(cls?all.filter(clsOk[cls]):all);if(r.v<.62&&cls!='r_buy'){const o=best(all);if(o.v>r.v+.1)r=o}
+if(r.v<.6)return null;
+/* mesma família de nome: decide entre ○ e ◎ */
+const same=all.filter(i=>bare(i)==bare(r.i)&&D.S[i][2]==D.S[r.i][2]);
+let id=r.i;if(same.length>1){const want=mark||(/[©®@]\s*$/.test(text)?'◎':'○');id=same.find(i=>D.S[i][0].includes(want))||same.find(i=>D.S[i][0].includes('○'))||r.i}
+return{id:+id,v:r.v}}
+
+const PINK=[['turf',0],['dirt',1],['sprint',2],['mile',3],['medium',4],['long',5],['frontrunner',6],['pacechaser',7],['latesurger',8],['endcloser',9]];
+function findRace(text){const q=key(text.replace(/\bS\.?\s*$/,'Stakes').replace(/\bC\.?\s*$/,'Cup'));let b={r:-1,v:0};RSP.forEach((x,r)=>{const n=key(x[0]),v=Math.max(simi(q,n),n.includes('japanesederby')?simi(q,'japanesederby'):0);if(v>b.v)b={r,v}});return b.v>=.82?b:null}
+const scenarioSpark=t=>/finale|concert|unity\s*cup|ignited|grand\s*live|trackblazer|masters|climax\s*series|food\s*festival|l.?arc/i.test(t);
+
+function hue([r,g,b]){const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)return 0;const h=M==r?((g-b)/d)%6:M==g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360}
+/* letra de aptidão pela cor */
+function aptLetter(sh,cx,cy){const n={};let tot=0;for(let y=cy-15;y<=cy+15;y++)for(let x=cx-13;x<=cx+13;x++){const p=sh.px(x,y);if(sat(p)<70)continue;const h=hue(p),g=h<17?'A':h<34?'A':h<62?'S':h<165?'C':h<222?'D':h<262?'F':h<312?'E':'B';n[g]=(n[g]||0)+1;tot++}
+return tot<40?'G':Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
+
+function findHeader(sh){const r=runs(80,Math.round(sh.H*.45),y=>isGreen(sh.px(232,y))&&isGreen(sh.px(668,y))&&isGreen(sh.px(852,y)),45);return r.length?r[0][0]:-1}
+function findSP(sh){const r=runs(300,Math.round(sh.H*.55),y=>isGreen(sh.px(402,y))&&isGreen(sh.px(562,y))&&sh.px(840,y).every(v=>v>225),16);return r.length?(r[0][0]+r[0][1])/2:-1}
+
+function findUma(title,name){const n=key(name),t=key(title);let b={u:null,v:0};for(const u of D.U){const v=simi(n,key(u[1]))*2+simi(t,key(u[2]));if(v>b.v)b={u,v}}return b.v>=1.7?b.u:null}
+/* quem é dona de uma única (serve para nomear cavala e avós pela spark verde) */
+function uniqueOwner(id){const s=D.S[id];if(!s)return null;const o=s[2]>=3&&s[2]<6?id:Object.keys(D.S).find(i=>D.S[i][8]==id);const u=o&&D.S[o][7]?.[0];return D.U.find(x=>x[0]==u)||null}
+
+async function parseDetails(sh,hy){
+const out={kind:'',uma:null,name:'',stats:null,apt:null,skills:[],sparks:[],ulv:0,star:0,uniq:0};
+const vet=[60,330,620].map(x=>isGreen(sh.px(x,hy+648))),career=!vet.some(Boolean)&&(isGreen(sh.px(60,hy+753))||isGreen(sh.px(870,hy+753)));
+if(!vet.some(Boolean)&&!career)return null;
+out.kind=career?'k_car':'k_vet';
+const nm=(await readText(sh,career?420:398,hy+(career?124:92),career?350:395,career?94:102,career?'r_dk':false)).text,m=nm.match(/[\[\({|]\s*(.+?)\s*[\]\)}|]\s*(.+)/);
+out.name=m?m[2].trim():nm;out.uma=findUma(m?m[1]:'',out.name);
+out.stats=[];for(let i=0;i<5;i++){const t=(await readText(sh,32+i*167.5+66,hy+376,100,58,false)).text.replace(/[Oo]/g,'0').replace(/[lI|]/g,'1'),v=+(t.match(/\d{2,4}/)||[0])[0];out.stats.push(v>0&&v<=2500?v:0)}
+if(!out.stats.some(Boolean))out.stats=null;
+out.apt=[[336,480],[495,480],[336,530],[495,530],[654,530],[813,530],[336,580],[495,580],[654,580],[813,580]].map(([x,y])=>aptLetter(sh,x,hy+y));
+if(career){let n=0;for(let i=0;i<5;i++)if(isGold(sh.px(120+i*30,hy+293)))n++;out.star=n}
+const skillsTab=career?isGreen(sh.px(870,hy+753)):vet[0],inspTab=!career&&vet[1],y0=hy+(career?795:696),y1=hy+1345;
+if(skillsTab){for(const col of[38,455]){const rows=runs(y0,y1,y=>{let n=0,t=0;for(let x=col+262;x<col+394;x+=8){t++;if(!isBg(sh.px(x,y)))n++}return n/t>.8},56);
+for(const[a,b]of rows){const my=(a+b)/2,right=sh.px(col+318,b-9),left=sh.px(col+105,b-9),hr=hue(right),hl=hue(left);
+let cls='r_w';if(sat(right)>45&&hr>25&&hr<60)cls='r_g';if(sat(right)>30&&(hr>300||hr<10))cls='r_e';if(hl>80&&hl<230&&sat(left)>20&&(hr>255||hr<10))cls='r_u';
+const h=Math.min(b-a,74),{text,t}=await readText(sh,col+62,my-h/2+4,cls=='r_u'?262:330,h-10,false),mark=circleMark(t),f=findSkill(text,cls,mark);
+if(cls=='r_u'){const l=(await readText(sh,col+322,my-20,76,40,false)).text.match(/([1-6])\s*\D*$/);if(l)out.ulv=+l[1];if(f)out.uniq=f.id}
+out.skills.push({id:f?.id||0,text,got:true,thumb:thumb(sh,col,a,402,b-a),unique:cls=='r_u'})}}}
+if(inspTab){for(const col of[173,520]){const rows=runs(y0,y1,y=>{let n=0,t=0;for(let x=col+8;x<col+300;x+=9){t++;if(!isBg(sh.px(x,y)))n++}return n/t>.75},46);
+for(const[a,b]of rows){const p=sh.px(col+296,a+12),h=hue(p),s=sat(p),type=s<35?'white':h>180&&h<235?'blue':h>300||h<10?'pink':h>60&&h<130?'green':'white';
+let stars=0;for(const dx of[-29,0,29]){let gold=false;for(let y=b-7;y<=b+5&&!gold;y++)if(isGold(sh.px(col+167+dx,y)))gold=true;if(gold)stars++}
+const{text,t}=await readText(sh,col+40,a+4,290,32,type!='white');
+out.sparks.push({type,s:stars||1,text,mark:type=='white'?circleMark(t):'',y:a,col,thumb:thumb(sh,col,a,335,b-a+10)})}}
+out.sparks.sort((a,b)=>Math.abs(a.y-b.y)<20?a.col-b.col:a.y-b.y)}
+return out}
+
+async function parseShop(sh,sy){
+const out={kind:'k_shop',uma:null,name:'',stats:null,apt:null,skills:[],sparks:[],ulv:0,star:0,uniq:0,sp:null};
+{/* o SP é laranja: isola a cor antes de ler */
+const wk=await ocrWorker(),c=textCanvas(sh,640,sy-28,190,56,false),g=c.c.getContext('2d');g.drawImage(sh.cv,640*sh.k,(sy-28)*sh.k,190*sh.k,56*sh.k,24,24,c.W,c.H);const im=g.getImageData(24,24,c.W,c.H),d=im.data;
+for(let i=0;i<d.length;i+=4){const on=d[i]>190&&d[i+2]<150&&d[i+1]<200;d[i]=d[i+1]=d[i+2]=on?0:255}g.putImageData(im,24,24);const t=(await wk.recognize(c.c)).data.text.replace(/[Oo]/g,'0').match(/\d+/);if(t)out.sp=+t[0]}
+const icons=runs(Math.round(sy)+70,sh.H-300,y=>sat(sh.px(68,y))>70,74);
+for(const[a]of icons){/* a etiqueta rosa "Obtained" fica no lugar do custo */
+let top=-1;for(let y=a-40;y<a+130&&top<0;y++){const p=sh.px(686,y);if(p[0]>190&&p[1]<120&&p[2]>60&&p[2]<170)top=y}
+const got=top>=0,ic=got?top-30:a,{text}=await readText(sh,168,ic-52,440,42,false);
+/* o card colorido (arco-íris) é a única da própria cavala; os outros são skills que se compram */
+const rainbow=got&&[120,300,450,620,800].map(x=>hue(sh.px(x,ic-48))).some(h=>h>90&&h<230),f=findSkill(text,rainbow?'r_u':'r_buy',''),row={id:f?.id||0,text,got,cost:0,hint:0,thumb:thumb(sh,55,ic-58,590,56),unique:false};
+if(!got){const c=(await readText(sh,694,a+20,76,44,false)).text.replace(/[Oo]/g,'0').match(/\d{2,4}/);row.cost=c?+c[0]:0;
+const o=sh.px(668,a-28);if(o[0]>200&&o[1]>100&&o[1]<200&&o[2]<110){const t=(await readText(sh,672,a-48,128,24,true)).text.match(/L\w*\s*([1-5])/i);row.hint=t?+t[1]:0}}
+else if(f&&rainbow){row.unique=true;out.uniq=f.id}
+if(row.id||text.length>3)out.skills.push(row)}
+return out}
+
+async function parseShot(file){const sh=await loadShot(file),hy=findHeader(sh);if(hy>=0)return parseDetails(sh,hy);const sy=findSP(sh);return sy>=0?parseShop(sh,sy):null}
+
+/* junta as sparks de vários prints (rolagens) pelo trecho que se repete */
+const spKey=x=>x.type+key(x.text).slice(0,9)+x.s;
+function stitch(seqs){let l=seqs.filter(s=>s.length).map(s=>s.slice());const over=(a,b)=>{for(let n=Math.min(a.length,b.length);n>=2;n--){let same=0;for(let i=0;i<n;i++)if(simi(spKey(a[a.length-n+i]),spKey(b[i]))>.75)same++;if(same>=Math.ceil(n*.8))return n}return 0};
+const inside=(a,b)=>{for(let s=0;s+b.length<=a.length;s++){let same=0;b.forEach((x,i)=>{if(simi(spKey(a[s+i]),spKey(x))>.75)same++});if(same>=Math.ceil(b.length*.8))return true}return false};
+for(;;){let best=null;for(let i=0;i<l.length;i++)for(let j=0;j<l.length;j++){if(i==j)continue;if(inside(l[i],l[j])){best={i,j,n:l[j].length,sub:true};break}const n=over(l[i],l[j]);if(n&&(!best||!best.sub&&n>best.n))best={i,j,n}}
+if(!best)break;if(!best.sub)l[best.i]=l[best.i].concat(l[best.j].slice(best.n));l.splice(best.j,1)}
+return l.sort((a,b)=>(a[0].type=='blue'?0:1)-(b[0].type=='blue'?0:1)).flat()}
+/* cada bloco começa na spark azul: 1º a própria cavala, depois as duas de origem (avós) */
+function people(sparks){const out=[];for(const x of sparks){if(x.type=='blue'){out.push({uma:null,blue:-1,bs:0,pink:-1,ps:0,green:0,gs:0,white:[],races:[],skip:[]})}const p=out.at(-1);if(!p)continue;
+if(x.type=='blue'){p.blue=ST.map(key).reduce((b,n,i)=>simi(key(x.text),n)>b.v?{i,v:simi(key(x.text),n)}:b,{i:-1,v:.45}).i;p.bs=x.s}
+else if(x.type=='pink'){p.pink=PINK.reduce((b,[n,i])=>simi(key(x.text),n)>b.v?{i,v:simi(key(x.text),n)}:b,{i:-1,v:.45}).i;p.ps=x.s}
+else if(x.type=='green'){const f=findSkill(x.text,'r_u');if(f){p.green=f.id;p.gs=x.s;p.uma=uniqueOwner(f.id)}else p.skip.push(x.text)}
+else{const race=findRace(x.text),f=findSkill(x.text,'r_w',x.mark);if(race&&(!f||race.v>=f.v))p.races.push({r:race.r,s:x.s});else if(f&&f.v>.74&&!scenarioSpark(x.text))p.white.push({id:f.id,s:x.s,thumb:x.thumb});else p.skip.push(x.text)}}
+return out.slice(0,3)}
+
+/* um bloco por cavala encontrada */
+function group(shots){const list=[],find_=s=>list.find(g=>s.uma&&g.uma==s.uma&&(!s.stats||!g.stats||s.stats.join()==g.stats.join()));
+const ord=[...shots].sort((a,b)=>(a.kind=='k_shop')-(b.kind=='k_shop'));
+for(const s of ord){if(!s.uma&&s.uniq)s.uma=uniqueOwner(s.uniq);
+let g=find_(s);if(!g&&s.kind=='k_shop')g=list.find(x=>x.kind.has('k_car'))||(list.length==1&&!list[0].seqs.length?list[0]:null);
+if(!g){g={uma:s.uma,name:s.name,stats:null,apt:null,skills:[],seqs:[],ulv:0,star:0,sp:null,kind:new Set()};list.push(g)}
+g.kind.add(s.kind);g.uma||=s.uma;if(s.stats){g.stats||=s.stats.slice();s.stats.forEach((v,i)=>g.stats[i]||=v)}g.apt||=s.apt;g.ulv||=s.ulv;g.star||=s.star;if(s.sp!=null)g.sp=s.sp;if(s.sparks.length)g.seqs.push(s.sparks);
+if(s.uniq&&!g.star&&s.kind=='k_vet')g.star=D.S[s.uniq][2]==3?1:3;
+for(const k of s.skills){const old=k.id&&g.skills.find(x=>x.id==k.id);if(!old)g.skills.push({...k,on:!!k.id});else{old.got||=k.got;old.cost||=k.cost;old.hint||=k.hint}}}
+const vets=list.filter(g=>g.seqs.length);let p=0;
+for(const g of list){g.people=people(stitch(g.seqs));g.dest=list.length==1||g.kind.has('k_shop')||g.kind.has('k_car')?'me':g.seqs.length&&p<2&&vets.length>1?'p'+p++:'x'}
+if(!list.some(g=>g.dest=='me')&&!list.some(g=>g.dest[0]=='p')&&list[0])list[0].dest='me';
+return list}
+
+async function importShots(files){if(IMP.busy)return;const l=[...files].filter(f=>/^image\//.test(f.type)).slice(0,30);if(!l.length)return;
+IMP.busy=true;IMP.err=false;IMP.list=null;IMP.done='';const say=t=>{IMP.msg=t;const p=$('#iprog');if(p)p.textContent=t};say('Preparando o leitor (só na primeira vez demora mais)…');keep();
+const shots=[];let bad=0;
+try{await ocrWorker();for(let i=0;i<l.length;i++){say(`Lendo a foto ${i+1} de ${l.length}…`);let s=null;try{s=await parseShot(l[i])}catch(x){console.warn(x)}s?shots.push(s):bad++}
+if(!shots.length){IMP.err=true;IMP.msg='Não reconheci nenhuma dessas fotos. Use prints inteiros, sem cortar, das telas listadas abaixo.'}
+else{IMP.list=group(shots);IMP.sp=String(IMP.list.find(g=>g.sp!=null)?.sp??'');IMP.msg=bad?`${bad} foto(s) não reconhecida(s).`:''}}
+catch(x){console.warn(x);ocrW=null;IMP.err=true;IMP.msg='O leitor de fotos não carregou. Confira a internet; neste endereço ele também pode ser bloqueado pelo navegador.'}
+IMP.busy=false;keep()}
+
+/* preenche a criação com o que foi conferido */
+function applyImport(){const me=IMP.list.find(g=>g.dest=='me');
+const skillName=id=>[...find.S].find(([,i])=>i==id)?.[0]||'';
+if(me&&IMP.reset){for(const k of Object.keys(plan))delete plan[k];Object.assign(plan,JSON.parse(PLAN0));OPT.res=null;OPT.msg='';OPT.sp=''}
+if(me){const u=me.uma;if(u){plan.uma=un(u);plan.star=me.star?star(u,me.star):null}
+if(me.ulv)plan.ulv=me.ulv;if(me.stats)plan.final=me.stats.map(v=>v||'');if(me.apt)plan.finalApt=me.apt.slice();
+const shop=me.kind.has('k_shop'),picked=me.skills.filter(k=>k.on&&k.id&&!k.unique),extra=plan.extra||(plan.extra=[]),imp=plan.imp||(plan.imp=[]),add=id=>{if(!calc().H[id]){if(!extra.includes(id))extra.push(id);imp.push(id)}};
+for(const k of picked){let id=k.id;const ev=D.EVO[id];if(ev){add(+ev[0]);if(k.got){plan.buy[ev[0]]=1;(plan.up||(plan.up={}))[ev[0]]=String(id)}continue}
+add(id);if(k.got)plan.buy[id]=1;else if(k.cost){const base=D.S[id][1],lv=[0,1,2,3,4,5].find(n=>Math.floor(base*(100-[0,10,20,30,35,40][n])/100)==k.cost),h=plan.hint||(plan.hint={});h[id]=k.hint||lv||0;if(Math.floor(base*(100-[0,10,20,30,35,40][h[id]])/100)!=k.cost)(plan.cost||(plan.cost={}))[id]=k.cost}}
+/* na tela de compra, só o que aparece nela pode ser comprado agora */
+if(shop){const seen=new Set(picked.map(k=>String(D.EVO[k.id]?.[0]||k.id)));plan.skip={};for(const i in calc().H)if(!seen.has(i)&&!plan.buy[i])plan.skip[i]=1}
+if(IMP.sp!=='')OPT.sp=IMP.sp}
+for(const g of IMP.list){if(g.dest[0]!='p')continue;const n=+g.dest[1],p=par();p.on=1;if(g.uma)p.uma=un(g.uma);
+const fill=(o,x)=>{if(x.blue>=0){o.blue=x.blue;o.bs=x.bs}if(x.pink>=0){o.pink=x.pink;o.ps=x.ps}if(x.green){const u=x.uma,own=u&&Object.keys(D.S).filter(i=>D.S[i][7].includes(u[0])&&D.S[i][2]>=3&&D.S[i][2]<6).at(-1);o.green=skillName(own||x.green);o.gs=x.gs}o.white=x.white.map(w=>({id:w.id,s:w.s}));o.races=x.races.map(r=>({...r}))};
+const[a,...gps]=g.people;if(a)fill(p,a);if(!p.green&&g.uma)p.green=skillName(Object.keys(D.S).find(i=>D.S[i][7].includes(g.uma[0])&&D.S[i][2]>=3&&D.S[i][2]<6));
+gps.slice(0,2).forEach((x,m)=>{const o=p.gp[m];o.on=1;if(x.uma)o.uma=un(x.uma);fill(o,x)});plan.parents[n]=p}
+IMP.list=null;campMode='manual';cmsg='Fotos importadas. Confira os dados antes de levar para a corrida.';cerr=false;keep();scrollTo(0,0)}
+
+const iSel=(attr,val,opts)=>`<select ${attr}>${opts.map(([v,t])=>`<option value="${v}" ${String(v)==String(val)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+function impReview(){const umas=[['','Não identificada'],...D.U.map(u=>[u[0],un(u)])];
+return IMP.list.map((g,n)=>{const me=g.dest=='me',par_=g.dest[0]=='p',sk=g.skills.filter(k=>!k.unique);
+return`<div class="icard"><div class="ihead">${img('U',g.uma?.[0])}<div><label>Cavala${iSel(`data-iuma="${n}"`,g.uma?.[0]??'',umas)}</label><label>Usar como${iSel(`data-idest="${n}"`,g.dest,[['me','Minha cavala'],['p0','Parente 1'],['p1','Parente 2'],['x','Não usar']])}</label></div></div>
+${g.dest=='x'?'':me?`${g.stats?`<h4>Status</h4><div class="istats">${ST.map((s,i)=>`<label>${s}<input type="number" min="0" max="2500" data-istat="${n}.${i}" value="${g.stats[i]||''}"></label>`).join('')}</div>`:''}${g.apt?`<h4>Aptidões</h4><div class="istats apts">${APT.map((a,i)=>`<label>${a}${iSel(`data-iapt="${n}.${i}"`,g.apt[i],[...LV].reverse().map(x=>[x,x]))}</label>`).join('')}</div>`:''}
+<h4>Skills (${sk.filter(k=>k.on).length})</h4>${sk.length?`<ul class="iskills">${g.skills.map((k,i)=>k.unique?'':`<li class="${k.id?'':'miss'}"><input type="checkbox" data-ion="${n}.${i}" aria-label="Incluir" ${k.on?'checked':''} ${k.id?'':'disabled'}><img src="${k.thumb}" alt=""><span><input list="dS" data-isk="${n}.${i}" aria-label="Skill lida" value="${esc(k.id?D.S[k.id][0]:'')}" placeholder="Não reconhecida: digite"><small>${k.got?'<span>Comprada</span>':`<span>Disponível</span>${k.cost?` · ${k.cost} SP`:''}${k.hint?` · Lv ${k.hint}`:''}`}</small></span></li>`).join('')}</ul>`:'<p class="hint">Nenhuma skill nas fotos desta cavala.</p>'}`
+:par_?(g.people.length?g.people.map((p,m)=>`<div class="iperson"><b>${m?`Avó ${m}`:'Sparks da cavala'}${p.uma?': '+esc(p.uma[1]):''}</b><p>${[p.blue>=0?`${ST[p.blue]} ${p.bs}★`:'',p.pink>=0?`${APT[p.pink]} ${p.ps}★`:'',p.green?`${esc(bare(p.green))} ${p.gs}★`:'',...p.white.map(w=>`${esc(sn(w.id))} ${w.s}★`),...p.races.map(r=>`${esc(RSP[r.r][0])} ${r.s}★`)].filter(Boolean).join(' · ')}</p>${p.skip.length?`<p class="hint"><span>Fora da conta</span>: ${esc(p.skip.join(', '))}</p>`:''}</div>`).join(''):'<p class="warn">Sem a aba Inspiration não dá para ler as sparks deste parente.</p>'):''}</div>`}).join('')+
+`<div class="iapply">${IMP.list.some(g=>g.dest=='me'&&g.kind.has('k_shop'))?`<label>SP disponível<input type="number" id="isp" min="0" max="9999" value="${esc(IMP.sp)}"></label>`:''}<label class="chk"><input type="checkbox" data-ireset="1" ${IMP.reset?'checked':''}>Começar a criação do zero</label><button type="button" class="on" data-iapply="1">Usar estes dados</button></div>`}
+
+function impChooser(){return`<div class="ichoose"><button type="button" data-cmode="import"><b>Importar do jogo</b><span>Envie prints e o site preenche a cavala</span></button><button type="button" data-cmode="manual"><b>Modo avançado</b><span>Monte tudo na mão: cavala, parentes e cards</span></button></div>`}
+function impView(){const pub=typeof location!='undefined'&&/claude|anthropic/.test(location.hostname);
+return`<div class="imp"><button type="button" class="lnk" data-cmode="">← Voltar</button><h2>Importar do jogo</h2>
+${pub?'<p class="warn">Aqui dentro o navegador pode bloquear o leitor. Se não carregar, use o site público: <a href="https://tivitoroliveira.github.io/dream-uma-knowledge/">tivitoroliveira.github.io/dream-uma-knowledge</a></p>':''}
+<label class="idrop${IMP.busy?' off':''}"><b>Escolher fotos</b><span>Pode selecionar várias de uma vez</span><input type="file" accept="image/*" multiple data-ifiles="1" ${IMP.busy?'disabled':''}></label>
+${IMP.msg?`<p class="${IMP.err?'warn':'hint'}" role="status" id="iprog">${IMP.msg}</p>`:''}
+${IMP.list?impReview():`<div class="ihelp"><p>Telas que o site entende, com o jogo em inglês no celular:</p><ul><li><b>Detalhes da cavala</b>, aba Skills: status, aptidões e skills (um print por rolagem).</li><li><b>Detalhes da cavala</b>, aba Inspiration: sparks dela e das origens, para usar como parente.</li><li><b>Tela de comprar skills</b> da carreira: SP, custos, dicas e o que já foi obtido.</li></ul><p class="hint">As fotos são lidas no seu aparelho e não são enviadas a lugar nenhum. Sempre confira o resultado antes de usar.</p></div>`}</div>`}
+
+document.addEventListener('click',e=>{const m=e.target.closest('[data-cmode]');if(m){campMode=m.dataset.cmode;keep();scrollTo(0,0);return}if(e.target.closest('[data-iapply]'))applyImport()});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(e.target.id=='isp')IMP.sp=e.target.value;if(d.istat){const[n,i]=d.istat.split('.');IMP.list[n].stats[i]=+e.target.value}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.ifiles){const f=[...t.files];t.value='';return importShots(f)}if(!IMP.list)return;
+const at=v=>{const[n,i]=v.split('.');return[IMP.list[n],+i]};
+if(d.iuma!=null){IMP.list[d.iuma].uma=D.U.find(u=>u[0]==t.value)||null}
+else if(d.idest!=null){if(t.value!='x')for(const g of IMP.list)if(g.dest==t.value)g.dest='x';IMP.list[d.idest].dest=t.value}
+else if(d.iapt){const[g,i]=at(d.iapt);g.apt[i]=t.value;return}
+else if(d.ion){const[g,i]=at(d.ion);g.skills[i].on=t.checked}
+else if(d.isk){const[g,i]=at(d.isk),k=g.skills[i],id=find.S.get(t.value)||findSkill(t.value,'')?.id||0;k.id=id;k.on=!!id}
+else if(d.ireset){IMP.reset=t.checked;return}else return;keep()});
+/* a aba de criação abre na escolha: importar ou modo avançado */
+const manualView=campaign;
+campaign=function(){return campMode=='import'?impView():campMode=='manual'?`<button type="button" class="lnk iback" data-cmode="">← Importar ou modo avançado</button>`+manualView():impChooser()};

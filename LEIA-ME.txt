@@ -34,6 +34,7 @@ Imagens: umamusumedb, MIT  https://github.com/shiyuzi-ship-it/umamusumedb
 Afinidade: GameTora  https://gametora.com/umamusume/compatibility
   (dados do jogo, propriedade da Cygames; usados sem licença declarada)
 Spot Struggle: https://umamusu.wiki
+Leitura de prints: tesseract.js, Apache-2.0  https://github.com/naptha/tesseract.js
 Tradução (ferramenta de montagem): acorn, MIT (codigo/i18n/LICENSE-acorn.txt)
 Fonte: M PLUS Rounded 1c, SIL Open Font License (Google Fonts)
 

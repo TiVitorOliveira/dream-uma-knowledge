@@ -15,6 +15,7 @@ Sparks brancas de corrida: conferidas em uma.guide e umamusu.wiki
 Avaliação (rank): fórmula, faixas e valor das skills da calculadora da UmaTools, GPL-3.0
 Afinidade: GameTora, https://gametora.com/umamusume/compatibility (dados do jogo, Cygames)
 Spot Struggle: valores de https://umamusu.wiki
+Leitura de prints: tesseract.js, Apache-2.0, https://github.com/naptha/tesseract.js
 Fonte: M PLUS Rounded 1c, SIL Open Font License (Google Fonts)
 
 Imagens: repositório umamusumedb, https://github.com/shiyuzi-ship-it/umamusumedb . A licença MIT
