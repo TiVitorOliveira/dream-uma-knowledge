@@ -14,6 +14,7 @@ Baixe o repositório e abra `index.html` no navegador. Para remontar o HTML depo
 A licença **não** cobre o que é de terceiros:
 - Uma Musume Pretty Derby, personagens, artes e dados do jogo: © Cygames, Inc.
 - Dados: UmaTools (daftuyda), GPL-3.0; origem em GameTora e GameWith.
+- Sparks brancas de corrida: conferidas em uma.guide e umamusu.wiki.
 - Avaliação (rank): fórmula, faixas e valor das skills da calculadora da UmaTools, GPL-3.0.
 - Afinidade: GameTora, sem licença declarada.
 - Imagens: umamusumedb (MIT vale para o repositório, não para as artes).
