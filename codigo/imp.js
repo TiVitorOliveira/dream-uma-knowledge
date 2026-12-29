@@ -258,3 +258,18 @@ const l=race.shop;if(!l)return;
 if(d.shopon!=null){const x=l[d.shopon];x.off=!t.checked;keep()}else if(d.shopcost!=null){const x=l[d.shopcost];x.cost=Math.max(0,Math.floor(+t.value)||0);delete x.guess;keep()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-shopdel],[data-shopclear]');if(!b||OPT.busy)return;const s=sideObj(optSide());
 if(b.dataset.shopclear){delete s.shop;SHOP.msg='';SHOP.miss=[]}else s.shop.splice(+b.dataset.shopdel,1);keep()});
+
+/* ===== Comparador de support cards: até 6 lado a lado ===== */
+const cmpAt=(c,n)=>'lv'+(CAP[c[2]]+5*cmp.lb[n]);
+const cmpVal=(k,v)=>k=='hint_levels'?'Lv '+v:v+(PCT.includes(k)?'%':'');
+function cmpView(){const used=cmp.sel.map((v,n)=>({n,v,c:find.C.get(v)})),full=used.filter(x=>x.c),empty=used.find(x=>!x.c),cols=empty?[...full,empty]:full;
+const val=(x,k)=>x.c[9][k]?.[cmpAt(x.c,x.n)]||0,keys=Object.keys(BN).filter(k=>full.some(x=>val(x,k))),wins=full.map(()=>0);
+const rows=keys.map(k=>{const v=full.map(x=>val(x,k)),top=Math.max(...v),diff=full.length>1&&v.some(y=>y!=top);v.forEach((y,i)=>{if(diff&&y==top)wins[i]++});return`<tr><th title="${esc(DS[k]||'')}">${esc(BN[k])}</th>${full.map((x,i)=>`<td class="${diff&&v[i]==top?'best':''}">${v[i]?cmpVal(k,v[i]):'–'}</td>`).join('')}${empty?'<td></td>':''}</tr>`}).join('');
+/* skills que mais de um card dá ficam apagadas, para as exclusivas saltarem */
+const all=x=>[...new Set([...x.c[5],...x.c[8]])],times={};full.forEach(x=>all(x).forEach(i=>times[i]=(times[i]||0)+1));
+const skRow=(label,f)=>`<tr class="skr"><th>${label}</th>${full.map(x=>`<td><div>${[...new Set(f(x.c))].filter(i=>D.S[i]).map(i=>`<button type="button" class="sk k${cl(D.S[i])}${times[i]>1?' dup':''}" data-open="S.${i}" data-tip="${i}">${sic(i)}<span>${esc(sn(i))}</span></button>`).join('')||'–'}</div></td>`).join('')}${empty?'<td></td>':''}</tr>`;
+const head=cols.map(x=>`<td class="chead">${face('C',x.v,'cmp.sel.'+x.n)}${x.c?`<div class="crow"><select data-k="cmp.lb.${x.n}" aria-label="Limit break">${[0,1,2,3,4].map(i=>`<option value="${i}" ${i==cmp.lb[x.n]?'selected':''}>${'◆'.repeat(i)+'◇'.repeat(4-i)} Lv ${CAP[x.c[2]]+5*i}</option>`).join('')}</select><button type="button" data-cmpinfo="${x.n}">Detalhes</button><button type="button" data-cmpdel="${x.n}" aria-label="Remover ${esc(x.c[1])}">×</button></div>`:''}</td>`).join('');
+return`<div class="cmpw"><h3>Comparador de support cards</h3><p class="hint">Escolha até 6 cards. O melhor valor de cada efeito fica em destaque; skills que aparecem em mais de um card ficam apagadas.</p><div class="scrollx"><table class="cmpt" style="min-width:${110+cols.length*150}px"><colgroup><col class="c0">${cols.map(()=>'<col>').join('')}</colgroup><tr><th></th>${head}</tr>${full.length?`${full.length>1?`<tr class="wins"><th>Efeitos em que é o melhor</th>${wins.map(w=>`<td>${w}</td>`).join('')}${empty?'<td></td>':''}</tr>`:''}${rows}${skRow('Dicas de skill',c=>c[5])}${skRow('Skills de evento',c=>c[8])}`:''}</table></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cmpinfo],[data-cmpdel]');if(!b)return;const d=b.dataset;
+if(d.cmpdel!=null){cmp.sel[+d.cmpdel]='';return keep()}
+const n=+d.cmpinfo,c=find.C.get(cmp.sel[n]);if(c)go({t:'d',k:'C',id:c[0],lv:cmpAt(c,n),tab:0})});

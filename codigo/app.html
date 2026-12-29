@@ -27,7 +27,8 @@ const gpar=()=>({uma:'',blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[]});
 const par=()=>({blue:0,bs:3,pink:2,ps:3,green:'',gs:2,white:[],gp:[gpar(),gpar()]});
 let plan={uma:'',sce:-1,cards:['','','','','',''],parents:[par(),par()],buy:{},hint:{},lb:[4,4,4,4,4,4],final:['','','','',''],finalApt:[],inc:{par:true,sce:true,sup:true},merge:{},up:{},extra:[],skip:{}},
 race={name:'',stats:[1000,800,800,400,600],strategy:'Senkou',dist:'A',surf:'A',style:'A',mood:2,ground:1,skills:[]},tab='lib',lib='U',q='',glob=false,last,prev;
-const get=k=>k.split('.').reduce((o,x)=>o[x],{plan,race}),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],{plan,race})[l]=v};
+const cmp={sel:['','','','','',''],lb:[4,4,4,4,4,4]};
+const get=k=>k.split('.').reduce((o,x)=>o[x],{plan,race,cmp}),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],{plan,race,cmp})[l]=v};
 
 function libRows(){const m=q.toLowerCase(),f=(a,g,t)=>a.filter(x=>(!glob||x[g])&&t(x).toLowerCase().includes(m)),gl=v=>v?'Sim':'<span class="pink">Não</span>';
 let h,r;if(lib=='U'){h=['Cavala',...ST,'Global'];r=f(D.U,3,un).map(u=>[esc(un(u)),...u[4],gl(u[3])])}
@@ -79,9 +80,9 @@ try{if(window.showSaveFilePicker){const w=await(await showSaveFilePicker({sugges
 try{const dl=window.claude&&await claude.use('downloads');if(dl)return await dl.save({filename,data})}catch(e){return}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
 
-function render(){$('#nav').innerHTML=[['lib','Biblioteca'],['camp','Faça uma cavala'],['race','Corrida'],['sp','Otimização de SP'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
+function render(){$('#nav').innerHTML=[['lib','Biblioteca'],['camp','Faça uma cavala'],['race','Corrida'],['sp','Otimização de SP'],['cmp','Comparador de cards'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
 if(tab=='lib'){$('#m').innerHTML=`<div class="row">${[['U','Cavalas'],['C','Support cards'],['S','Skills']].map(([k,t])=>`<button data-lib="${k}" class="${lib==k?'on':''}">${t}</button>`).join('')}<input id="q" placeholder="Buscar" value="${esc(q)}"><button data-act="glob" class="${glob?'on':''}">Só no Global</button></div><div id="list"></div>`;libRows()}
-else $('#m').innerHTML=tab=='add'?addView():tab=='camp'?campaign():tab=='sp'?spView():raceView()}
+else $('#m').innerHTML=tab=='add'?addView():tab=='camp'?campaign():tab=='sp'?spView():tab=='cmp'?cmpView():raceView()}
 const keep=()=>{const y=scrollY,s=$('.scroll')?.scrollTop,f=$('.skfloat.open')?.scrollTop;render();scrollTo(0,y);if(f&&$('.skfloat.open'))$('.skfloat.open').scrollTop=f;if($('.scroll'))$('.scroll').scrollTop=s};
 document.addEventListener('click',e=>{const d=e.target.dataset;if(d.tab){tab=d.tab;render()}else if(d.lib){lib=d.lib;render()}else if(d.rm){const[n,i]=d.rm.split('.');plan.parents[n].white.splice(i,1);keep()}else if(d.del){race.skills.splice(d.del,1);keep()}else if(d.act=='glob'){glob=!glob;render()}else if(d.act=='export')save();else if(d.act=='send')send(calc());else if(d.act=='run'){try{run()}catch(x){$('#out').textContent='Não foi possível simular: '+x.message}}});
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;libRows()}});
