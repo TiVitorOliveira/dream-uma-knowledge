@@ -711,3 +711,22 @@ Sem a aba Inspiration não dá para ler as sparks deste parente.|Without the Ins
 Começar a criação do zero|Start the build from scratch
 Usar estes dados|Use this data
 Importado do jogo|Imported from the game
+Importar skills por print|Import skills from screenshot
+Ou envie prints da tela de comprar skills do jogo: o site lê as skills, as dicas e os custos.|Or send screenshots of the game's skill purchase screen: the site reads the skills, hints and costs.
+Testa, uma a uma, as skills lidas da tela de compra, com os custos do jogo, nos status e na corrida escolhidos ao lado.|Tests, one by one, the skills read from the purchase screen, with the game's costs, using the stats and race chosen here.
+Skills à venda|Skills on sale
+Limpar lista|Clear list
+Avaliar |Evaluate 
+SP de |SP cost of 
+Nenhuma skill à venda na lista.|No skills on sale in the list.
+Custo em destaque não foi lido no print: confira antes de calcular.|A highlighted cost could not be read from the screenshot: check it before calculating.
+Linhas não reconhecidas (adicione com "+ Skill para avaliar"):|Unrecognized rows (add them with "+ Skill to evaluate"):
+Não reconheci a tela de comprar skills. Use um print inteiro, com o jogo em inglês.|I did not recognize the skill purchase screen. Use a full screenshot, with the game in English.
+ skills à venda na lista.| skills on sale in the list.
+ já obtidas foram para as skills da cavala.| already obtained went to the Uma's skills.
+Otimização de SP|SP Optimizer
+Skills para avaliar|Skills to evaluate
+Adicione as skills que quer avaliar.|Add the skills you want to evaluate.
+Envie prints da tela de comprar skills do jogo, adicione uma a uma, ou use "Usar a cavala criada" para trazer as da criação.|Send screenshots of the game's skill purchase screen, add skills one by one, or use "Use the Uma you made" to bring the ones from your build.
+Cada skill sozinha|Each skill on its own
+Escolha a corrida, confira os status da cavala, informe o SP e calcule. As melhores compras aparecem aqui.|Choose the race, check the Uma's stats, enter your SP and calculate. The best purchases show up here.

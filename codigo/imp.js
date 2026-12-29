@@ -218,3 +218,43 @@ else if(d.ireset){IMP.reset=t.checked;return}else return;keep()});
 /* a aba de criação abre na escolha: importar ou modo avançado */
 const manualView=campaign;
 campaign=function(){return campMode=='import'?impView():campMode=='manual'?`<button type="button" class="lnk iback" data-cmode="">← Importar ou modo avançado</button>`+manualView():impChooser()};
+
+/* ===== Corrida: skills à venda lidas por print ===== */
+const SHOP={busy:false,msg:'',err:false,miss:[]};
+const HDC=[0,10,20,30,35,40],hintPrice=(id,h)=>Math.floor(D.S[id][1]*(100-HDC[h])/100);
+const shopBtn=()=>`<label class="filebtn shopimg">Importar skills por print<input type="file" accept="image/*" multiple data-shopimg="1" ${SHOP.busy||OPT.busy?'disabled':''}></label>`;
+const shopStatus=()=>SHOP.msg?`<p class="${SHOP.err?'warn':'hint'}" role="status" id="sprog">${SHOP.msg}</p>`:'';
+/* o que a cavala já tem: as skills da corrida que não estão à venda */
+const shopOwn=i=>{const s=sideObj(i);return s.skills.map(Number).filter(id=>!s.shop?.some(x=>x.id==id||x.sim==id))};
+const shopMine=i=>shopOwn(i).filter(id=>id!=sideObj(i).uniq&&D.S[id]).map(id=>({id,sim:id,fam:famOf(id),buy:[id]}));
+const shopOptions=l=>l.filter(x=>!x.off).map(x=>({id:x.id,sim:x.sim||x.id,fam:famOf(x.id),buy:[x.id],cost:x.cost}));
+function shopAdd(id){const l=race.shop||(race.shop=[]);if(!l.some(x=>x.id==id)){l.push({id,cost:D.S[id][1],hint:0});race.skills=race.skills.filter(k=>+k!=id)}}
+/* leva para a lista o que a cavala criada ainda pode comprar, com os descontos das dicas */
+function shopFromPlan(){const c=calc(),mine=boughtOpts(c);race.shop=optOptions(c).filter(o=>!plan.skip?.[o.id]&&!plan.buy[o.id]&&!mine.some(x=>x.fam==o.fam&&lvl(x)>=lvl(o))).map(o=>({id:o.id,sim:o.sim,cost:o.cost,hint:c.lv(o.id)}));race.skills=race.skills.filter(k=>!race.shop.some(x=>x.id==+k));SHOP.msg='';SHOP.miss=[];OPT.res=null;OPT.msg=''}
+function shopList(i){const l=sideObj(i).shop;return`<div class="shop"><div class="shead"><b><span>Skills à venda</span> (${l.filter(x=>!x.off).length}/${l.length})</b><button type="button" class="lnk" data-shopclear="1">Limpar lista</button></div>${l.length?`<ul>${l.map((x,n)=>`<li class="${x.guess?'guess':''}"><input type="checkbox" data-shopon="${n}" aria-label="Avaliar ${esc(sn(x.id))}" ${x.off?'':'checked'}><button type="button" class="sk k${cl(D.S[x.id])}" data-open="S.${x.id}" data-tip="${x.id}">${sic(x.id)}<span>${esc(sn(x.id))}</span></button><small>${x.hint?`Lv ${x.hint}`:''}</small><label><input type="number" min="0" max="999" inputmode="numeric" data-shopcost="${n}" aria-label="SP de ${esc(sn(x.id))}" value="${x.cost}"> SP</label><button type="button" class="x" data-shopdel="${n}" aria-label="Remover ${esc(sn(x.id))}">×</button></li>`).join('')}</ul>`:'<p class="hint">Nenhuma skill à venda na lista.</p>'}${l.some(x=>x.guess)?'<p class="warn">Custo em destaque não foi lido no print: confira antes de calcular.</p>':''}${SHOP.miss.length?`<p class="warn">Linhas não reconhecidas (adicione com "+ Skill para avaliar"):</p><div class="smiss">${SHOP.miss.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}</div>`}
+async function shopImport(files){if(SHOP.busy||OPT.busy)return;const l=[...files].filter(f=>/^image\//.test(f.type)).slice(0,20);if(!l.length)return;
+const i=optSide(),say=t=>{SHOP.msg=t;const p=$('#sprog');if(p)p.textContent=t};SHOP.busy=true;SHOP.err=false;say('Preparando o leitor (só na primeira vez demora mais)…');keep();
+const shots=[];let bad=0;
+try{await ocrWorker();for(let n=0;n<l.length;n++){say(`Lendo a foto ${n+1} de ${l.length}…`);let s=null;try{s=await parseShot(l[n])}catch(x){console.warn(x)}s?.kind=='k_shop'?shots.push(s):bad++}
+if(!shots.length){SHOP.err=true;SHOP.msg='Não reconheci a tela de comprar skills. Use um print inteiro, com o jogo em inglês.'}
+else{const s=sideObj(i),list=(s.shop||[]).map(x=>({...x})),miss=[];let got=0,sp=null;
+for(const sh of shots){if(sh.sp!=null)sp=sh.sp;for(const k of sh.skills){
+if(k.unique){if(!s.skills.map(Number).includes(k.id))s.skills.unshift(k.id);s.uniq||=k.id;continue}
+if(!k.id){if(!k.got)miss.push(k.thumb);continue}
+if(D.EVO[k.id])continue;
+const at=list.findIndex(x=>x.id==k.id);
+if(k.got){if(at>=0)list.splice(at,1);if(!s.skills.map(Number).includes(k.id)){s.skills.push(k.id);got++}continue}
+const h=k.hint||(k.cost?[0,1,2,3,4,5].find(v=>hintPrice(k.id,v)==k.cost)||0:0),row={id:k.id,cost:k.cost||hintPrice(k.id,h),hint:h};if(!k.cost)row.guess=1;
+if(at<0)list.push(row);else if(k.cost)list[at]=row}}
+/* uma skill à venda não pode já estar entre as que a cavala tem */
+s.skills=s.skills.filter(id=>!list.some(x=>x.id==+id));
+s.shop=list;SHOP.miss=miss;if(sp!=null)OPT.sp=String(sp);OPT.res=null;OPT.msg='';rres=null;
+SHOP.msg=`${list.length} skills à venda na lista.`+(got?` ${got} já obtidas foram para as skills da cavala.`:'')+(bad?` ${bad} foto(s) não reconhecida(s).`:'')}}
+catch(x){console.warn(x);ocrW=null;SHOP.err=true;SHOP.msg='O leitor de fotos não carregou. Confira a internet; neste endereço ele também pode ser bloqueado pelo navegador.'}
+SHOP.busy=false;keep()}
+function shopGot(r,o){const s=sideObj(r.i),n=s.shop.findIndex(x=>x.id==o.id);if(n<0)return;const paid=s.shop[n].cost,own=shopOwn(r.i);s.shop.splice(n,1);s.skills=[...new Set([...r.base,...own,o.sim])];OPT.sp=String(Math.max(0,r.sp-paid));rres=null;return optimize()}
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.shopimg){const f=[...t.files];t.value='';return shopImport(f)}
+const l=race.shop;if(!l)return;
+if(d.shopon!=null){const x=l[d.shopon];x.off=!t.checked;keep()}else if(d.shopcost!=null){const x=l[d.shopcost];x.cost=Math.max(0,Math.floor(+t.value)||0);delete x.guess;keep()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shopdel],[data-shopclear]');if(!b||OPT.busy)return;const s=sideObj(optSide());
+if(b.dataset.shopclear){delete s.shop;SHOP.msg='';SHOP.miss=[]}else s.shop.splice(+b.dataset.shopdel,1);keep()});
