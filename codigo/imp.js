@@ -1,4 +1,4 @@
-/* ===== Importar do jogo: lê prints do Umamusume (em inglês, tela de celular) =====
+/* ===== Importar do jogo: lê prints do Umamusume (em inglês; celular ou PC) =====
    Tudo acontece no aparelho. A posição de cada coisa é medida a partir do cabeçalho verde
    (telas de detalhes) ou do painel de Skill Points (tela de compra), numa largura de 900 px. */
 let campMode='';
@@ -8,11 +8,20 @@ let ocrW=null;
 function ocrLib(){return typeof Tesseract!='undefined'?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=TES+'tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('rede'))};document.head.appendChild(s)})}
 async function ocrWorker(){if(ocrW)return ocrW;await ocrLib();let t;const w=await Promise.race([Tesseract.createWorker('eng',1,{workerPath:TES+'tesseract.js@5.1.1/dist/worker.min.js',corePath:TES+'tesseract.js-core@5.1.1'}),new Promise((_,no)=>t=setTimeout(()=>no(new Error('tempo')),90000))]);clearTimeout(t);await w.setParameters({tessedit_pageseg_mode:'6'});return ocrW=w}
 
-/* imagem: coordenadas sempre em 900 px de largura; os recortes saem da resolução original */
-async function loadShot(file){const bmp=await createImageBitmap(file),cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
-const k=bmp.width/900,H=Math.round(bmp.height/k),data=g.getImageData(0,0,cv.width,cv.height).data;
-const px=(x,y)=>{const i=(Math.min(cv.height-1,Math.max(0,Math.round(y*k)))*cv.width+Math.min(cv.width-1,Math.max(0,Math.round(x*k))))*4;return[data[i],data[i+1],data[i+2]]};
-return{cv,k,H,px}}
+/* imagem: tudo é medido num "celular de referência" de 900 px de largura. A janela do jogo pode estar em
+   qualquer tamanho e posição (celular, tablet ou PC): acha-se uma peça conhecida e dela saem a escala (k)
+   e o deslocamento (ox, oy). Os recortes saem sempre da resolução original. */
+async function loadShot(file){const bmp=await createImageBitmap(file),cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);return{cv,data:g.getImageData(0,0,cv.width,cv.height).data}}
+function frame({cv,data},k,ox,oy){const px=(x,y)=>{const i=(Math.min(cv.height-1,Math.max(0,Math.round(oy+y*k)))*cv.width+Math.min(cv.width-1,Math.max(0,Math.round(ox+x*k))))*4;return[data[i],data[i+1],data[i+2]]};
+return{cv,k,ox,oy,H:Math.round((cv.height-oy)/k),px}}
+/* manchas verdes largas na parte de cima da imagem: cabeçalho da janela ou etiqueta "Skill Points" */
+function greenBars({cv,data}){const W=cv.width,H=Math.round(cv.height*.6),m=new Uint8Array(W*H),out=[],stack=[];
+for(let i=0;i<W*H;i++){const r=data[i*4],g=data[i*4+1],b=data[i*4+2];if(g>135&&g-b>60&&g-r>15)m[i]=1}
+for(let i=0;i<W*H;i++){if(!m[i])continue;let x0=W,x1=0,y0=H,y1=0,n=0;m[i]=0;stack.push(i);
+while(stack.length){const p=stack.pop(),x=p%W,y=(p-x)/W;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+for(const q of[x>0?p-1:-1,x<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<W*H&&m[q]){m[q]=0;stack.push(q)}}
+const w=x1-x0+1,h=y1-y0+1;if(w>=70&&h>=10&&w/h>4.5&&w/h<14)out.push({x:x0,y:y0,w,h,fill:n/(w*h)})}
+return out.sort((a,b)=>b.w-a.w)}
 const isGreen=([r,g,b])=>g>135&&g-b>60&&g-r>15;
 const isBg=([r,g,b])=>Math.min(r,g,b)>232&&Math.max(r,g,b)-Math.min(r,g,b)<9;
 const isGold=([r,g,b])=>r>215&&g>145&&b<150&&r-b>90;
@@ -21,14 +30,14 @@ const sat=([r,g,b])=>Math.max(r,g,b)-Math.min(r,g,b);
 function runs(y0,y1,test,min){const out=[];let s=-1;for(let y=y0;y<=y1;y++){const v=y<y1&&test(y);if(v&&s<0)s=y;if(!v&&s>=0){if(y-s>=min)out.push([s,y]);s=-1}}return out}
 
 /* recorte em preto e branco, ampliado, para o leitor. light = texto branco sobre cor */
-function textCanvas(sh,x,y,w,h,light){const{cv,k}=sh,z=2.4,c=document.createElement('canvas'),W=Math.round(w*z),H=Math.round(h*z),P=24;c.width=W+P*2;c.height=H+P*2;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(cv,x*k,y*k,w*k,h*k,P,P,W,H);
+function textCanvas(sh,x,y,w,h,light){const{cv,k,ox,oy}=sh,z=2.4,c=document.createElement('canvas'),W=Math.round(w*z),H=Math.round(h*z),P=24;c.width=W+P*2;c.height=H+P*2;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(cv,ox+x*k,oy+y*k,w*k,h*k,P,P,W,H);
 const im=g.getImageData(P,P,W,H),d=im.data,lum=new Uint8Array(W*H),hist=new Array(256).fill(0);for(let i=0;i<W*H;i++){const j=i*4;lum[i]=(d[j]*299+d[j+1]*587+d[j+2]*114)/1000;hist[lum[i]]++}
 let acc=0,med=0;while(med<255&&(acc+=hist[med])<W*H*.6)med++;
 const ink=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const j=i*4,t=light==='r_dk'?lum[i]<138:light?Math.min(d[j],d[j+1],d[j+2])>188:lum[i]<med-Math.max(38,med*.27);ink[i]=t?1:0;d[j]=d[j+1]=d[j+2]=t?0:255}
 g.putImageData(im,P,P);return{c,ink,W,H,z}}
 async function readText(sh,x,y,w,h,light){const t=textCanvas(sh,x,y,w,h,light),wk=await ocrWorker(),r=await wk.recognize(t.c);return{text:r.data.text.replace(/\s+/g,' ').trim(),t}}
 /* recorte colorido pequeno, mostrado na revisão */
-function thumb(sh,x,y,w,h){const c=document.createElement('canvas');c.width=Math.round(w*.6);c.height=Math.round(h*.6);c.getContext('2d').drawImage(sh.cv,x*sh.k,y*sh.k,w*sh.k,h*sh.k,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+function thumb(sh,x,y,w,h){const c=document.createElement('canvas');c.width=Math.round(w*.6);c.height=Math.round(h*.6);c.getContext('2d').drawImage(sh.cv,sh.ox+x*sh.k,sh.oy+y*sh.k,w*sh.k,h*sh.k,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
 
 /* o leitor não distingue ○ de ◎: olha o último símbolo da última linha e vê se há algo no meio */
 function circleMark({ink,W,H}){const rows=runs(0,H,y=>{for(let x=0;x<W;x++)if(ink[y*W+x])return true;return false},14);if(!rows.length)return'';const[y0,y1]=rows.at(-1),cols=runs(0,W,x=>{for(let y=y0;y<y1;y++)if(ink[y*W+x])return true;return false},3);if(cols.length<2)return'';
@@ -65,8 +74,13 @@ function hue([r,g,b]){const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)retu
 function aptLetter(sh,cx,cy){const n={};let tot=0;for(let y=cy-15;y<=cy+15;y++)for(let x=cx-13;x<=cx+13;x++){const p=sh.px(x,y);if(sat(p)<70)continue;const h=hue(p),g=h<17?'A':h<34?'A':h<62?'S':h<165?'C':h<222?'D':h<262?'F':h<312?'E':'B';n[g]=(n[g]||0)+1;tot++}
 return tot<40?'G':Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
 
-function findHeader(sh){const r=runs(80,Math.round(sh.H*.45),y=>isGreen(sh.px(232,y))&&isGreen(sh.px(668,y))&&isGreen(sh.px(852,y)),45);return r.length?r[0][0]:-1}
-function findSP(sh){const r=runs(300,Math.round(sh.H*.55),y=>isGreen(sh.px(402,y))&&isGreen(sh.px(562,y))&&sh.px(840,y).every(v=>v>225),16);return r.length?(r[0][0]+r[0][1])/2:-1}
+function findDetails(raw,bars){for(const b of bars){if(b.w/b.h<9||b.fill<.8)continue;const k=b.w/880,sh=frame(raw,k,b.x-10*k,b.y-240*k);
+/* confirma pela faixa verde dos status, logo abaixo */
+if([40,205,372,540,706].filter(x=>isGreen(sh.px(x,600))).length>=4)return sh}return null}
+function findShop(raw,bars){for(const b of bars){if(b.w/b.h>8||b.fill<.65)continue;const k=b.w/191,sh=frame(raw,k,b.x-387.5*k,b.y-599.5*k);
+/* à direita da etiqueta: painel claro com o número em laranja */
+let orange=0;for(let x=660;x<800;x+=3)for(let y=603;y<=627;y+=3){const p=sh.px(x,y);if(p[0]>190&&p[2]<150&&p[1]<200)orange++}
+if(orange>3&&sh.px(840,614).every(v=>v>195))return sh}return null}
 
 function findUma(title,name){const n=key(name),t=key(title);let b={u:null,v:0};for(const u of D.U){const v=simi(n,key(u[1]))*2+simi(t,key(u[2]));if(v>b.v)b={u,v}}return b.v>=1.7?b.u:null}
 /* quem é dona de uma única (serve para nomear cavala e avós pela spark verde) */
@@ -84,7 +98,8 @@ if(!out.stats.some(Boolean))out.stats=null;
 out.apt=[[336,480],[495,480],[336,530],[495,530],[654,530],[813,530],[336,580],[495,580],[654,580],[813,580]].map(([x,y])=>aptLetter(sh,x,hy+y));
 if(career){let n=0;for(let i=0;i<5;i++)if(isGold(sh.px(120+i*30,hy+293)))n++;out.star=n}
 const skillsTab=career?isGreen(sh.px(870,hy+753)):vet[0],inspTab=!career&&vet[1],y0=hy+(career?795:696),y1=hy+1345;
-if(skillsTab){for(const col of[38,455]){const rows=runs(y0,y1,y=>{let n=0,t=0;for(let x=col+262;x<col+394;x+=8){t++;if(!isBg(sh.px(x,y)))n++}return n/t>.8},56);
+if(skillsTab){for(const col of[38,455]){/* um risco claro no meio do card (brilho) não pode parti-lo em dois */
+const rows=runs(y0,y1,y=>{let n=0,t=0;for(let x=col+262;x<col+394;x+=8){t++;if(!isBg(sh.px(x,y)))n++}return n/t>.8},12).reduce((l,r)=>{const p=l.at(-1);if(p&&r[0]-p[1]<=4&&r[1]-p[0]<=80)p[1]=r[1];else l.push(r);return l},[]).filter(([a,b])=>b-a>=56);
 for(const[a,b]of rows){const my=(a+b)/2,right=sh.px(col+318,b-9),left=sh.px(col+105,b-9),hr=hue(right),hl=hue(left);
 let cls='r_w';if(sat(right)>45&&hr>25&&hr<60)cls='r_g';if(sat(right)>30&&(hr>300||hr<10))cls='r_e';if(hl>80&&hl<230&&sat(left)>20&&(hr>255||hr<10))cls='r_u';
 const h=Math.min(b-a,74),{text,t}=await readText(sh,col+62,my-h/2+4,cls=='r_u'?262:330,h-10,false),mark=circleMark(t),f=findSkill(text,cls,mark);
@@ -101,9 +116,9 @@ return out}
 async function parseShop(sh,sy){
 const out={kind:'k_shop',uma:null,name:'',stats:null,apt:null,skills:[],sparks:[],ulv:0,star:0,uniq:0,sp:null};
 {/* o SP é laranja: isola a cor antes de ler */
-const wk=await ocrWorker(),c=textCanvas(sh,640,sy-28,190,56,false),g=c.c.getContext('2d');g.drawImage(sh.cv,640*sh.k,(sy-28)*sh.k,190*sh.k,56*sh.k,24,24,c.W,c.H);const im=g.getImageData(24,24,c.W,c.H),d=im.data;
+const wk=await ocrWorker(),c=textCanvas(sh,640,sy-28,190,56,false),g=c.c.getContext('2d');g.drawImage(sh.cv,sh.ox+640*sh.k,sh.oy+(sy-28)*sh.k,190*sh.k,56*sh.k,24,24,c.W,c.H);const im=g.getImageData(24,24,c.W,c.H),d=im.data;
 for(let i=0;i<d.length;i+=4){const on=d[i]>190&&d[i+2]<150&&d[i+1]<200;d[i]=d[i+1]=d[i+2]=on?0:255}g.putImageData(im,24,24);const t=(await wk.recognize(c.c)).data.text.replace(/[Oo]/g,'0').match(/\d+/);if(t)out.sp=+t[0]}
-const icons=runs(Math.round(sy)+70,sh.H-300,y=>sat(sh.px(68,y))>70,74);
+const icons=runs(Math.round(sy)+70,sh.H-150,y=>[72,78,140,146].filter(x=>sat(sh.px(x,y))>70).length>1,74);
 for(const[a]of icons){/* a etiqueta rosa "Obtained" fica no lugar do custo */
 let top=-1;for(let y=a-40;y<a+130&&top<0;y++){const p=sh.px(686,y);if(p[0]>190&&p[1]<120&&p[2]>60&&p[2]<170)top=y}
 const got=top>=0,ic=got?top-30:a,{text}=await readText(sh,168,ic-52,440,42,false);
@@ -115,7 +130,7 @@ else if(f&&rainbow){row.unique=true;out.uniq=f.id}
 if(row.id||text.length>3)out.skills.push(row)}
 return out}
 
-async function parseShot(file){const sh=await loadShot(file),hy=findHeader(sh);if(hy>=0)return parseDetails(sh,hy);const sy=findSP(sh);return sy>=0?parseShop(sh,sy):null}
+async function parseShot(file){const raw=await loadShot(file),bars=greenBars(raw),d=findDetails(raw,bars);if(d)return parseDetails(d,240);const p=findShop(raw,bars);return p?parseShop(p,614):null}
 
 /* junta as sparks de vários prints (rolagens) pelo trecho que se repete */
 const spKey=x=>x.type+key(x.text).slice(0,9)+x.s;
@@ -188,7 +203,7 @@ return`<div class="imp"><button type="button" class="lnk" data-cmode="">← Volt
 ${pub?'<p class="warn">Aqui dentro o navegador pode bloquear o leitor. Se não carregar, use o site público: <a href="https://tivitoroliveira.github.io/dream-uma-knowledge/">tivitoroliveira.github.io/dream-uma-knowledge</a></p>':''}
 <label class="idrop${IMP.busy?' off':''}"><b>Escolher fotos</b><span>Pode selecionar várias de uma vez</span><input type="file" accept="image/*" multiple data-ifiles="1" ${IMP.busy?'disabled':''}></label>
 ${IMP.msg?`<p class="${IMP.err?'warn':'hint'}" role="status" id="iprog">${IMP.msg}</p>`:''}
-${IMP.list?impReview():`<div class="ihelp"><p>Telas que o site entende, com o jogo em inglês no celular:</p><ul><li><b>Detalhes da cavala</b>, aba Skills: status, aptidões e skills (um print por rolagem).</li><li><b>Detalhes da cavala</b>, aba Inspiration: sparks dela e das origens, para usar como parente.</li><li><b>Tela de comprar skills</b> da carreira: SP, custos, dicas e o que já foi obtido.</li></ul><p class="hint">As fotos são lidas no seu aparelho e não são enviadas a lugar nenhum. Sempre confira o resultado antes de usar.</p></div>`}</div>`}
+${IMP.list?impReview():`<div class="ihelp"><p>Telas que o site entende, com o jogo em inglês (celular ou PC):</p><ul><li><b>Detalhes da cavala</b>, aba Skills: status, aptidões e skills (um print por rolagem).</li><li><b>Detalhes da cavala</b>, aba Inspiration: sparks dela e das origens, para usar como parente.</li><li><b>Tela de comprar skills</b> da carreira: SP, custos, dicas e o que já foi obtido.</li></ul><p class="hint">As fotos são lidas no seu aparelho e não são enviadas a lugar nenhum. Sempre confira o resultado antes de usar.</p></div>`}</div>`}
 
 document.addEventListener('click',e=>{const m=e.target.closest('[data-cmode]');if(m){campMode=m.dataset.cmode;keep();scrollTo(0,0);return}if(e.target.closest('[data-iapply]'))applyImport()});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(e.target.id=='isp')IMP.sp=e.target.value;if(d.istat){const[n,i]=d.istat.split('.');IMP.list[n].stats[i]=+e.target.value}});

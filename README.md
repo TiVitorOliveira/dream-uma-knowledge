@@ -6,7 +6,7 @@ Planejador de carreira e simulador de corridas de Uma Musume Pretty Derby. Proje
 Baixe o repositório e abra `index.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
 
 ## Importar do jogo
-Em **Faça uma cavala**, escolha **Importar do jogo** e envie prints (jogo em inglês, celular em pé): detalhes da cavala (abas Skills e Inspiration) e a tela de comprar skills. A leitura é feita no aparelho.
+Em **Faça uma cavala**, escolha **Importar do jogo** e envie prints (jogo em inglês, no celular ou no PC): detalhes da cavala (abas Skills e Inspiration) e a tela de comprar skills. A leitura é feita no aparelho.
 
 ## Licença
 - **Código do Dream Uma:** GPL-3.0-or-later (arquivo `LICENSE`).
