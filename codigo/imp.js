@@ -186,7 +186,7 @@ for(const g of IMP.list){if(g.dest[0]!='p')continue;const n=+g.dest[1],p=par();p
 const fill=(o,x)=>{if(x.blue>=0){o.blue=x.blue;o.bs=x.bs}if(x.pink>=0){o.pink=x.pink;o.ps=x.ps}if(x.green){const u=x.uma,own=u&&Object.keys(D.S).filter(i=>D.S[i][7].includes(u[0])&&D.S[i][2]>=3&&D.S[i][2]<6).at(-1);o.green=skillName(own||x.green);o.gs=x.gs}o.white=x.white.map(w=>({id:w.id,s:w.s}));o.races=x.races.map(r=>({...r}))};
 const[a,...gps]=g.people;if(a)fill(p,a);if(!p.green&&g.uma)p.green=skillName(Object.keys(D.S).find(i=>D.S[i][7].includes(g.uma[0])&&D.S[i][2]>=3&&D.S[i][2]<6));
 gps.slice(0,2).forEach((x,m)=>{const o=p.gp[m];o.on=1;if(x.uma)o.uma=un(x.uma);fill(o,x)});plan.parents[n]=p}
-IMP.list=null;campMode='manual';cmsg='Fotos importadas. Confira os dados antes de levar para a corrida.';cerr=false;keep();scrollTo(0,0)}
+IMP.list=null;campMode='manual';statTab=me?.stats?'B':'A';cmsg='Fotos importadas. Confira os dados antes de levar para a corrida.';cerr=false;keep();scrollTo(0,0)}
 
 const iSel=(attr,val,opts)=>`<select ${attr}>${opts.map(([v,t])=>`<option value="${v}" ${String(v)==String(val)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
 function impReview(){const umas=[['','Não identificada'],...D.U.map(u=>[u[0],un(u)])];
