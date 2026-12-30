@@ -1,5 +1,19 @@
 [
   {
+    "versao": "1.14",
+    "data": "2026-12-30",
+    "pt": [
+      "SP Optimizer com dois modos: por desempenho na corrida ou por rating",
+      "Make a Uma: botão para levar a uma e as skills direto ao SP Optimizer",
+      "Celular: botão com a bandeira do idioma atual ao lado do menu"
+    ],
+    "en": [
+      "SP Optimizer with two modes: by race performance or by rating",
+      "Make a Uma: button to take the Uma and her skills straight to the SP Optimizer",
+      "Mobile: button with the current language flag next to the menu"
+    ]
+  },
+  {
     "versao": "1.13.3",
     "data": "2026-12-30",
     "pt": [

@@ -21,7 +21,11 @@ if(en){
 }
 const s=document.createElement('script');s.textContent=document.getElementById(en?'app-en':'app-pt').textContent;document.body.appendChild(s);
 if(saved){Object.assign(plan,saved.plan);Object.assign(race,saved.race);tab=saved.tab;lib=saved.lib;render();try{sessionStorage.removeItem('dreamUmaState')}catch(e){}}
-const btn=document.createElement('button');btn.id='langbtn';btn.type='button';btn.textContent=en?'Change to Portuguese':'Mudar para inglês';
+const btn=document.createElement('button');btn.id='langbtn';btn.type='button';const muda=en?'Change to Portuguese':'Mudar para inglês';
+/* no celular aparece só a bandeira do idioma atual */
+const faixas=[1,3,5,7,9,11].map(y=>`<path d="M0 ${y*20/13+20/26}H30" stroke="#fff" stroke-width="${20/13}"/>`).join('');
+const band=en?`<rect width="30" height="20" fill="#b22234"/>${faixas}<rect width="13" height="${20*7/13}" fill="#3c3b6e"/>${[2.2,5.4,8.6].map(y=>[2,5,8,11].map(x=>`<circle cx="${x}" cy="${y}" r=".75" fill="#fff"/>`).join('')).join('')}`:'<rect width="30" height="20" fill="#009c3b"/><path d="M15 2 28 10 15 18 2 10Z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.500" fill="#002776"/><path d="M10.800 8.900Q15 8 19.200 11.300" stroke="#fff" stroke-width="1" fill="none"/>';
+btn.innerHTML=`<span>${muda}</span><svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true">${band}</svg>`;btn.title=muda;btn.setAttribute('aria-label',muda);
 btn.onclick=()=>{const next=en?'pt':'en';let ok=false;try{localStorage.setItem('dreamUmaLang',next);ok=localStorage.getItem('dreamUmaLang')==next}catch(e){}
  window.name=ok?'':'du:'+next;try{sessionStorage.setItem('dreamUmaState',JSON.stringify({plan,race,tab,lib}))}catch(e){}location.reload()};
 document.querySelector('header .hin').appendChild(btn);
