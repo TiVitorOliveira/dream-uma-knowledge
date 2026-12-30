@@ -1,5 +1,17 @@
 [
   {
+    "versao": "1.15.1",
+    "data": "2026-12-30",
+    "pt": [
+      "Debuffers: opção Com 564 nas douradas (única da Gold Ship de verão), que faz Murmur funcionar em qualquer distância",
+      "Lobby completo: fora de Medium, as debuffers usam 564 com Murmur"
+    ],
+    "en": [
+      "Debuffers: With 564 option on gold skills (summer Gold Ship's unique), which makes Murmur work at any distance",
+      "Full lobby: outside Medium, debuffers use 564 with Murmur"
+    ]
+  },
+  {
     "versao": "1.15",
     "data": "2026-12-30",
     "pt": [
