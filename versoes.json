@@ -1,5 +1,17 @@
 [
   {
+    "versao": "1.15",
+    "data": "2026-12-30",
+    "pt": [
+      "Race Test: painel de debuffers, com quanto HP você perde e se aguenta em 200 corridas",
+      "Race Test: lobby completo de CM (9) ou Team Trials (12), com 2 aliadas e inimigas montadas com o SP que você escolher"
+    ],
+    "en": [
+      "Race Test: debuffers panel, showing how much HP you lose and whether you survive over 200 races",
+      "Race Test: full CM (9) or Team Trials (12) lobby, with 2 allies and enemies built with the SP you choose"
+    ]
+  },
+  {
     "versao": "1.14.5",
     "data": "2026-12-30",
     "pt": [
