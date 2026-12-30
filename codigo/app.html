@@ -80,7 +80,7 @@ try{if(window.showSaveFilePicker){const w=await(await showSaveFilePicker({sugges
 try{const dl=window.claude&&await claude.use('downloads');if(dl)return await dl.save({filename,data})}catch(e){return}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
 
-function render(){$('#nav').innerHTML=[['home','Home'],['lib','Biblioteca'],['camp','Faça uma cavala'],['race','Corrida'],['sp','Otimização de SP'],['cmp','Comparador de cards'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
+function render(){$('#nav').innerHTML=[['home','Home'],['lib','Biblioteca'],['camp','Faça uma cavala'],['race','Teste de corrida'],['sp','Otimização de SP'],['cmp','Comparador de cards'],...(EX.owner?[['add','Adicionar dados']]:[])].map(([k,t])=>`<button data-tab="${k}" class="${tab==k?'on':''}">${t}</button>`).join('');
 if(tab=='lib'){$('#m').innerHTML=`<div class="row">${[['U','Cavalas'],['C','Support cards'],['S','Skills']].map(([k,t])=>`<button data-lib="${k}" class="${lib==k?'on':''}">${t}</button>`).join('')}<input id="q" placeholder="Buscar" value="${esc(q)}"><button data-act="glob" class="${glob?'on':''}">Só no Global</button></div><div id="list"></div>`;libRows()}
 else $('#m').innerHTML=tab=='home'?homeView():tab=='add'?addView():tab=='camp'?campaign():tab=='sp'?spView():tab=='cmp'?cmpView():raceView()}
 const keep=()=>{const y=scrollY,s=$('.scroll')?.scrollTop,f=$('.skfloat.open')?.scrollTop;render();scrollTo(0,y);if(f&&$('.skfloat.open'))$('.skfloat.open').scrollTop=f;if($('.scroll'))$('.scroll').scrollTop=s};
