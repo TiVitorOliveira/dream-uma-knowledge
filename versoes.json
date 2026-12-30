@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.13.1",
+    "data": "2026-12-30",
+    "pt": [
+      "Celular: o topo das janelas não fica mais cortado quando a barra de endereço está visível"
+    ],
+    "en": [
+      "Mobile: the top of windows is no longer cut off while the address bar is visible"
+    ]
+  },
+  {
     "versao": "1.13",
     "data": "2026-12-30",
     "pt": [

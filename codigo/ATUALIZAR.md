@@ -19,5 +19,9 @@
 - `versoes.json`: a primeira entrada é a versão atual. Mudança só de dados: aumente o último número (1.12 vira 1.12.1). Função nova: 1.13. Textos em `pt` e `en`.
 - Depois de mudar esses dois arquivos rode `python3 codigo/montar.py` para atualizar a cópia que vai dentro do `index.html`.
 
+## Imagens
+- `img/*.js`: pacotes usados pelo site todo. `img/id/`: uma imagem por uma ou card, com o ID no nome; a home usa só as do `banners.json`. O montador cria as que faltam e não refaz as que existem.
+- No artifact do Claude, envie de `img/id/` só as imagens dos banners atuais (a pasta inteira tem centenas de arquivos). Se faltar alguma, a home usa a do pacote.
+
 ## Publicar
 Só depois de `semana.sh` terminar sem erro: `git add -A && git commit && git push`. O GitHub Pages atualiza sozinho.

@@ -9,7 +9,7 @@ function banNow(srv,now=Date.now()){const l=(Array.isArray(BAN[srv])?BAN[srv]:[]
 return{on:l.filter(b=>b.a<=now&&now<=b.z).at(-1),next:l.find(b=>b.a>now),old:l.filter(b=>b.z<now).at(-1)}}
 const dias=ms=>{const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5);return d>1?d+' dias':h>1?h+' horas':'menos de 2 horas'};
 const quando=t=>new Date(t).toLocaleString(EN?'en-US':'pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
-const banPic=(k,id)=>{const x=D[k].find(y=>y[0]==id);return x?`<button type="button" class="bp ${k}" data-open="${k}.${id}">${img(k,id)}<b>${esc(k=='U'?x[1]:x[1].replace(/ \[.*| (SSR|SR|R)$/g,''))}</b><small>${esc(k=='U'?x[2]:x[2]+' '+(LB[x[3]]||x[3]))}</small></button>`:''};
+const banPic=(k,id)=>{const x=D[k].find(y=>y[0]==id);return x?`<button type="button" class="bp ${k}" data-open="${k}.${id}"><img alt="" data-front="${k+id}" src="${T[k+id]?'data:image/webp;base64,'+T[k+id]:`img/id/${k+id}.webp`}"><b>${esc(k=='U'?x[1]:x[1].replace(/ \[.*| (SSR|SR|R)$/g,''))}</b><small>${esc(k=='U'?x[2]:x[2]+' '+(LB[x[3]]||x[3]))}</small></button>`:''};
 function banner(srv){const{on,next,old}=banNow(srv),b=on||next||old,now=Date.now(),nome=srv=='jp'?'Japão':'Global';
 if(!b)return`<article class="hban ${srv}"><header><h2>${nome}</h2></header><p class="hint">Nenhum banner cadastrado.</p></article>`;
 const st=b==on?`<em class="live">Termina em ${dias(b.z-now)}</em>`:b==next?`<em>Começa em ${dias(b.a-now)}</em>`:'<em class="off">Encerrado</em>';
@@ -20,7 +20,9 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 function verLog(){const d=$('#verdlg');d.innerHTML=`<div class="vh"><b>Alterações do site</b><button type="button" class="vx" aria-label="Fechar">×</button></div><div class="vb">${VER.map((v,i)=>`<section><h4>v${esc(v.versao)}${i?'':' <em>versão atual</em>'}<small>${esc(v.data.split('-').reverse().join('/'))}</small></h4><ul>${(EN?v.en||v.pt:v.pt||v.en).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 if(!d.open)d.showModal()}
 const verBtn=()=>{const b=$('#verbtn');if(b&&VER[0])b.textContent='v'+VER[0].versao};
-if(typeof location!='undefined'&&/^http/.test(location.protocol))for(const[f,ok,put]of[['banners.json',j=>j&&(Array.isArray(j.global)||Array.isArray(j.jp)),j=>{BAN=j;if(tab=='home')keep()}],['versoes.json',j=>Array.isArray(j)&&j[0]?.versao,j=>{VER=j;verBtn()}]])fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(ok(j))put(j)}).catch(()=>{});
+if(typeof location!='undefined'&&/^http/.test(location.protocol))for(const[f,ok,put]of[['banners.json',j=>j&&(Array.isArray(j.global)||Array.isArray(j.jp)),j=>{BAN=j;if(tab=='home')keep()}],['versoes.json',j=>Array.isArray(j)&&j[0]?.versao,j=>{VER=j;verBtn()}]])(f=='banners.json'&&window.duBan||fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():null)).then(j=>{if(ok(j))put(j)}).catch(()=>{});
+/* se o arquivo da imagem não existir, usa a do pacote */
+document.addEventListener('error',e=>{const k=e.target.dataset?.front;if(!k)return;delete e.target.dataset.front;if(T[k])e.target.src='data:image/webp;base64,'+T[k];else if(IMGK.has(k)){e.target.removeAttribute('src');e.target.setAttribute('data-img',k)}},true);
 $('#verdlg')?.addEventListener('click',e=>{if(e.target.id=='verdlg'||e.target.closest('.vx'))$('#verdlg').close()});
 verBtn();
 /* ---- reportar erro: monta o texto; quem envia é a pessoa, pelo GitHub ou por e-mail ---- */
