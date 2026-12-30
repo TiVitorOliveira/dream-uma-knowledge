@@ -263,11 +263,11 @@ if(b.dataset.shopclear){delete s.shop;SHOP.msg='';SHOP.miss=[]}else s.shop.splic
 const cmpAt=(c,n)=>'lv'+(CAP[c[2]]+5*cmp.lb[n]);
 const cmpVal=(k,v)=>k=='hint_levels'?'Lv '+v:v+(PCT.includes(k)?'%':'');
 let cmpSeen=new Map();
-/* linhas fixas: a tabela não muda de tamanho quando um card entra ou sai */
+/* ordem fixa das linhas; só aparecem os status que algum card escolhido tem */
 const CMPROWS=['friendship_bonus','motivation_bonus','training_bonus','initial_bond','specialty_priority','hint_levels','hint_frequency','race_bonus','fan_bonus',...['speed','stamina','power','guts','wisdom'].map(s=>s+'_bonus'),...['speed','stamina','power','guts','wisdom'].map(s=>'initial_'+s)];
 function cmpView(){const seen=new Map(),mark=(key,v)=>{seen.set(key,v);return cmpSeen.has(key)&&cmpSeen.get(key)!==v?'chg':''};
 const slots=cmp.sel.map((v,n)=>({n,c:find.C.get(v)})),full=slots.filter(x=>x.c);
-const val=(x,k)=>x.c?.[9][k]?.[cmpAt(x.c,x.n)]||0,keys=[...CMPROWS,...Object.keys(BN).filter(k=>!CMPROWS.includes(k)&&full.some(x=>val(x,k)))],wins=slots.map(()=>0);
+const val=(x,k)=>x.c?.[9][k]?.[cmpAt(x.c,x.n)]||0,keys=[...CMPROWS,...Object.keys(BN).filter(k=>!CMPROWS.includes(k))].filter(k=>full.some(x=>val(x,k))),wins=slots.map(()=>0);
 const rows=keys.map(k=>{const v=slots.map(x=>val(x,k)),f=full.map(x=>v[x.n]),top=Math.max(0,...f),diff=f.length>1&&f.some(y=>y!=top);
 return`<tr><th title="${esc(DS[k]||'')}">${esc(BN[k])}</th>${slots.map(x=>{if(!x.c)return'<td></td>';const best=diff&&v[x.n]==top;if(best)wins[x.n]++;return`<td class="${best?'best':''} ${mark(x.n+'|'+k,v[x.n]+'|'+best)}">${v[x.n]?cmpVal(k,v[x.n]):''}</td>`}).join('')}</tr>`}).join('');
 const head=slots.map(x=>x.c?`<td class="chead"><button type="button" class="cthumb" data-slot="C|cmp.sel.${x.n}" title="Trocar">${img('C',x.c[0])}<b>${esc(x.c[1].split(' [')[0])}</b></button><button type="button" class="cx" data-cmpdel="${x.n}" aria-label="Remover ${esc(x.c[1])}">×</button></td>`
