@@ -660,7 +660,7 @@ const lsGet=()=>{try{return JSON.parse(localStorage.getItem(exKey))||{}}catch(e)
 const lsPut=()=>{try{localStorage.setItem(exKey,JSON.stringify(EX.items));return true}catch(e){return false}};
 function refresh(){apply();rres=null;keep()}
 async function exStart(){EX.items={...(typeof SEED!='undefined'?SEED:{}),...lsGet()};
-if(!window.claude){EX.owner=true;EX.status='Os dados ficam salvos neste navegador. Baixe uma cópia de vez em quando.';return refresh()}
+if(!window.claude){/* no site público a aba de adicionar dados não aparece; fica só no arquivo aberto do próprio computador */EX.owner=typeof location=='undefined'||location.protocol=='file:'||['localhost','127.0.0.1'].includes(location.hostname);EX.status='Os dados ficam salvos neste navegador. Baixe uma cópia de vez em quando.';return refresh()}
 EX.owner=false;EX.status='';
 try{const[u,db]=await Promise.all([claude.use('user'),claude.use('db')]);EX.owner=!!(await u?.isOwner());
 if(db){EX.db=db;EX.local=false;db.collection('extras').onSnapshot(s=>{const o={...(typeof SEED!='undefined'?SEED:{})};s.docs.forEach(d=>{try{o[d.id]=JSON.parse(d.data().json)}catch(e){}});EX.items=o;EX.status='Salvo na sua conta: aparece em qualquer aparelho que abrir esta página.';refresh()},()=>{EX.status='Não consegui ler os dados salvos. Recarregue a página.';keep()})}
@@ -1705,7 +1705,7 @@ const lsGet=()=>{try{return JSON.parse(localStorage.getItem(exKey))||{}}catch(e)
 const lsPut=()=>{try{localStorage.setItem(exKey,JSON.stringify(EX.items));return true}catch(e){return false}};
 function refresh(){apply();rres=null;keep()}
 async function exStart(){EX.items={...(typeof SEED!='undefined'?SEED:{}),...lsGet()};
-if(!window.claude){EX.owner=true;EX.status="Data is saved in this browser. Download a copy now and then.";return refresh()}
+if(!window.claude){/* no site público a aba de adicionar dados não aparece; fica só no arquivo aberto do próprio computador */EX.owner=typeof location=='undefined'||location.protocol=='file:'||['localhost','127.0.0.1'].includes(location.hostname);EX.status="Data is saved in this browser. Download a copy now and then.";return refresh()}
 EX.owner=false;EX.status='';
 try{const[u,db]=await Promise.all([claude.use('user'),claude.use('db')]);EX.owner=!!(await u?.isOwner());
 if(db){EX.db=db;EX.local=false;db.collection('extras').onSnapshot(s=>{const o={...(typeof SEED!='undefined'?SEED:{})};s.docs.forEach(d=>{try{o[d.id]=JSON.parse(d.data().json)}catch(e){}});EX.items=o;EX.status="Saved to your account: available on any device that opens this page.";refresh()},()=>{EX.status="Could not read the saved data. Reload the page.";keep()})}
