@@ -51,15 +51,20 @@ import hashlib
 imgdir=os.path.join(os.path.dirname('../index.html'),'img');os.makedirs(imgdir,exist_ok=True)
 for f in glob.glob(os.path.join(imgdir,'*.js')): os.remove(f)
 packs=[]
+faixas=[] # primeira e última imagem de cada pacote
 for letter,parts in (('S',1),('U',2),('C',4)):
     keys=sorted(k for k in T if k[0]==letter);n=-(-len(keys)//parts)
     for p in range(parts):
         body='duImgs('+json.dumps({k:T[k] for k in keys[p*n:(p+1)*n]},separators=(',',':'))+')'
+        faixas.append([keys[p*n],keys[p*n:(p+1)*n][-1]])
         name=f'{letter.lower()}{p+1}.{hashlib.sha1(body.encode()).hexdigest()[:8]}.js'
         _open(os.path.join(imgdir,name),'w').write(body);packs.append('img/'+name)
-loader=('const IMGS={},IMGK=new Set('+json.dumps(sorted(T),separators=(',',':'))+');'
+# as imagens dos banners vão dentro da página, para a home aparecer completa na hora
+ban=json.load(_open(RAIZ+'banners.json',encoding='utf-8'))
+frente={k:T[k] for s in ('global','jp') for b in ban.get(s,[]) for k in ['U%s'%i for i in b.get('umas',[])]+['C%s'%i for i in b.get('cards',[])] if k in T}
+loader=('const IMGS='+json.dumps(frente,separators=(',',':'))+',IMGK=new Set('+json.dumps(sorted(T),separators=(',',':'))+');'
  "window.duImgs=o=>{Object.assign(IMGS,o);document.querySelectorAll('[data-img]').forEach(e=>{const v=o[e.getAttribute('data-img')];if(v){e.setAttribute(e.tagName=='IMG'?'src':'href','data:image/webp;base64,'+v);e.removeAttribute('data-img')}})};"
- 'window.duPacks='+json.dumps(packs)+';')
+ 'window.duPacks='+json.dumps(packs)+';window.duFaixas='+json.dumps(faixas,separators=(',',':'))+';')
 seed='const SEED='+json.dumps(json.load(_open('meus-dados.json',encoding='utf-8'))['extras']).replace('</','<\\/')+';' if os.path.exists('meus-dados.json') else ''
 dados=''.join('const '+n+'='+json.dumps(json.load(_open(f,encoding='utf-8')),ensure_ascii=False).replace('</','<\\/')+';' for n,f in (('BANNERS',RAIZ+'banners.json'),('VERSOES',RAIZ+'versoes.json')))
 h=h[:i]+'<script>'+loader+seed+dados+'</script>\n<script type="text/plain" id="app-pt">'+app+'</script>\n<script type="text/plain" id="app-en">'+_open('i18n/en.js',encoding='utf-8').read()+'</script>\n<script>'+_open('i18n/boot.js',encoding='utf-8').read()+'</script>'+h[j+9:]
@@ -106,7 +111,7 @@ import re as _re
 h=h.replace('</style>',_re.sub(r'/\*.*?\*/','',_open('estilo.css',encoding='utf-8').read(),flags=_re.S).strip()+'</style>',1)
 # tela de carregamento: vem antes dos dados pesados, para aparecer enquanto o resto da página baixa
 assert h.count('<header><div class="hin">')==1
-h=h.replace('<header><div class="hin">','<div id="splash" role="status" aria-label="Loading"><b>Dream Uma</b><p aria-hidden="true"><i></i><i></i><i></i></p></div>\n<div id="fab"><button type="button" id="bugbtn" title="Bug" aria-label="Report a bug"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M7 12H3M7 16l-4 2M17 12h4M17 16l4 2M8 9 5 6M16 9l3-3M9.500 5 8 3M14.500 5 16 3"/></svg></button><button type="button" id="verbtn" title="Log">v1</button></div><dialog id="verdlg"></dialog><dialog id="bugdlg"></dialog>\n<style>#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#14211b;color:#fff;font:800 clamp(34px,11vw,76px)/1.1 \'M PLUS Rounded 1c\',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-align:center;transition:opacity .35s}#splash.gone{opacity:0;pointer-events:none}#splash p{display:flex;gap:16px;margin:0}#splash i{width:14px;height:14px;border-radius:50%;background:#7fe03a;opacity:.2;animation:dot 1.2s infinite ease-in-out}#splash i:nth-child(2){animation-delay:.2s}#splash i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,70%,100%{opacity:.2;transform:scale(.85)}35%{opacity:1;transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){#splash i{transform:none!important}}html:has(#splash){scrollbar-gutter:auto;overflow:hidden}</style>\n<script>window.addEventListener&&window.addEventListener(\'load\',()=>setTimeout(()=>document.getElementById(\'splash\')?.remove(),1500))</script>\n'+'<header><div class="hin">')
+h=h.replace('<header><div class="hin">','<div id="splash" role="status" aria-label="Loading"><b>Dream Uma</b><p aria-hidden="true"><i></i><i></i><i></i></p></div>\n<div id="fab"><button type="button" id="bugbtn" title="Bug" aria-label="Report a bug"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M7 12H3M7 16l-4 2M17 12h4M17 16l4 2M8 9 5 6M16 9l3-3M9.500 5 8 3M14.500 5 16 3"/></svg></button><button type="button" id="verbtn" title="Log">v1</button></div><dialog id="verdlg"></dialog><dialog id="bugdlg"></dialog>\n<style>#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#14211b;color:#fff;font:800 clamp(34px,11vw,76px)/1.1 \'M PLUS Rounded 1c\',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-align:center;transition:opacity .15s}#splash.gone{opacity:0;pointer-events:none}#splash p{display:flex;gap:16px;margin:0}#splash i{width:14px;height:14px;border-radius:50%;background:#7fe03a;opacity:.2;animation:dot 1.2s infinite ease-in-out}#splash i:nth-child(2){animation-delay:.2s}#splash i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,70%,100%{opacity:.2;transform:scale(.85)}35%{opacity:1;transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){#splash i{transform:none!important}}html:has(#splash){scrollbar-gutter:auto;overflow:hidden}</style>\n<script>window.addEventListener&&window.addEventListener(\'load\',()=>setTimeout(()=>document.getElementById(\'splash\')?.remove(),1500))</script>\n'+'<header><div class="hin">')
 # a fonte não pode segurar a primeira pintura
 a='rel="stylesheet">';assert h.count(a)==1
 h=h.replace(a,'rel="stylesheet" media="print" onload="this.media=\'all\'">')

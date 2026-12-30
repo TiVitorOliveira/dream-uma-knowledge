@@ -6,13 +6,15 @@
       "Biblioteca: nova aba Corridas, com 320 corridas",
       "Em cada corrida: em que metros cada requisito e cada skill ativa, e quantos corpos ela rende",
       "Biblioteca em ordem de lançamento, e a data em cada servidor na janela da uma e do card",
-      "Banners: a imagem não cobre mais o nome ao passar o mouse"
+      "Banners: a imagem não cobre mais o nome ao passar o mouse",
+      "A página inicial abre com as imagens prontas, e as outras telas carregam primeiro o que você está vendo"
     ],
     "en": [
       "Library: new Races tab, with 320 races",
       "For each race: where each requirement and each skill activates, in meters, and how many lengths it gains",
       "Library sorted by release, with each server's date in the Uma and card window",
-      "Banners: the picture no longer covers the name on hover"
+      "Banners: the picture no longer covers the name on hover",
+      "The home page opens with its pictures ready, and other screens load what you are looking at first"
     ]
   },
   {
