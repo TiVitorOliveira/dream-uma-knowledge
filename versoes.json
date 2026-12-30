@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.14.3",
+    "data": "2026-12-30",
+    "pt": [
+      "Ícone próprio na aba, nos favoritos e no atalho do celular"
+    ],
+    "en": [
+      "Site icon in the browser tab, bookmarks and phone shortcut"
+    ]
+  },
+  {
     "versao": "1.14.2",
     "data": "2026-12-30",
     "pt": [
