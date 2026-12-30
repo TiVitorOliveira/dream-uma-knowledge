@@ -1,0 +1,12 @@
+/* Seus ajustes de visual. Este arquivo é aplicado por último, então o que estiver aqui vence o resto.
+   Depois de salvar, rode codigo/montar.py para o index.html ser refeito.
+
+   Exemplos (tire as marcas de comentário para usar):
+
+   :root { --turf: #18794e; }                          cor de destaque no tema claro
+   :root[data-theme=dark] { --bg: #0f1d17; }           cor de fundo no tema escuro
+   .sub { border-top-color: #5cb80d; }                 faixa verde do topo
+   .hban { background: linear-gradient(135deg, #0f5132, #8fd12c); }      banner do Global
+   .hban.jp { background: linear-gradient(135deg, #4a1030, #ee6f93); }   banner do Japão
+   body { font-size: 14px; }                           letras maiores no site todo
+*/
