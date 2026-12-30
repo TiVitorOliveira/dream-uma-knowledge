@@ -23,3 +23,15 @@ const verBtn=()=>{const b=$('#verbtn');if(b&&VER[0])b.textContent='v'+VER[0].ver
 if(typeof location!='undefined'&&/^http/.test(location.protocol))for(const[f,ok,put]of[['banners.json',j=>j&&(Array.isArray(j.global)||Array.isArray(j.jp)),j=>{BAN=j;if(tab=='home')keep()}],['versoes.json',j=>Array.isArray(j)&&j[0]?.versao,j=>{VER=j;verBtn()}]])fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(ok(j))put(j)}).catch(()=>{});
 $('#verdlg')?.addEventListener('click',e=>{if(e.target.id=='verdlg'||e.target.closest('.vx'))$('#verdlg').close()});
 verBtn();
+/* ---- reportar erro: monta o texto; quem envia é a pessoa, pelo GitHub ou por e-mail ---- */
+const BUGREPO='https://github.com/TiVitorOliveira/dream-uma-knowledge/issues/new',BUGMAIL='vaprivateworkout@gmail.com';
+const bugInfo=()=>`v${VER[0]?.versao||'?'} · ${tab} · ${EN?'en':'pt'} · ${innerWidth}x${innerHeight} · ${navigator.userAgent}`;
+const bugText=()=>`${$('#bugtx').value.trim()}\n\n---\n${bugInfo()}`;
+function bugLinks(){const t=$('#bugtx').value.trim(),ti='[bug] '+(t.split('\n')[0].slice(0,70)||tab),q=encodeURIComponent;$('#buggh').href=`${BUGREPO}?title=${q(ti)}&body=${q(bugText().slice(0,5000))}`;$('#bugml').href=`mailto:${BUGMAIL}?subject=${q('Dream Uma '+ti)}&body=${q(bugText().slice(0,1500))}`;
+document.querySelectorAll('#bugdlg .bsend').forEach(x=>{x.toggleAttribute('data-off',!t);x.setAttribute('aria-disabled',!t)})}
+function bugOpen(){const d=$('#bugdlg'),old=$('#bugtx')?.value||'';d.innerHTML=`<div class="vh"><b>Reportar erro</b><button type="button" class="vx" aria-label="Fechar">×</button></div><div class="vb"><label for="bugtx">O que aconteceu? Diga o que você fez e o que esperava ver.</label><textarea id="bugtx" rows="5"></textarea><p class="hint">Vai junto no texto: ${esc(bugInfo())}</p><div class="row"><a class="bsend" id="buggh" target="_blank" rel="noopener">Enviar pelo GitHub</a><a class="bsend alt" id="bugml">Enviar por e-mail</a><button type="button" id="bugcp">Copiar texto</button></div><p class="hint">O GitHub pede uma conta, e o relato fica público. E-mail: <b class="mail">${BUGMAIL}</b></p><p id="bugmsg" role="status"></p></div>`;
+$('#bugtx').value=old;bugLinks();if(!d.open)d.showModal();$('#bugtx').focus()}
+document.addEventListener('click',e=>{if(e.target.closest('#bugbtn'))return bugOpen();const s=e.target.closest('.bsend');if(s?.hasAttribute('data-off')){e.preventDefault();$('#bugmsg').textContent='Escreva o que aconteceu antes de enviar.';$('#bugtx').focus();return}
+if(e.target.closest('#bugcp')){const ok=()=>$('#bugmsg').textContent='Texto copiado.',ruim=()=>{$('#bugtx').select();$('#bugmsg').textContent='Não consegui copiar. Copie o texto manualmente.'};try{navigator.clipboard.writeText(bugText()).then(ok,ruim)}catch(x){ruim()}}
+if(e.target.id=='bugdlg'||e.target.closest('#bugdlg .vx'))$('#bugdlg').close()});
+document.addEventListener('input',e=>{if(e.target.id=='bugtx'){$('#bugmsg').textContent='';bugLinks()}});
