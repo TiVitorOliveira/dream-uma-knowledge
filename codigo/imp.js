@@ -74,9 +74,10 @@ function hue([r,g,b]){const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)retu
 function aptLetter(sh,cx,cy){const n={};let tot=0;for(let y=cy-15;y<=cy+15;y++)for(let x=cx-13;x<=cx+13;x++){const p=sh.px(x,y);if(sat(p)<70)continue;const h=hue(p),g=h<17?'A':h<34?'A':h<62?'S':h<165?'C':h<222?'D':h<262?'F':h<312?'E':'B';n[g]=(n[g]||0)+1;tot++}
 return tot<40?'G':Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
 
-function findDetails(raw,bars){for(const b of bars){if(b.w/b.h<9||b.fill<.8)continue;const k=b.w/880,sh=frame(raw,k,b.x-10*k,b.y-240*k);
+/* no PC o painel "Career Profile" também tem cabeçalho verde: volta todos os candidatos, do mais parecido ao menos */
+function findDetails(raw,bars){const l=[];for(const b of bars){if(b.w/b.h<9||b.fill<.8)continue;const k=b.w/880,sh=frame(raw,k,b.x-10*k,b.y-240*k);
 /* confirma pela faixa verde dos status, logo abaixo */
-if([40,205,372,540,706].filter(x=>isGreen(sh.px(x,600))).length>=4)return sh}return null}
+const n=[40,205,372,540,706].filter(x=>isGreen(sh.px(x,600))).length;if(n>=4)l.push({sh,n})}return l.sort((a,b)=>b.n-a.n).map(x=>x.sh)}
 function findShop(raw,bars){for(const b of bars){if(b.w/b.h>8||b.fill<.65)continue;const k=b.w/191,sh=frame(raw,k,b.x-387.5*k,b.y-599.5*k);
 /* à direita da etiqueta: painel claro com o número em laranja */
 let orange=0;for(let x=660;x<800;x+=3)for(let y=603;y<=627;y+=3){const p=sh.px(x,y);if(p[0]>190&&p[2]<150&&p[1]<200)orange++}
@@ -113,6 +114,8 @@ out.sparks.push({type,s:stars||1,text,mark:type=='white'?circleMark(t):'',y:a,co
 out.sparks.sort((a,b)=>Math.abs(a.y-b.y)<20?a.col-b.col:a.y-b.y)}
 return out}
 
+/* etiqueta da dica: "Hint Lvl 3" (ou Max) e, na linha de baixo, "30% OFF!" */
+function hintLv(t){if(/\bm[ao]x/i.test(t))return 5;const l=t.match(/L\w*\s*([1-5])\b/i);if(l)return+l[1];const p=t.match(/([1234][05])\s*%/);return p?({10:1,20:2,30:3,35:4,40:5})[p[1]]||0:0}
 async function parseShop(sh,sy){
 const out={kind:'k_shop',uma:null,name:'',stats:null,apt:null,skills:[],sparks:[],ulv:0,star:0,uniq:0,sp:null};
 {/* o SP é laranja: isola a cor antes de ler */
@@ -125,12 +128,12 @@ const got=top>=0,ic=got?top-30:a,{text}=await readText(sh,168,ic-52,440,42,false
 /* o card colorido (arco-íris) é a única da própria cavala; os outros são skills que se compram */
 const rainbow=got&&[120,300,450,620,800].map(x=>hue(sh.px(x,ic-48))).some(h=>h>90&&h<230),f=findSkill(text,rainbow?'r_u':'r_buy',''),row={id:f?.id||0,text,got,cost:0,hint:0,thumb:thumb(sh,55,ic-58,590,56),unique:false};
 if(!got){const c=(await readText(sh,694,a+20,76,44,false)).text.replace(/[Oo]/g,'0').match(/\d{2,4}/);row.cost=c?+c[0]:0;
-const o=sh.px(668,a-28);if(o[0]>200&&o[1]>100&&o[1]<200&&o[2]<110){const t=(await readText(sh,672,a-48,128,24,true)).text.match(/L\w*\s*([1-5])/i);row.hint=t?+t[1]:0}}
+const o=sh.px(668,a-28);if(o[0]>200&&o[1]>100&&o[1]<200&&o[2]<110){row.hint=hintLv((await readText(sh,672,a-48,128,24,true)).text)||hintLv((await readText(sh,668,a-52,136,52,true)).text)}}
 else if(f&&rainbow){row.unique=true;out.uniq=f.id}
 if(row.id||text.length>3)out.skills.push(row)}
 return out}
 
-async function parseShot(file){const raw=await loadShot(file),bars=greenBars(raw),d=findDetails(raw,bars);if(d)return parseDetails(d,240);const p=findShop(raw,bars);return p?parseShop(p,614):null}
+async function parseShot(file){const raw=await loadShot(file),bars=greenBars(raw),p=findShop(raw,bars);if(p)return parseShop(p,614);for(const d of findDetails(raw,bars)){const r=await parseDetails(d,240);if(r)return r}return null}
 
 /* junta as sparks de vários prints (rolagens) pelo trecho que se repete */
 const spKey=x=>x.type+key(x.text).slice(0,9)+x.s;
@@ -245,7 +248,7 @@ if(D.EVO[k.id])continue;
 const at=list.findIndex(x=>x.id==k.id);
 if(k.got){if(at>=0)list.splice(at,1);if(!s.skills.map(Number).includes(k.id)){s.skills.push(k.id);got++}continue}
 const h=k.hint||(k.cost?[0,1,2,3,4,5].find(v=>hintPrice(k.id,v)==k.cost)||0:0),row={id:k.id,cost:k.cost||hintPrice(k.id,h),hint:h};if(!k.cost)row.guess=1;
-if(at<0)list.push(row);else if(k.cost)list[at]=row}}
+if(at<0)list.push(row);else if(k.cost)list[at]={...row,hint:row.hint||list[at].hint}}}
 /* uma skill à venda não pode já estar entre as que a cavala tem */
 s.skills=s.skills.filter(id=>!list.some(x=>x.id==+id));
 s.shop=list;SHOP.miss=miss;if(sp!=null)OPT.sp=String(sp);OPT.res=null;OPT.msg='';rres=null;

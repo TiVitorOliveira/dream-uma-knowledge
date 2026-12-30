@@ -1,5 +1,17 @@
 [
   {
+    "versao": "1.13.3",
+    "data": "2026-12-30",
+    "pt": [
+      "Importar por print: funciona com o jogo em tela cheia no PC, com o painel Career Profile aberto ao lado",
+      "Importar por print: lê também a dica no nível máximo (Hint Lvl Max)"
+    ],
+    "en": [
+      "Screenshot import: works with the game in full screen on PC, with the Career Profile panel open on the side",
+      "Screenshot import: also reads hints at max level (Hint Lvl Max)"
+    ]
+  },
+  {
     "versao": "1.13.2",
     "data": "2026-12-30",
     "pt": [
