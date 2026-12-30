@@ -5,6 +5,11 @@ Planejador de carreira e simulador de corridas de Uma Musume Pretty Derby. Proje
 ## Como usar
 Baixe o repositório e abra `index.html` no navegador. Para remontar o HTML depois de mexer no código: `python3 codigo/montar.py` (precisa de Python e Node).
 
+## Atualizar
+- **Banners da página inicial:** edite `banners.json`.
+- **Log de versões:** edite `versoes.json`.
+- **Dados do jogo:** `bash codigo/semana.sh` (ver `codigo/ATUALIZAR.md`).
+
 ## Importar do jogo
 Em **Faça uma cavala**, escolha **Importar do jogo** e envie prints (jogo em inglês, no celular ou no PC): detalhes da cavala (abas Skills e Inspiration) e a tela de comprar skills. A leitura é feita no aparelho.
 

@@ -1,0 +1,63 @@
+{
+ "_leia": "Dados que as fontes ainda não trazem prontos. umas: skills iniciais e de despertar (níveis 2 a 5, em ordem), quando a uma acabou de sair. cards: título em japonês. pt: descrição em português de skills novas.",
+ "umas": {
+  "109002": {
+   "iniciais": [
+    200462,
+    202172,
+    204052
+   ],
+   "despertar": [
+    203032,
+    200461,
+    201631,
+    204051
+   ]
+  },
+  "111702": {
+   "iniciais": [
+    200632,
+    203252,
+    204952
+   ],
+   "despertar": [
+    202902,
+    203251,
+    201631,
+    204951
+   ]
+  }
+ },
+ "cards": {
+  "30329": {
+   "jp": "カツラギエース[紅蓮を纏いて]"
+  },
+  "30330": {
+   "jp": "メジロブライト[春待月、恵風吹きて]"
+  },
+  "30331": {
+   "jp": "ツルマルツヨシ[ゆく年くる年、健やかに]"
+  }
+ },
+ "pt": {
+  "110901": "Se você estiver perto da frente e alguém tentar ultrapassá-la durante o Trecho Intermediário, sua velocidade aumentará um pouco; (só em Medium) depois, se alguém tentar ultrapassá-la durante a Arrancada Final, você ganhará um impulso de velocidade",
+  "111171": "Se você não estiver na frente em um ponto aleatório da terceira curva, ganhará um impulso de velocidade; (só em corridas de 2000 m ou mais) depois, em um ponto aleatório da Curva Final, ganhará um grande impulso de velocidade",
+  "204841": "Medium・Se você estiver na metade da frente do pelotão em um ponto aleatório do Trecho Intermediário, sua velocidade aumentará um pouco",
+  "204842": "Medium・Se você estiver na metade da frente do pelotão em um ponto aleatório do Trecho Intermediário, sua velocidade aumentará muito pouco",
+  "204852": "Turf・Em um ponto aleatório de uma reta aleatória, sua velocidade aumentará um pouco",
+  "204853": "Turf・Em um ponto aleatório de uma reta aleatória, sua velocidade aumentará um pouco (menos que na versão ◎)",
+  "204862": "Turf・Em um ponto aleatório de uma curva aleatória, sua velocidade aumentará um pouco",
+  "204863": "Turf・Em um ponto aleatório de uma curva aleatória, sua velocidade aumentará um pouco (menos que na versão ◎)",
+  "204901": "Se você não estiver na frente em um ponto aleatório da segunda metade do Trecho Intermediário, sua velocidade aumentará",
+  "204902": "Se você não estiver na frente em um ponto aleatório da segunda metade do Trecho Intermediário, sua velocidade aumentará um pouco",
+  "204951": "Chaser・Em um ponto aleatório da segunda metade da corrida, você ganhará um impulso de velocidade",
+  "204952": "Chaser・Em um ponto aleatório da segunda metade da corrida, você ganhará um pequeno impulso de velocidade",
+  "108401221": "Chaser・Em corridas de 2400 m em Tokyo, seu Speed e Power aumentam em 60; depois, se você estiver na metade de trás do pelotão em um ponto aleatório da terceira curva, ganhará um impulso de velocidade",
+  "109002111": "Runner/Leader・Durante a segunda metade da corrida, se você ultrapassar alguém ou alguém tentar ultrapassá-la, sua velocidade aumentará",
+  "109002211": "Mile/Medium・Em um ponto aleatório da primeira metade do Trecho Final, você ganhará um impulso de velocidade",
+  "111702111": "Chaser・Turf・2000 m ou mais・No início da sua arrancada final, você ganhará um grande impulso de velocidade",
+  "111702211": "Chaser・Em um ponto aleatório da segunda metade da corrida, você ganhará um grande impulso de velocidade",
+  "910901": "Se você estiver perto da frente e alguém tentar ultrapassá-la durante o Trecho Intermediário, sua velocidade aumentará um pouco; (só em Medium) depois, se alguém tentar ultrapassá-la durante a Arrancada Final, você ganhará um impulso de velocidade",
+  "911171": "Se você não estiver na frente em um ponto aleatório da terceira curva, ganhará um impulso de velocidade; (só em corridas de 2000 m ou mais) depois, em um ponto aleatório da Curva Final, ganhará um grande impulso de velocidade"
+ }
+}

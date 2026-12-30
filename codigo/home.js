@@ -1,0 +1,25 @@
+/* ---- página inicial: banners atuais e log de versões ----
+   Os textos vêm de banners.json e versoes.json, na raiz do site. Uma cópia vai dentro do index.html,
+   e no site publicado o arquivo da raiz é lido na hora: basta editar o JSON para a página mudar. */
+const EN='Página inicial'=='Ho'+'me',txt2=v=>!v?'':typeof v=='string'?v:(EN?v.en||v.pt:v.pt||v.en)||'';
+let BAN=typeof BANNERS!='undefined'?BANNERS:{},VER=typeof VERSOES!='undefined'?VERSOES:[];
+/* Global: horários em UTC. JP: horário do Japão. É como os avisos oficiais de cada servidor informam */
+const hora=(s,srv)=>{const m=String(s||'').match(/^(\d{4}-\d\d-\d\d)(?:[ T](\d\d:\d\d))?/);return m?Date.parse(m[1]+'T'+(m[2]||'00:00')+':00'+(srv=='jp'?'+09:00':'Z')):NaN};
+function banNow(srv,now=Date.now()){const l=(Array.isArray(BAN[srv])?BAN[srv]:[]).map(b=>({...b,a:hora(b.inicio,srv),z:hora(b.fim,srv)})).filter(b=>b.a&&b.z).sort((x,y)=>x.a-y.a);
+return{on:l.filter(b=>b.a<=now&&now<=b.z).at(-1),next:l.find(b=>b.a>now),old:l.filter(b=>b.z<now).at(-1)}}
+const dias=ms=>{const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5);return d>1?d+' dias':h>1?h+' horas':'menos de 2 horas'};
+const quando=t=>new Date(t).toLocaleString(EN?'en-US':'pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const banPic=(k,id)=>{const x=D[k].find(y=>y[0]==id);return x?`<button type="button" class="bp ${k}" data-open="${k}.${id}">${img(k,id)}<b>${esc(k=='U'?x[1]:x[1].replace(/ \[.*| (SSR|SR|R)$/g,''))}</b><small>${esc(k=='U'?x[2]:x[2]+' '+(LB[x[3]]||x[3]))}</small></button>`:''};
+function banner(srv){const{on,next,old}=banNow(srv),b=on||next||old,now=Date.now(),nome=srv=='jp'?'Japão':'Global';
+if(!b)return`<article class="hban ${srv}"><header><h2>${nome}</h2></header><p class="hint">Nenhum banner cadastrado.</p></article>`;
+const st=b==on?`<em class="live">Termina em ${dias(b.z-now)}</em>`:b==next?`<em>Começa em ${dias(b.a-now)}</em>`:'<em class="off">Encerrado</em>';
+return`<article class="hban ${srv}"><header><h2>${nome}</h2>${st}</header><div class="bus">${(b.umas||[]).map(i=>banPic('U',i)).join('')}</div>${b.cards?.length?`<div class="bcs">${b.cards.map(i=>banPic('C',i)).join('')}</div>`:''}
+${b.nota?`<p>${esc(txt2(b.nota))}</p>`:''}<footer>${quando(b.a)} até ${quando(b.z)} <span>(no seu horário)</span>${on&&next?`<br>Próximo: ${(next.umas||[]).map(i=>esc(D.U.find(u=>u[0]==i)?.[1]||'')).filter(Boolean).join(', ')}, ${quando(next.a)}`:''}</footer></article>`}
+const homeView=()=>`<div class="home"><h3>Banners atuais</h3><div class="hbs">${banner('global')}${banner('jp')}</div><h3>Ferramentas</h3><div class="hgo">${[['lib','Biblioteca','Umas, cards e skills, com filtros'],['camp','Faça uma cavala','Monte a carreira ou importe do jogo'],['race','Corrida','Simule e veja onde cada skill ativa'],['sp','Otimização de SP','Descubra quais skills comprar'],['cmp','Comparador de cards','Até 6 cards lado a lado']].map(([k,t,d])=>`<button type="button" data-go="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>`;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){tab=g.dataset.go;render();scrollTo(0,0)}else if(e.target.closest('#verbtn'))verLog()});
+function verLog(){const d=$('#verdlg');d.innerHTML=`<div class="vh"><b>Alterações do site</b><button type="button" class="vx" aria-label="Fechar">×</button></div><div class="vb">${VER.map((v,i)=>`<section><h4>v${esc(v.versao)}${i?'':' <em>versão atual</em>'}<small>${esc(v.data.split('-').reverse().join('/'))}</small></h4><ul>${(EN?v.en||v.pt:v.pt||v.en).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+if(!d.open)d.showModal()}
+const verBtn=()=>{const b=$('#verbtn');if(b&&VER[0])b.textContent='v'+VER[0].versao};
+if(typeof location!='undefined'&&/^http/.test(location.protocol))for(const[f,ok,put]of[['banners.json',j=>j&&(Array.isArray(j.global)||Array.isArray(j.jp)),j=>{BAN=j;if(tab=='home')keep()}],['versoes.json',j=>Array.isArray(j)&&j[0]?.versao,j=>{VER=j;verBtn()}]])fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(ok(j))put(j)}).catch(()=>{});
+$('#verdlg')?.addEventListener('click',e=>{if(e.target.id=='verdlg'||e.target.closest('.vx'))$('#verdlg').close()});
+verBtn();

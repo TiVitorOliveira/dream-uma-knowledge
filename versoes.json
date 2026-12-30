@@ -1,0 +1,148 @@
+[
+  {
+    "versao": "1.12",
+    "data": "2026-12-30",
+    "pt": [
+      "Página inicial com os banners atuais do Global e do Japão",
+      "Botão de versão com este log de alterações",
+      "Novas: Verxina e Win Variation de Ano Novo, cards Katsuragi Ace, Mejiro Bright e Tsurumaru Tsuyoshi, e 19 skills",
+      "Corrigidas skills trocadas em 62 cards (dicas), 17 cards (eventos) e 34 umas",
+      "Simulador com as fórmulas atuais do jogo: 50 skills atualizadas e 282 que antes não rodavam",
+      "Skill única e versão herdada aparecem na janela da uma em inglês",
+      "Aba de adicionar dados fora do site público"
+    ],
+    "en": [
+      "Home page with the current Global and Japan banners",
+      "Version button with this change log",
+      "New: New Year Verxina and Win Variation, support cards Katsuragi Ace, Mejiro Bright and Tsurumaru Tsuyoshi, and 19 skills",
+      "Fixed wrong skills on 62 cards (hints), 17 cards (events) and 34 Umas",
+      "Simulator now uses the game's current formulas: 50 skills updated and 282 that could not run before",
+      "Unique and inherited skills show in the Uma window in English",
+      "Add data tab removed from the public site"
+    ]
+  },
+  {
+    "versao": "1.11",
+    "data": "2026-12-29",
+    "pt": [
+      "Layout compacto e com largura fixa em todas as páginas",
+      "Race e SP Optimizer: rank sobre a foto da uma",
+      "Comparador: 6 espaços fixos, limit break em losangos, só os status que algum card tem"
+    ],
+    "en": [
+      "Compact, fixed-width layout on every page",
+      "Race and SP Optimizer: rank badge on the Uma's picture",
+      "Card compare: 6 fixed slots, limit break diamonds, only stats that a chosen card has"
+    ]
+  },
+  {
+    "versao": "1.10",
+    "data": "2026-12-29",
+    "pt": [
+      "Comparador de support cards",
+      "Janelas de detalhes em duas colunas"
+    ],
+    "en": [
+      "Support card comparison",
+      "Two-column detail windows"
+    ]
+  },
+  {
+    "versao": "1.9",
+    "data": "2026-12-29",
+    "pt": [
+      "Aba Otimização de SP, com importação das skills à venda por print"
+    ],
+    "en": [
+      "SP Optimizer tab, with import of skills on sale from screenshots"
+    ]
+  },
+  {
+    "versao": "1.8",
+    "data": "2026-12-29",
+    "pt": [
+      "Make a Uma avançado: iniciais e finais em abas, skills ao lado"
+    ],
+    "en": [
+      "Advanced Make a Uma: initial and final in tabs, skills on the side"
+    ]
+  },
+  {
+    "versao": "1.7",
+    "data": "2026-12-28",
+    "pt": [
+      "Importar do jogo por prints, no celular e no PC"
+    ],
+    "en": [
+      "Import from the game with screenshots, mobile and PC"
+    ]
+  },
+  {
+    "versao": "1.6",
+    "data": "2026-12-28",
+    "pt": [
+      "Cores mais vivas nas skills e temporada na corrida",
+      "Sparks brancas de corridas G1 nos parentes"
+    ],
+    "en": [
+      "Brighter skill colors and race season",
+      "White sparks from G1 races on parents"
+    ]
+  },
+  {
+    "versao": "1.5",
+    "data": "2026-12-28",
+    "pt": [
+      "Melhor uso do SP: sugere quais skills comprar para a corrida"
+    ],
+    "en": [
+      "Best use of SP: suggests which skills to buy for the race"
+    ]
+  },
+  {
+    "versao": "1.4",
+    "data": "2026-12-28",
+    "pt": [
+      "Avaliação geral (rank) da uma",
+      "Filtros por tipo de corrida, servidor e status"
+    ],
+    "en": [
+      "Overall Uma rating (rank)",
+      "Filters by race type, server and stat"
+    ]
+  },
+  {
+    "versao": "1.3",
+    "data": "2026-12-28",
+    "pt": [
+      "Carregamento mais rápido e tela de abertura",
+      "Adicionar skill manualmente e importar receita em JSON"
+    ],
+    "en": [
+      "Faster loading and splash screen",
+      "Add skills manually and import a build from JSON"
+    ]
+  },
+  {
+    "versao": "1.2",
+    "data": "2026-12-28",
+    "pt": [
+      "Site em inglês e português, com inglês como padrão",
+      "Descrições das skills traduzidas"
+    ],
+    "en": [
+      "Site in English and Portuguese, English by default",
+      "Skill descriptions translated"
+    ]
+  },
+  {
+    "versao": "1.0",
+    "data": "2026-12-28",
+    "pt": [
+      "Primeira versão pública: biblioteca, criação de uma e simulador de corrida"
+    ],
+    "en": [
+      "First public version: library, Uma builder and race simulator"
+    ]
+  }
+]

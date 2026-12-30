@@ -7,7 +7,14 @@ carrega as imagens, depois de abrir.
 Sem internet, só a fonte das letras muda.
 
 ADICIONAR DADOS
-A aba "Adicionar dados" cadastra cavalas, support cards e skills. Aberto do seu
+BANNERS E LOG
+banners.json (banners da página inicial) e versoes.json (log de alterações) ficam ao lado do
+index.html. No site publicado basta editar o arquivo; não precisa remontar nada.
+
+ATUALIZAR OS DADOS DO JOGO
+bash codigo/semana.sh  baixa as fontes, confere, grava, remonta e testa. Detalhes em codigo/ATUALIZAR.md.
+
+A aba "Adicionar dados" (só aparece abrindo o arquivo no computador) cadastra cavalas, support cards e skills. Aberto do seu
 computador, o que você salvar fica no navegador: use "Baixar meus-dados.json" para
 guardar uma cópia. Para embutir os dados no próprio index.html, coloque o
 meus-dados.json dentro de codigo/ e rode o montar.py.
