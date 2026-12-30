@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.14.5",
+    "data": "2026-12-30",
+    "pt": [
+      "Título e descrição para buscadores, e imagem ao compartilhar o link"
+    ],
+    "en": [
+      "Title and description for search engines, and an image when sharing the link"
+    ]
+  },
+  {
     "versao": "1.14.4",
     "data": "2026-12-30",
     "pt": [
