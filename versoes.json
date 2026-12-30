@@ -1,5 +1,17 @@
 [
   {
+    "versao": "1.14.2",
+    "data": "2026-12-30",
+    "pt": [
+      "Caixinha Fast Learner em Make a Uma e no SP Optimizer: desconta 10% do preço base de cada skill, somado à dica",
+      "Importar por print: percebe pelos preços se a uma tinha Fast Learner e marca a caixinha"
+    ],
+    "en": [
+      "Fast Learner checkbox in Make a Uma and in the SP Optimizer: takes 10% of each skill's base price off, added to the hint discount",
+      "Screenshot import: tells from the prices whether the Uma had Fast Learner and ticks the box"
+    ]
+  },
+  {
     "versao": "1.14.1",
     "data": "2026-12-30",
     "pt": [

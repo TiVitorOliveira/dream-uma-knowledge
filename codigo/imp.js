@@ -180,8 +180,9 @@ if(me&&IMP.reset){for(const k of Object.keys(plan))delete plan[k];Object.assign(
 if(me){const u=me.uma;if(u){plan.uma=un(u);plan.star=me.star?star(u,me.star):null}
 if(me.ulv)plan.ulv=me.ulv;if(me.stats)plan.final=me.stats.map(v=>v||'');if(me.apt)plan.finalApt=me.apt.slice();
 const shop=me.kind.has('k_shop'),picked=me.skills.filter(k=>k.on&&k.id&&!k.unique),extra=plan.extra||(plan.extra=[]),imp=plan.imp||(plan.imp=[]),add=id=>{if(!calc().H[id]){if(!extra.includes(id))extra.push(id);imp.push(id)}};
+const fl=fastSeen(picked);if(fl!=null)fastSet('plan',fl);
 for(const k of picked){let id=k.id;const ev=D.EVO[id];if(ev){add(+ev[0]);if(k.got){plan.buy[ev[0]]=1;(plan.up||(plan.up={}))[ev[0]]=String(id)}continue}
-add(id);if(k.got)plan.buy[id]=1;else if(k.cost){const base=D.S[id][1],lv=[0,1,2,3,4,5].find(n=>Math.floor(base*(100-[0,10,20,30,35,40][n])/100)==k.cost),h=plan.hint||(plan.hint={});h[id]=k.hint||lv||0;if(Math.floor(base*(100-[0,10,20,30,35,40][h[id]])/100)!=k.cost)(plan.cost||(plan.cost={}))[id]=k.cost}}
+add(id);if(k.got)plan.buy[id]=1;else if(k.cost){const lv=[0,1,2,3,4,5].find(n=>hintPrice(id,n,plan.fast)==k.cost),h=plan.hint||(plan.hint={});h[id]=k.hint||lv||0;if(hintPrice(id,h[id],plan.fast)!=k.cost)(plan.cost||(plan.cost={}))[id]=k.cost;else delete plan.cost?.[id]}}
 /* na tela de compra, só o que aparece nela pode ser comprado agora */
 if(shop){const seen=new Set(picked.map(k=>String(D.EVO[k.id]?.[0]||k.id)));plan.skip={};for(const i in calc().H)if(!seen.has(i)&&!plan.buy[i])plan.skip[i]=1}
 if(IMP.sp!=='')OPT.sp=IMP.sp}
@@ -224,30 +225,40 @@ campaign=function(){return campMode=='import'?impView():campMode=='manual'?`<but
 
 /* ===== Corrida: skills à venda lidas por print ===== */
 const SHOP={busy:false,msg:'',err:false,miss:[]};
-const HDC=[0,10,20,30,35,40],hintPrice=(id,h)=>Math.floor(D.S[id][1]*(100-HDC[h])/100);
+const HDC=[0,10,20,30,35,40],hintPrice=(id,h,fast)=>Math.floor(D.S[id][1]*(100-HDC[h]-(fast?10:0))/100);
+/* Fast Learner: 10% do preço base, somado ao desconto da dica */
+const fastBox=(k,on)=>`<label class="ck fastbox" title="${'Tira 10% do preço base de cada skill, somado ao desconto da dica'}"><input type="checkbox" data-fast="${k}" ${on?'checked':''} ${OPT.busy||SHOP.busy?'disabled':''}>Fast Learner</label>`;
+/* preço que não sai da fórmula (dourada com a branca junto, ou digitado): tira ou devolve 10% da soma dos preços base */
+const fastPart=(id,own)=>{const l=tier(id)==1?Object.keys(D.S).filter(x=>famOf(x)==famOf(id)&&tier(x)==0&&D.S[x][1]>0&&!sn(x).includes('×')&&!own.has(+x)):[];return Math.round([id,...l].reduce((n,x)=>n+D.S[x][1],0)/10)};
+/* os prints já trazem o preço com desconto: compara com a dica lida para saber se havia Fast Learner */
+function fastSeen(l){let a=0,b=0;for(const k of l)if(k.id&&!k.got&&k.cost&&k.hint&&tier(k.id)==0){if(k.cost==hintPrice(k.id,k.hint))a++;else if(k.cost==hintPrice(k.id,k.hint,true))b++}return b>a&&b>1?true:a>b?false:null}
+function fastSet(k,on){if(k=='plan'){if(!!plan.fast==on)return;const own=new Set(Object.keys(plan.buy).map(Number));for(const id in plan.cost||{})plan.cost[id]=Math.max(0,plan.cost[id]+(on?-1:1)*fastPart(+id,own));if(on)plan.fast=1;else delete plan.fast;return}
+if(!!race.fast==on)return;const i=optSide(),had=OPT.res&&OPT.modo=='rate';optUndo(i);const own=new Set(shopOwn(i));for(const x of race.shop||[]){const was=x.cost;x.cost=x.alt&&x.alt[0]==was?x.alt[1]:tier(x.id)!=1&&was==hintPrice(x.id,x.hint||0,!on)?hintPrice(x.id,x.hint||0,on):Math.max(0,was+(on?-1:1)*fastPart(x.id,own));x.alt=[x.cost,was]}
+if(on)race.fast=1;else delete race.fast;OPT.res=null;OPT.old=null;OPT.msg='';return had}
+document.addEventListener('change',e=>{const k=e.target.dataset.fast;if(!k)return;const again=fastSet(k,e.target.checked);keep();if(again)optimize();$(`[data-fast="${k}"]`)?.focus({preventScroll:true})});
 const shopBtn=()=>`<label class="filebtn shopimg">Importar skills por print<input type="file" accept="image/*" multiple data-shopimg="1" ${SHOP.busy||OPT.busy?'disabled':''}></label>`;
 const shopStatus=()=>SHOP.msg?`<p class="${SHOP.err?'warn':'hint'}" role="status" id="sprog">${SHOP.msg}</p>`:'';
 /* o que a cavala já tem: as skills da corrida que não estão à venda */
 const shopOwn=i=>{const s=sideObj(i);return s.skills.map(Number).filter(id=>!s.shop?.some(x=>x.id==id||x.sim==id))};
 const shopMine=i=>shopOwn(i).filter(id=>id!=sideObj(i).uniq&&D.S[id]).map(id=>({id,sim:id,fam:famOf(id),buy:[id]}));
 const shopOptions=l=>l.filter(x=>!x.off).map(x=>({id:x.id,sim:x.sim||x.id,fam:famOf(x.id),buy:[x.id],cost:x.cost}));
-function shopAdd(id){const l=race.shop||(race.shop=[]);if(!l.some(x=>x.id==id)){l.push({id,cost:D.S[id][1],hint:0});race.skills=race.skills.filter(k=>+k!=id)}}
+function shopAdd(id){const l=race.shop||(race.shop=[]);if(!l.some(x=>x.id==id)){l.push({id,cost:hintPrice(id,0,race.fast),hint:0});race.skills=race.skills.filter(k=>+k!=id)}}
 /* leva para a lista o que a cavala criada ainda pode comprar, com os descontos das dicas */
-function shopFromPlan(){const c=calc(),mine=boughtOpts(c);race.shop=optOptions(c).filter(o=>!plan.skip?.[o.id]&&!plan.buy[o.id]&&!mine.some(x=>x.fam==o.fam&&lvl(x)>=lvl(o))).map(o=>({id:o.id,sim:o.sim,cost:o.cost,hint:c.lv(o.id)}));race.skills=race.skills.filter(k=>!race.shop.some(x=>x.id==+k));SHOP.msg='';SHOP.miss=[];OPT.res=null;OPT.msg=''}
+function shopFromPlan(){if(plan.fast)race.fast=1;else delete race.fast;const c=calc(),mine=boughtOpts(c);race.shop=optOptions(c).filter(o=>!plan.skip?.[o.id]&&!plan.buy[o.id]&&!mine.some(x=>x.fam==o.fam&&lvl(x)>=lvl(o))).map(o=>({id:o.id,sim:o.sim,cost:o.cost,hint:c.lv(o.id)}));race.skills=race.skills.filter(k=>!race.shop.some(x=>x.id==+k));SHOP.msg='';SHOP.miss=[];OPT.res=null;OPT.msg=''}
 function shopList(i){const l=sideObj(i).shop;return`<div class="shop"><div class="shead"><b><span>Skills à venda</span> (${l.filter(x=>!x.off).length}/${l.length})</b><button type="button" class="lnk" data-shopclear="1">Limpar lista</button></div>${l.length?`<ul>${l.map((x,n)=>`<li class="${x.guess?'guess':''}"><input type="checkbox" data-shopon="${n}" aria-label="Avaliar ${esc(sn(x.id))}" ${x.off?'':'checked'}><button type="button" class="sk k${cl(D.S[x.id])}" data-open="S.${x.id}" data-tip="${x.id}">${sic(x.id)}<span>${esc(sn(x.id))}</span></button><small>${x.hint?`Lv ${x.hint}`:''}</small><label><input type="number" min="0" max="999" inputmode="numeric" data-shopcost="${n}" aria-label="SP de ${esc(sn(x.id))}" value="${x.cost}"> SP</label><button type="button" class="x" data-shopdel="${n}" aria-label="Remover ${esc(sn(x.id))}">×</button></li>`).join('')}</ul>`:'<p class="hint">Nenhuma skill à venda na lista.</p>'}${l.some(x=>x.guess)?'<p class="warn">Custo em destaque não foi lido no print: confira antes de calcular.</p>':''}${SHOP.miss.length?`<p class="warn">Linhas não reconhecidas (adicione com "+ Skill para avaliar"):</p><div class="smiss">${SHOP.miss.map(t=>`<img src="${t}" alt="">`).join('')}</div>`:''}</div>`}
 async function shopImport(files){if(SHOP.busy||OPT.busy)return;const l=[...files].filter(f=>/^image\//.test(f.type)).slice(0,20);if(!l.length)return;
 const i=optSide(),say=t=>{SHOP.msg=t;const p=$('#sprog');if(p)p.textContent=t};SHOP.busy=true;SHOP.err=false;say('Preparando o leitor (só na primeira vez demora mais)…');keep();
 const shots=[];let bad=0;
 try{await ocrWorker();for(let n=0;n<l.length;n++){say(`Lendo a foto ${n+1} de ${l.length}…`);let s=null;try{s=await parseShot(l[n])}catch(x){console.warn(x)}s?.kind=='k_shop'?shots.push(s):bad++}
 if(!shots.length){SHOP.err=true;SHOP.msg='Não reconheci a tela de comprar skills. Use um print inteiro, com o jogo em inglês.'}
-else{const s=sideObj(i),list=(s.shop||[]).map(x=>({...x})),miss=[];let got=0,sp=null;
+else{const s=sideObj(i),fl=fastSeen(shots.flatMap(x=>x.skills));if(fl!=null)fastSet('race',fl);const list=(s.shop||[]).map(x=>({...x})),miss=[];let got=0,sp=null;
 for(const sh of shots){if(sh.sp!=null)sp=sh.sp;for(const k of sh.skills){
 if(k.unique){if(!s.skills.map(Number).includes(k.id))s.skills.unshift(k.id);s.uniq||=k.id;continue}
 if(!k.id){if(!k.got)miss.push(k.thumb);continue}
 if(D.EVO[k.id])continue;
 const at=list.findIndex(x=>x.id==k.id);
 if(k.got){if(at>=0)list.splice(at,1);if(!s.skills.map(Number).includes(k.id)){s.skills.push(k.id);got++}continue}
-const h=k.hint||(k.cost?[0,1,2,3,4,5].find(v=>hintPrice(k.id,v)==k.cost)||0:0),row={id:k.id,cost:k.cost||hintPrice(k.id,h),hint:h};if(!k.cost)row.guess=1;
+const h=k.hint||(k.cost?[0,1,2,3,4,5].find(v=>hintPrice(k.id,v,race.fast)==k.cost)||0:0),row={id:k.id,cost:k.cost||hintPrice(k.id,h,race.fast),hint:h};if(!k.cost)row.guess=1;
 if(at<0)list.push(row);else if(k.cost)list[at]={...row,hint:row.hint||list[at].hint}}}
 /* uma skill à venda não pode já estar entre as que a cavala tem */
 s.skills=s.skills.filter(id=>!list.some(x=>x.id==+id));
