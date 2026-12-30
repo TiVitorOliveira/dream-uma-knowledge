@@ -255,7 +255,7 @@ s.shop=list;SHOP.miss=miss;if(sp!=null)OPT.sp=String(sp);OPT.res=null;OPT.msg=''
 SHOP.msg=`${list.length} skills à venda na lista.`+(got?` ${got} já obtidas foram para as skills da cavala.`:'')+(bad?` ${bad} foto(s) não reconhecida(s).`:'')}}
 catch(x){console.warn(x);ocrW=null;SHOP.err=true;SHOP.msg='O leitor de fotos não carregou. Confira a internet; neste endereço ele também pode ser bloqueado pelo navegador.'}
 SHOP.busy=false;keep()}
-function shopGot(r,o){const s=sideObj(r.i),n=s.shop.findIndex(x=>x.id==o.id);if(n<0)return;const paid=s.shop[n].cost,own=shopOwn(r.i);s.shop.splice(n,1);s.skills=[...new Set([...r.base,...own,o.sim])];OPT.sp=String(Math.max(0,r.sp-paid));rres=null;return optimize()}
+function shopGot(r,o){optUndo(r.i);const s=sideObj(r.i),n=s.shop.findIndex(x=>x.id==o.id);if(n<0)return;const paid=s.shop[n].cost,own=shopOwn(r.i);s.shop.splice(n,1);s.skills=[...new Set([...r.base,...own,o.sim])];OPT.sp=String(Math.max(0,r.sp-paid));rres=null;return optimize()}
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.shopimg){const f=[...t.files];t.value='';return shopImport(f)}
 const l=race.shop;if(!l)return;
 if(d.shopon!=null){const x=l[d.shopon];x.off=!t.checked;keep()}else if(d.shopcost!=null){const x=l[d.shopcost];x.cost=Math.max(0,Math.floor(+t.value)||0);delete x.guess;keep()}});

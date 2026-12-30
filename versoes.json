@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.14.1",
+    "data": "2026-12-30",
+    "pt": [
+      "SP Optimizer: botão para adicionar as skills do resultado à uma ao lado e ver o rating dela, com opção de remover"
+    ],
+    "en": [
+      "SP Optimizer: button to add the resulting skills to the Uma on the side and see her rating, with an option to remove them"
+    ]
+  },
+  {
     "versao": "1.14",
     "data": "2026-12-30",
     "pt": [
