@@ -1,5 +1,19 @@
 [
   {
+    "versao": "1.13.2",
+    "data": "2026-12-30",
+    "pt": [
+      "Celular: menu retrátil, numa linha que acompanha a rolagem",
+      "Tocar em Dream Uma volta para a página inicial",
+      "Celular: no comparador, os valores não aparecem mais por baixo da coluna de nomes ao arrastar"
+    ],
+    "en": [
+      "Mobile: collapsible menu, in a single line that follows the scroll",
+      "Tapping Dream Uma goes back to the home page",
+      "Mobile: in card compare, values no longer show under the names column when scrolling sideways"
+    ]
+  },
+  {
     "versao": "1.13.1",
     "data": "2026-12-30",
     "pt": [

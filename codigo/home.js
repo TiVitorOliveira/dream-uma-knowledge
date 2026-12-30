@@ -37,3 +37,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#bugbtn'))return bugO
 if(e.target.closest('#bugcp')){const ok=()=>$('#bugmsg').textContent='Texto copiado.',ruim=()=>{$('#bugtx').select();$('#bugmsg').textContent='Não consegui copiar. Copie o texto manualmente.'};try{navigator.clipboard.writeText(bugText()).then(ok,ruim)}catch(x){ruim()}}
 if(e.target.id=='bugdlg'||e.target.closest('#bugdlg .vx'))$('#bugdlg').close()});
 document.addEventListener('input',e=>{if(e.target.id=='bugtx'){$('#bugmsg').textContent='';bugLinks()}});
+/* ---- celular: menu recolhido numa linha, com o nome da aba atual ---- */
+const menuSet=v=>{const h=$('header');h.classList.toggle('open',v);$('#menubtn').setAttribute('aria-expanded',v)};
+const menuNome=()=>{const b=$('#menubtn')?.querySelector('b'),on=$('#nav').querySelector('.on');if(b&&on)b.textContent=on.textContent};
+if(typeof MutationObserver!='undefined')new MutationObserver(menuNome).observe($('#nav'),{childList:true});
+document.addEventListener('click',e=>{if(e.target.closest('#menubtn'))menuSet(!$('header').classList.contains('open'));else if(!e.target.closest('header')||e.target.closest('#nav button,#logo'))menuSet(false);if(e.target.closest('#logo'))scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('header').classList.contains('open')){menuSet(false);$('#menubtn').focus()}});
