@@ -772,3 +772,67 @@ O GitHub pede uma conta, e o relato fica público. E-mail:|GitHub needs an accou
 Escreva o que aconteceu antes de enviar.|Write what happened before sending.
 Texto copiado.|Text copied.
 Não consegui copiar. Copie o texto manualmente.|Could not copy. Copy the text by hand.
+Corridas|Races
+Todas as corridas|All races
+Mesma pista:|Same course:
+corridas. Toque numa para ver o que ativa nela.|races. Tap one to see what activates there.
+Buscar corrida ou hipódromo|Search race or racetrack
+Uma de referência|Reference Uma
+Padrão|Standard
+A do Race Test|The one in Race Test
+aptidões|aptitudes
+curvas|corners
+Reta final:|Final straight:
+m, a partir dos|m, starting at
+subidas e|uphills and
+descidas|downhills
+Pista plana|Flat course
+Fase final a partir dos|Final leg starts at
+m: é aí que a aceleração mais conta|m: this is where acceleration matters most
+Locais de ativação por requisito|Where each requirement activates
+Fases|Phases
+Traçado|Layout
+Relevo|Slopes
+não existe aqui|not on this course
+Não existe nesta pista|Not on this course
+Toque numa skill ou num requisito|Tap a skill or a requirement
+Vale a corrida toda|Active for the whole race
+vale a corrida toda|active all race
+Skills que ativam|Skills that activate
+Herdada|Inherited
+Quanto rende|Most gain
+Onde ativa|Where it activates
+Onde pode ativar|Where it can activate
+Onde pode ativar nesta pista|Where it can activate on this course
+Corpos ganhos|Lengths gained
+Todos|All
+Vale desde a largada, a corrida inteira.|Active from the start, for the whole race.
+O jogo sorteia um ponto dentro desses trechos.|The game picks a random point inside these sections.
+Ativa assim que o requisito for cumprido dentro desses trechos.|Activates as soon as the requirement is met inside these sections.
+Na simulação, começou em média aos|In the simulation it started on average at
+* Depende da posição ou das rivais. O simulador supõe essa parte.|* Depends on position or rivals. The simulator assumes that part.
+Requisito e efeito|Requirement and effect
+Quem tem esta skill|Who has this skill
+medindo…|measuring…
+Medindo…|Measuring…
+Medindo|Measuring
+não simula|not simulated
+afeta rivais|affects rivals
+ativou em|activated in
+skills ativam nesta corrida com estes filtros. Outras|skills activate in this race with these filters. Another
+não ativam aqui.|do not activate here.
+Com estes status a uma termina com HP de sobra, então recuperar HP rende pouco.|With these stats the Uma finishes with HP to spare, so recovering HP gains little.
+Com estes status falta HP no fim, então recuperação rende mais.|With these stats HP runs out at the end, so recovery gains more.
+Nenhuma skill com estes filtros ativa nesta corrida.|No skill with these filters activates in this race.
+Mostrar todas (|Show all (
+Corpos ganhos: média de|Lengths gained: average of
+corridas simuladas com e sem a skill, só com ela equipada. 1 corpo = 2,5 m. Faixa cheia: o ponto é sorteado. Faixa listrada: ativa quando o requisito for cumprido. * depende da posição ou das rivais. O teste de Wit, que pode impedir a ativação, não entra na conta.|simulated races with and without the skill, with only that skill equipped. 1 length = 2.5 m. Solid band: random point. Striped band: activates when the requirement is met. * depends on position or rivals. The Wit check, which can block activation, is not included.
+skills ficaram de fora porque o motor não entende a condição.|skills were left out because the engine does not understand the condition.
+Padrão (por lançamento)|Default (by release)
+Lançamento no Japão|Japan release
+Lançamento no Global|Global release
+Lançamento|Release
+ainda não saiu|not released yet
+sem data|no date
+Mais novos|Newest first
+Mais antigos|Oldest first

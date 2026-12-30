@@ -117,6 +117,16 @@ RR={}
 for r in T('races.json'):RR[(r['name_en'],r['course_id'])]=[r['name_en'],r['course_id'],r['venue'],r['distance'],r['terrain'],r['season'],r.get('entries',16)]
 RR=sorted(RR.values())
 
+# --- datas de lançamento: [Japão, Global]
+DT={}
+for l,b_,g in ((U,bu,3),(C,bc,4)):
+    for i,x in l.items():
+        b=b_.get(i) or {};m=ex.get('lancamento',{}).get(str(i),['',''])
+        DT[i]=[b.get('release_date_jp') or m[0],b.get('release_date_global') or m[1]]
+        if not re.fullmatch(r'\d{4}-\d\d-\d\d',DT[i][0]):erros.append(f'{i} {x[1]}: sem data de lançamento no Japão (ponha em complementos.json, em lancamento)')
+        if x[g] and not DT[i][1]:erros.append(f'{i} {x[1]}: está no Global sem data de lançamento')
+        if not x[g] and DT[i][1]:DT[i][1]=''
+
 # --- compara com o que está no site
 CS=['nome','custo','raridade','global','nome jp','','cenários','umas','herdada','descrição','tags','ícone'];CU=['id','nome','roupa','global','status 5★','bônus','aptidões','skills','nome jp','status iniciais','única','iniciais','despertar','','objetivos','status por estrela'];CC=['id','nome','raridade','tipo','global','dicas','nível de dica','status iniciais','skills de evento','efeitos','nome jp','efeito único']
 norm=lambda x:sorted(x) if isinstance(x,list) and x and all(isinstance(z,(int,str)) for z in x) else x
@@ -135,6 +145,7 @@ def dic(nome,old,new):
         elif old[str(k)]!=v:mud[nome].append((k,'',old[str(k)],v))
     for k in old.keys()-{str(x) for x in new}:mud[nome+' (só no site)'].append((k,'',old[k],None))
 dic('evolução',D['EVO'],EVO);dic('evento de uma',D['EV'],EV)
+dic('lançamento',D.get('DT',{}),DT)
 if D['GEN']!=GEN:mud['eventos comuns'].append((0,'',D['GEN'],GEN))
 if D['R']!=RR:mud['corridas'].append((0,'',len(D['R']),len(RR)))
 # --- fórmulas: valem os dados extraídos do próprio jogo (Global para skills do Global, JP para as outras)
@@ -228,7 +239,7 @@ if a.fotos:
 if a.gravar:
     ordem=lambda antes,novo:{**{k:novo[k] for k in antes if k in novo},**novo}
     D['S']=ordem([int(k) for k in D['S']],S);D['U']=list(ordem([u[0] for u in D['U']],U).values());D['C']=list(ordem([c[0] for c in D['C']],C).values())
-    D['EVO']=ordem([int(k) for k in D['EVO']],EVO);D['EV']=ordem(list(D['EV']),EV);D['GEN']=GEN;D['R']=RR;D['F']=ordem([int(k) for k in D['F']],FF);D['PT']=ordem([int(k) for k in D['PT']],PT)
+    D['EVO']=ordem([int(k) for k in D['EVO']],EVO);D['EV']=ordem(list(D['EV']),EV);D['GEN']=GEN;D['DT']=DT;D['R']=RR;D['F']=ordem([int(k) for k in D['F']],FF);D['PT']=ordem([int(k) for k in D['PT']],PT)
     json.dump(D,open(a.dados,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('TOTAIS',len(U),'umas',len(C),'cards',len(S),'skills | Global',sum(x[3] for x in U.values()),sum(x[4] for x in C.values()),sum(x[3] for x in S.values()))
 print('NOVOS');[print(' ',k,len(v),v[:25]) for k,v in novos.items()]

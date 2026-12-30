@@ -5,6 +5,7 @@
 ## Se der erro
 - **falta a descrição em português**: traduza e ponha em `complementos.json`, em `pt`, com o ID da skill. Use o mesmo vocabulário das outras (Trecho Intermediário, Trecho Final, Arrancada Final, pelotão).
 - **separar iniciais e despertar**: a uma acabou de sair e a fonte ainda não tem a ordem. Confirme em duas fontes (Game8 e GameWith em japonês) e ponha em `complementos.json`, em `umas`: 3 iniciais e 4 de despertar (Lv 2 a 5), sempre por ID.
+- **sem data de lançamento**: confirme em duas fontes e ponha em `complementos.json`, em `lancamento`.
 - **está no site e sumiu da fonte**: não apague; veja o que mudou na fonte.
 - **Global com problema novo** (testar.js): uma fórmula que o motor não entende. Não aumente a lista `sabidas` sem entender o motivo.
 
