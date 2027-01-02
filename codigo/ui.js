@@ -65,7 +65,7 @@ $('#list').innerHTML=`<div class="tool"><p>${r.length} resultados, página ${pg}
 function libView(){if(lib=='R')return anView();return`<div class="row"><input id="q" placeholder="Buscar nome, japonês ou skill" value="${esc(q)}"></div><div id="list"></div>`}
 function drawFilters(){pop(`<div class="row">${['na','jp'].map(k=>`<label class="ck"><input type="checkbox" data-srv="${k}" ${NA[k]?'checked':''}>${k=='na'?'NA (no Global)':'JP (só no Japão)'}</label>`).join('')}</div>${Object.entries(GR[lib]).map(([g,o])=>`<h4>${g}</h4><div class="row">${o.map(v=>`<button data-f="${lib+v}" class="${F[lib+v]?'on':''}">${LB[v]||v}</button>`).join('')}</div>`).join('')}<div class="row apply"><button data-fclear="1">Limpar filtros</button><button class="on" data-x="1">Ver <span id="found">${found}</span> resultados</button></div>`,'Filtros')}
 
-const evs=l=>l.map(([n,t,o])=>`<details class="ev"><summary><span><b>${esc(n)}</b>${t?`<small>${esc(t)}</small>`:''}</span><i class="inf">i</i></summary>${o.map(([k,r])=>`<div class="opt"><b>${o.length>1?'Opção '+esc(k):'Resultado'}</b><span>${r.map(esc).join('<br><i>ou</i> ')}</span></div>`).join('')}</details>`).join('');
+const evs=l=>l.map(([n,t,o])=>`<details class="ev"><summary><span><b>${esc(n)}</b>${t?`<small>${esc(t)}</small>`:''}</span><i class="inf">i</i></summary>${o.map(([k,r])=>`<div class="opt"><b>${o.length>1?'Opção '+esc(k):'Resultado'}</b><span>${r.map(esc).join('<br><i>'+'ou'+'</i> ')}</span></div>`).join('')}</details>`).join('');
 const none='<p>Ainda não há dados de eventos deste item nas fontes usadas.</p>';
 const dlg=$('#dlg'),pop=(h,title)=>{$('#dbody').innerHTML=h;$('#dtitle').textContent=title;$('#back').hidden=!hist.length;if(!dlg.open){opened=Date.now();dlg.showModal()}};
 let cur=null,hist=[];
