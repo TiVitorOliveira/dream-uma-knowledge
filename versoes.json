@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.17",
+    "data": "2027-01-01",
+    "pt": [
+      "SP Optimizer: ranking das skills por importância ou por SP gasto, em uma janela que abre depois da análise"
+    ],
+    "en": [
+      "SP Optimizer: skill ranking by importance or per SP spent, in a window that opens after the analysis"
+    ]
+  },
+  {
     "versao": "1.16.1",
     "data": "2027-01-01",
     "pt": [
