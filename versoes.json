@@ -1,5 +1,17 @@
 [
   {
+    "versao": "1.16",
+    "data": "2027-01-01",
+    "pt": [
+      "SP Optimizer: botão que puxa todas as skills que podem ativar na corrida e no estilo escolhidos, incluindo as genéricas",
+      "SP Optimizer: douradas e ◎ adicionadas à mão agora incluem o preço da versão de baixo, como no jogo"
+    ],
+    "en": [
+      "SP Optimizer: button that pulls every skill that can activate in the chosen race and style, generic ones included",
+      "SP Optimizer: gold and ◎ skills added by hand now include the lower version's price, as in the game"
+    ]
+  },
+  {
     "versao": "1.15.1",
     "data": "2026-12-30",
     "pt": [

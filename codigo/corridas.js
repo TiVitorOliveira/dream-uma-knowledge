@@ -7,8 +7,8 @@ const anVen=r=>VEN[r[2]]||r[2],anSea=r=>['','Primavera','Verão','Outono','Inver
 /* status de referência: iguais para todas as skills, para a comparação ser justa */
 function anRef(){const r=anRace();if(an.ref=='race'&&race.stats){const a=aptOf(race),d=1+catOf(r);return{stats:race.stats.map(Number),dist:a[d],surf:a[anTurf(r)?0:1],style:a[6+STRAT.indexOf(an.st)],nome:race.uma?race.uma.split(' [')[0]:'Race Test'}}
 return{stats:[1200,[0,700,850,1050,1200][catOf(r)],1100,500,1100],dist:'A',surf:'A',style:'A',nome:''}}
-const anKey=()=>[an.i,an.st,an.ground,an.weather].join('|'),anGKey=()=>anKey()+'|'+JSON.stringify(anRef());
-function anMake(n){const r=anRace(),f=anRef();return new UMA.RaceSolverBuilder(n).seed(mix(2026)).course(r[1]).ground(+an.ground).weather(+an.weather).mood(2).season(r[5]||1).numUmas(r[6]).horse({speed:f.stats[0],stamina:f.stats[1],power:f.stats[2],guts:f.stats[3],wisdom:f.stats[4],strategy:an.st,distanceAptitude:f.dist,surfaceAptitude:f.surf,strategyAptitude:f.style}).useDefaultPacer()}
+const anKey=()=>[an.i,an.st,an.ground,an.weather,an.season||''].join('|'),anGKey=()=>anKey()+'|'+JSON.stringify(anRef());
+function anMake(n){const r=anRace(),f=anRef();return new UMA.RaceSolverBuilder(n).seed(mix(2026)).course(r[1]).ground(+an.ground).weather(+an.weather).mood(2).season(+an.season||r[5]||1).numUmas(r[6]).horse({speed:f.stats[0],stamina:f.stats[1],power:f.stats[2],guts:f.stats[3],wisdom:f.stats[4],strategy:an.st,distanceAptitude:f.dist,surfaceAptitude:f.surf,strategyAptitude:f.style}).useDefaultPacer()}
 /* trechos em que uma condição pode começar a valer; null se o motor não a entende */
 function anZone(alts){SKX.zz={alternatives:alts.map(a=>({baseDuration:a[0]||1e4,precondition:a[1]||'',condition:a[2],effects:[{type:27,modifier:1,target:1}]})),rarity:1,wisdomCheck:0};let out=null;
 try{const b=anMake(1);b._extraSkillHooks.push(l=>{const y=l.find(x=>x.skillId=='zz');if(!y||!y.samplePolicy)return;const d=anRace()[3],r=[...y.regions].map(x=>[x.start,Math.min(x.end,d)]).filter(x=>x[0]<d&&x[1]>=x[0]);if(!r.length){out={r:[],s:[]};return}
