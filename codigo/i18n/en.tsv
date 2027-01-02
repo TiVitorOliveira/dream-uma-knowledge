@@ -934,3 +934,112 @@ A lista, a cavala ou a corrida mudou. Calcule de novo.|The list, the Uma or the 
 Só as da melhor compra|Only the best purchase
 por 100 SP|per 100 SP
 sem posição|unranked
+Com vínculo|With bond
+ou mais, em treino fora da especialidade do card:|or higher, in a training that is not the card's specialty:
+ou mais, pode aparecer em 2 treinos no mesmo turno.|or higher, it can appear in 2 trainings on the same turn.
+ou mais, os outros cards do deck aparecem mais nos treinos.|or higher, the other cards in the deck appear in training more often.
+ou mais, soma bônus de status e de skill points conforme o deck, até|or higher, adds stat and skill point bonuses based on the deck, up to
+em cada.|each.
+ou mais:|or higher:
+Deck com|Deck with
+ou mais tipos de card:|or more card types:
+Bônus de todos os status|All stats bonus
+fãs somam +1% de eficácia de treino, até|fans add +1% training effectiveness, up to
+Status inicial conforme o deck: cada card soma|Initial stats based on the deck: each card adds
+no status do seu tipo; Friend e Group somam|to the stat of its type; Friend and Group cards add
+em todos.|to all of them.
+Cada treino de amizade com este card soma|Each friendship training with this card adds
+de bônus de amizade, até|friendship bonus, up to
+vezes (|times (
+Quanto menos energia, maior o bônus de amizade: de|The lower the energy, the higher the friendship bonus: from
+de energia ou menos. Não vale acima de|energy or less. No effect above
+de energia.|energy.
+Quanto maior a energia máxima, maior a eficácia de treino: de|The higher the maximum energy, the higher the training effectiveness: from
+de vínculo somado entre os cards do deck dá +1% de eficácia de treino, até +20%.|total bond across the deck gives +1% training effectiveness, up to +20%.
+Cada support card no mesmo treino soma|Each support card in the same training adds
+de eficácia de treino.|training effectiveness.
+de eficácia de treino, até|training effectiveness, up to
+Cada nível da instalação de treino soma|Each training facility level adds
+% de chance de zerar o risco de falha do treino em que participa|% chance to remove the failure risk of the training it joins
+Em treino com amizade ativa:|In a training with an active friendship:
+Quanto mais energia, maior a eficácia de treino, até|The more energy, the higher the training effectiveness, up to
+Todos os cards do deck começam com|All cards in the deck start with
+de vínculo.|bond.
+Cada skill|Each
+de velocidade|speed skill
+de aceleração|acceleration skill
+de recuperação|recovery skill
+que a cavala tem soma|the Uma has adds
+Quanto maior a soma dos níveis das instalações, maior a eficácia de treino, até|The higher the combined facility levels, the higher the training effectiveness, up to
+O vínculo sobe mais rápido ao treinar; junto com a presidente, sobe mais ainda.|Bond rises faster when training, and even faster together with the director.
+Os cards que treinam junto têm mais prioridade de especialidade no turno seguinte.|Cards that train together with it get more specialty priority on the next turn.
+A fonte ainda não descreve este efeito.|The source does not describe this effect yet.
+Status do card|Card stats
+sem o Unique Effect|without the Unique Effect
+Ainda sem descrição|No description yet
+Como ler|How to read
+é o status do card.|is the card stat.
+é o que o Unique Effect soma, no máximo dele. O destaque verde conta os dois.|is what the Unique Effect adds at its maximum. The green highlight counts both.
+É o card ligado a este cenário.|It is the card linked to this scenario.
+Card obrigatório neste cenário.|A required card in this scenario.
+Forte em bônus de corrida e skill points. Aqui, tente somar 50% ou mais de bônus de corrida no deck.|Strong in race bonus and skill points. Here, aim for 50% or more race bonus across the deck.
+Está na maioria dos decks deste cenário.|It is in most decks for this scenario.
+Ajuda com energia, humor e chance de falha.|Helps with energy, mood and failure chance.
+Escolha a cavala antes.|Choose the Uma first.
+Marque os seus cards em "Meus cards", ou troque para "Todos os cards".|Mark your cards in "My cards", or switch to "All cards".
+Só dá para pegar 1 card emprestado, e você fixou|You can only borrow 1 card, and you pinned
+que não tem:|you do not own:
+Preparando…|Preparing…
+Medindo as skills dos cards:|Measuring the cards' skills:
+Melhor treino possível: tentativa|Best possible training: attempt
+Melhores skills possíveis: tentativa|Best possible skills: attempt
+Montando o deck: tentativa|Building the deck: attempt
+Procurando trocas:|Looking for swaps:
+Algo mudou durante o cálculo. Monte de novo.|Something changed during the calculation. Build again.
+Não foi possível montar:|Could not build:
+Livre|Free
+O site escolhe, ou toque para fixar|The site picks, or tap to pin one
+Emprestado|Borrowed
+Soltar|Unpin
+Fixar|Pin
+Trocar por|Swap for
+Como este deck se sai|How this deck does
+Algo mudou desde a última montagem. Monte de novo para atualizar.|Something changed since the last build. Build again to update.
+Faltaram cards para completar o deck. Marque mais em "Meus cards".|Not enough cards to fill the deck. Mark more in "My cards".
+Nenhuma skill dos cards rendeu nesta corrida.|None of the cards' skills helped in this race.
+100% é o melhor que qualquer deck conseguiu em cada nota, com as mesmas regras.|100% is the best any deck reached in each score, under the same rules.
+Bônus de corrida somado|Total race bonus
+(recomendado:|(recommended:
+% ou mais)|% or more)
+Para onde vai o treino|Where the training goes
+Skill points do treino e das corridas|Skill points from training and races
+Sem contar herança, eventos e itens do cenário.|Not counting inheritance, events and scenario items.
+Skills que mais ajudam nesta corrida|Skills that help most in this race
+● dica · ★ evento. A chance é estimada.|● hint · ★ event. The chance is an estimate.
+Levar para "Faça uma cavala"|Take to "Make an Uma"
+Comparar estes cards|Compare these cards
+Só os meus + 1 emprestado|Only mine + 1 borrowed
+Todos os cards|All cards
+Meus cards|My cards
+Montar deck|Build deck
+Limpar deck|Clear deck
+no deck.|in the deck.
+Prioridade|Priority
+Prioridade entre treino e skills|Priority between training and skills
+Como a conta é feita|How it is calculated
+Skills: cada skill que os cards dão é testada no simulador com a sua cavala, na corrida e no estilo escolhidos. Skill de evento conta com 85% de chance; dica depende de quantas vezes o card aparece no treino.|Skills: each skill the cards give is tested in the simulator with your Uma, in the chosen race and style. Event skills count with an 85% chance; hints depend on how often the card shows up in training.
+Treino: uma carreira simplificada, turno a turno, com amizade, humor, eficácia, bônus de status, bônus de corrida e o Unique Effect de cada card. Os status da cavala ao lado são o objetivo.|Training: a simplified career, turn by turn, with friendship, mood, effectiveness, stat bonuses, race bonus and each card's Unique Effect. The Uma's stats on the side are the target.
+Não entram: eventos com escolha, passeios, mecânicas próprias de cada cenário, herança e itens. Por isso Friend e Group só entram quando você fixa. Use para comparar decks, não para prever o status final.|Not included: events with choices, outings, scenario-specific mechanics, inheritance and items. That is why Friend and Group cards only enter when you pin them. Use it to compare decks, not to predict final stats.
+Toque na foto para marcar que você tem. Os losangos são o limit break. Fica salvo neste navegador.|Tap the picture to mark a card you own. The diamonds are the limit break. Saved in this browser.
+Marcar os que aparecem|Mark the ones shown
+Desmarcar os que aparecem|Unmark the ones shown
+Marcados|Marked
+Nenhum card aqui.|No cards here.
+Monte o deck para a corrida e o cenário|Build a deck for the race and the scenario
+Nenhuma.|None.
+Medindo o peso de cada status…|Measuring how much each stat matters…
+Cada|Every
+no máximo|at most
+a partir do Lv|from Lv
+Treino|Training
+O evento da acupuntura da Anshinzawa aparece com mais frequência.|Anshinzawa's acupuncture event happens more often.

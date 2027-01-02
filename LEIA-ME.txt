@@ -35,6 +35,8 @@ Código do Dream Uma: GPL-3.0-or-later (LICENSE-GPL-3.0.txt), sem qualquer garan
 Motor de corrida: uma-skill-tools, Copyright (C) 2022 pecan (alpha123), GPL-3.0-or-later,
   modificado em 2026.  https://github.com/alpha123/uma-skill-tools
 Dados: UmaTools (daftuyda), GPL-3.0  https://github.com/daftuyda/UmaTools
+Unique Effect condicional dos cards: master.mdb publicado por SimpleSandman.
+Tabela de ganho por treino do Deck Maker: umamusumedb (MIT).
   (origem: GameTora e GameWith)
 Imagens: umamusumedb, MIT  https://github.com/shiyuzi-ship-it/umamusumedb
   (a licença vale para o repositório; as artes são da Cygames)

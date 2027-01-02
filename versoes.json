@@ -1,330 +1,344 @@
 [
-  {
-    "versao": "1.17",
-    "data": "2027-01-01",
-    "pt": [
-      "SP Optimizer: ranking das skills por importância ou por SP gasto, em uma janela que abre depois da análise"
-    ],
-    "en": [
-      "SP Optimizer: skill ranking by importance or per SP spent, in a window that opens after the analysis"
-    ]
-  },
-  {
-    "versao": "1.16.1",
-    "data": "2027-01-01",
-    "pt": [
-      "SP Optimizer: sugestão das 3 melhores únicas para herdar na corrida e no estilo escolhidos"
-    ],
-    "en": [
-      "SP Optimizer: suggests the 3 best uniques to inherit for the chosen race and style"
-    ]
-  },
-  {
-    "versao": "1.16",
-    "data": "2027-01-01",
-    "pt": [
-      "SP Optimizer: botão que puxa todas as skills que podem ativar na corrida e no estilo escolhidos, incluindo as genéricas",
-      "SP Optimizer: douradas e ◎ adicionadas à mão agora incluem o preço da versão de baixo, como no jogo"
-    ],
-    "en": [
-      "SP Optimizer: button that pulls every skill that can activate in the chosen race and style, generic ones included",
-      "SP Optimizer: gold and ◎ skills added by hand now include the lower version's price, as in the game"
-    ]
-  },
-  {
-    "versao": "1.15.1",
-    "data": "2026-12-30",
-    "pt": [
-      "Debuffers: opção Com 564 nas douradas (única da Gold Ship de verão), que faz Murmur funcionar em qualquer distância",
-      "Lobby completo: fora de Medium, as debuffers usam 564 com Murmur"
-    ],
-    "en": [
-      "Debuffers: With 564 option on gold skills (summer Gold Ship's unique), which makes Murmur work at any distance",
-      "Full lobby: outside Medium, debuffers use 564 with Murmur"
-    ]
-  },
-  {
-    "versao": "1.15",
-    "data": "2026-12-30",
-    "pt": [
-      "Race Test: painel de debuffers, com quanto HP você perde e se aguenta em 200 corridas",
-      "Race Test: lobby completo de CM (9) ou Team Trials (12), com 2 aliadas e inimigas montadas com o SP que você escolher"
-    ],
-    "en": [
-      "Race Test: debuffers panel, showing how much HP you lose and whether you survive over 200 races",
-      "Race Test: full CM (9) or Team Trials (12) lobby, with 2 allies and enemies built with the SP you choose"
-    ]
-  },
-  {
-    "versao": "1.14.5",
-    "data": "2026-12-30",
-    "pt": [
-      "Título e descrição para buscadores, e imagem ao compartilhar o link"
-    ],
-    "en": [
-      "Title and description for search engines, and an image when sharing the link"
-    ]
-  },
-  {
-    "versao": "1.14.4",
-    "data": "2026-12-30",
-    "pt": [
-      "Home: botão para as notícias oficiais do Global; no PC abre numa janela do tamanho de um celular"
-    ],
-    "en": [
-      "Home: button to the official Global news; on PC it opens in a phone-sized window"
-    ]
-  },
-  {
-    "versao": "1.14.3",
-    "data": "2026-12-30",
-    "pt": [
-      "Ícone próprio na aba, nos favoritos e no atalho do celular"
-    ],
-    "en": [
-      "Site icon in the browser tab, bookmarks and phone shortcut"
-    ]
-  },
-  {
-    "versao": "1.14.2",
-    "data": "2026-12-30",
-    "pt": [
-      "Caixinha Fast Learner em Make a Uma e no SP Optimizer: desconta 10% do preço base de cada skill, somado à dica",
-      "Importar por print: percebe pelos preços se a uma tinha Fast Learner e marca a caixinha"
-    ],
-    "en": [
-      "Fast Learner checkbox in Make a Uma and in the SP Optimizer: takes 10% of each skill's base price off, added to the hint discount",
-      "Screenshot import: tells from the prices whether the Uma had Fast Learner and ticks the box"
-    ]
-  },
-  {
-    "versao": "1.14.1",
-    "data": "2026-12-30",
-    "pt": [
-      "SP Optimizer: botão para adicionar as skills do resultado à uma ao lado e ver o rating dela, com opção de remover"
-    ],
-    "en": [
-      "SP Optimizer: button to add the resulting skills to the Uma on the side and see her rating, with an option to remove them"
-    ]
-  },
-  {
-    "versao": "1.14",
-    "data": "2026-12-30",
-    "pt": [
-      "SP Optimizer com dois modos: por desempenho na corrida ou por rating",
-      "Make a Uma: botão para levar a uma e as skills direto ao SP Optimizer",
-      "Celular: botão com a bandeira do idioma atual ao lado do menu"
-    ],
-    "en": [
-      "SP Optimizer with two modes: by race performance or by rating",
-      "Make a Uma: button to take the Uma and her skills straight to the SP Optimizer",
-      "Mobile: button with the current language flag next to the menu"
-    ]
-  },
-  {
-    "versao": "1.13.3",
-    "data": "2026-12-30",
-    "pt": [
-      "Importar por print: funciona com o jogo em tela cheia no PC, com o painel Career Profile aberto ao lado",
-      "Importar por print: lê também a dica no nível máximo (Hint Lvl Max)"
-    ],
-    "en": [
-      "Screenshot import: works with the game in full screen on PC, with the Career Profile panel open on the side",
-      "Screenshot import: also reads hints at max level (Hint Lvl Max)"
-    ]
-  },
-  {
-    "versao": "1.13.2",
-    "data": "2026-12-30",
-    "pt": [
-      "Celular: menu retrátil, numa linha que acompanha a rolagem",
-      "Tocar em Dream Uma volta para a página inicial",
-      "Celular: no comparador, os valores não aparecem mais por baixo da coluna de nomes ao arrastar"
-    ],
-    "en": [
-      "Mobile: collapsible menu, in a single line that follows the scroll",
-      "Tapping Dream Uma goes back to the home page",
-      "Mobile: in card compare, values no longer show under the names column when scrolling sideways"
-    ]
-  },
-  {
-    "versao": "1.13.1",
-    "data": "2026-12-30",
-    "pt": [
-      "Celular: o topo das janelas não fica mais cortado quando a barra de endereço está visível"
-    ],
-    "en": [
-      "Mobile: the top of windows is no longer cut off while the address bar is visible"
-    ]
-  },
-  {
-    "versao": "1.13",
-    "data": "2026-12-30",
-    "pt": [
-      "Biblioteca: nova aba Corridas, com 320 corridas",
-      "Em cada corrida: em que metros cada requisito e cada skill ativa, e quantos corpos ela rende",
-      "Biblioteca em ordem de lançamento, e a data em cada servidor na janela da uma e do card",
-      "Banners: a imagem não cobre mais o nome ao passar o mouse",
-      "A página inicial abre com as imagens prontas, e as outras telas carregam primeiro o que você está vendo"
-    ],
-    "en": [
-      "Library: new Races tab, with 320 races",
-      "For each race: where each requirement and each skill activates, in meters, and how many lengths it gains",
-      "Library sorted by release, with each server's date in the Uma and card window",
-      "Banners: the picture no longer covers the name on hover",
-      "The home page opens with its pictures ready, and other screens load what you are looking at first"
-    ]
-  },
-  {
-    "versao": "1.12",
-    "data": "2026-12-30",
-    "pt": [
-      "Página inicial com os banners atuais do Global e do Japão",
-      "Botão de versão com este log de alterações",
-      "Botão para reportar erro, ao lado da versão",
-      "Aba Corrida agora se chama Teste de corrida",
-      "Make a Uma: a lista Selecionadas agora se chama Disponíveis",
-      "Novas: Verxina e Win Variation de Ano Novo, cards Katsuragi Ace, Mejiro Bright e Tsurumaru Tsuyoshi, e 19 skills",
-      "Corrigidas skills trocadas em 62 cards (dicas), 17 cards (eventos) e 34 umas",
-      "Simulador com as fórmulas atuais do jogo: 50 skills atualizadas e 282 que antes não rodavam",
-      "Skill única e versão herdada aparecem na janela da uma em inglês",
-      "Aba de adicionar dados fora do site público"
-    ],
-    "en": [
-      "Home page with the current Global and Japan banners",
-      "Version button with this change log",
-      "Report a bug button next to the version",
-      "The Race tab is now called Race Test",
-      "Make a Uma: the Selected list is now called Available",
-      "New: New Year Verxina and Win Variation, support cards Katsuragi Ace, Mejiro Bright and Tsurumaru Tsuyoshi, and 19 skills",
-      "Fixed wrong skills on 62 cards (hints), 17 cards (events) and 34 Umas",
-      "Simulator now uses the game's current formulas: 50 skills updated and 282 that could not run before",
-      "Unique and inherited skills show in the Uma window in English",
-      "Add data tab removed from the public site"
-    ]
-  },
-  {
-    "versao": "1.11",
-    "data": "2026-12-29",
-    "pt": [
-      "Layout compacto e com largura fixa em todas as páginas",
-      "Race e SP Optimizer: rank sobre a foto da uma",
-      "Comparador: 6 espaços fixos, limit break em losangos, só os status que algum card tem"
-    ],
-    "en": [
-      "Compact, fixed-width layout on every page",
-      "Race and SP Optimizer: rank badge on the Uma's picture",
-      "Card compare: 6 fixed slots, limit break diamonds, only stats that a chosen card has"
-    ]
-  },
-  {
-    "versao": "1.10",
-    "data": "2026-12-29",
-    "pt": [
-      "Comparador de support cards",
-      "Janelas de detalhes em duas colunas"
-    ],
-    "en": [
-      "Support card comparison",
-      "Two-column detail windows"
-    ]
-  },
-  {
-    "versao": "1.9",
-    "data": "2026-12-29",
-    "pt": [
-      "Aba Otimização de SP, com importação das skills à venda por print"
-    ],
-    "en": [
-      "SP Optimizer tab, with import of skills on sale from screenshots"
-    ]
-  },
-  {
-    "versao": "1.8",
-    "data": "2026-12-29",
-    "pt": [
-      "Make a Uma avançado: iniciais e finais em abas, skills ao lado"
-    ],
-    "en": [
-      "Advanced Make a Uma: initial and final in tabs, skills on the side"
-    ]
-  },
-  {
-    "versao": "1.7",
-    "data": "2026-12-28",
-    "pt": [
-      "Importar do jogo por prints, no celular e no PC"
-    ],
-    "en": [
-      "Import from the game with screenshots, mobile and PC"
-    ]
-  },
-  {
-    "versao": "1.6",
-    "data": "2026-12-28",
-    "pt": [
-      "Cores mais vivas nas skills e temporada na corrida",
-      "Sparks brancas de corridas G1 nos parentes"
-    ],
-    "en": [
-      "Brighter skill colors and race season",
-      "White sparks from G1 races on parents"
-    ]
-  },
-  {
-    "versao": "1.5",
-    "data": "2026-12-28",
-    "pt": [
-      "Melhor uso do SP: sugere quais skills comprar para a corrida"
-    ],
-    "en": [
-      "Best use of SP: suggests which skills to buy for the race"
-    ]
-  },
-  {
-    "versao": "1.4",
-    "data": "2026-12-28",
-    "pt": [
-      "Avaliação geral (rank) da uma",
-      "Filtros por tipo de corrida, servidor e status"
-    ],
-    "en": [
-      "Overall Uma rating (rank)",
-      "Filters by race type, server and stat"
-    ]
-  },
-  {
-    "versao": "1.3",
-    "data": "2026-12-28",
-    "pt": [
-      "Carregamento mais rápido e tela de abertura",
-      "Adicionar skill manualmente e importar receita em JSON"
-    ],
-    "en": [
-      "Faster loading and splash screen",
-      "Add skills manually and import a build from JSON"
-    ]
-  },
-  {
-    "versao": "1.2",
-    "data": "2026-12-28",
-    "pt": [
-      "Site em inglês e português, com inglês como padrão",
-      "Descrições das skills traduzidas"
-    ],
-    "en": [
-      "Site in English and Portuguese, English by default",
-      "Skill descriptions translated"
-    ]
-  },
-  {
-    "versao": "1.0",
-    "data": "2026-12-28",
-    "pt": [
-      "Primeira versão pública: biblioteca, criação de uma e simulador de corrida"
-    ],
-    "en": [
-      "First public version: library, Uma builder and race simulator"
-    ]
-  }
+ {
+  "versao": "1.18",
+  "data": "2027-01-01",
+  "pt": [
+   "Deck Maker: monta o deck para a sua cavala, a corrida e o cenário, com todos os cards ou só os seus",
+   "Cards: Unique Effect descrito, separado dos status do card",
+   "Comparador de cards: o que o Unique Effect soma aparece entre parênteses"
+  ],
+  "en": [
+   "Deck Maker: builds a deck for your Uma, race and scenario, with all cards or only yours",
+   "Cards: Unique Effect described, separate from the card stats",
+   "Card Comparer: what the Unique Effect adds appears in parentheses"
+  ]
+ },
+ {
+  "versao": "1.17",
+  "data": "2027-01-01",
+  "pt": [
+   "SP Optimizer: ranking das skills por importância ou por SP gasto, em uma janela que abre depois da análise"
+  ],
+  "en": [
+   "SP Optimizer: skill ranking by importance or per SP spent, in a window that opens after the analysis"
+  ]
+ },
+ {
+  "versao": "1.16.1",
+  "data": "2027-01-01",
+  "pt": [
+   "SP Optimizer: sugestão das 3 melhores únicas para herdar na corrida e no estilo escolhidos"
+  ],
+  "en": [
+   "SP Optimizer: suggests the 3 best uniques to inherit for the chosen race and style"
+  ]
+ },
+ {
+  "versao": "1.16",
+  "data": "2027-01-01",
+  "pt": [
+   "SP Optimizer: botão que puxa todas as skills que podem ativar na corrida e no estilo escolhidos, incluindo as genéricas",
+   "SP Optimizer: douradas e ◎ adicionadas à mão agora incluem o preço da versão de baixo, como no jogo"
+  ],
+  "en": [
+   "SP Optimizer: button that pulls every skill that can activate in the chosen race and style, generic ones included",
+   "SP Optimizer: gold and ◎ skills added by hand now include the lower version's price, as in the game"
+  ]
+ },
+ {
+  "versao": "1.15.1",
+  "data": "2026-12-30",
+  "pt": [
+   "Debuffers: opção Com 564 nas douradas (única da Gold Ship de verão), que faz Murmur funcionar em qualquer distância",
+   "Lobby completo: fora de Medium, as debuffers usam 564 com Murmur"
+  ],
+  "en": [
+   "Debuffers: With 564 option on gold skills (summer Gold Ship's unique), which makes Murmur work at any distance",
+   "Full lobby: outside Medium, debuffers use 564 with Murmur"
+  ]
+ },
+ {
+  "versao": "1.15",
+  "data": "2026-12-30",
+  "pt": [
+   "Race Test: painel de debuffers, com quanto HP você perde e se aguenta em 200 corridas",
+   "Race Test: lobby completo de CM (9) ou Team Trials (12), com 2 aliadas e inimigas montadas com o SP que você escolher"
+  ],
+  "en": [
+   "Race Test: debuffers panel, showing how much HP you lose and whether you survive over 200 races",
+   "Race Test: full CM (9) or Team Trials (12) lobby, with 2 allies and enemies built with the SP you choose"
+  ]
+ },
+ {
+  "versao": "1.14.5",
+  "data": "2026-12-30",
+  "pt": [
+   "Título e descrição para buscadores, e imagem ao compartilhar o link"
+  ],
+  "en": [
+   "Title and description for search engines, and an image when sharing the link"
+  ]
+ },
+ {
+  "versao": "1.14.4",
+  "data": "2026-12-30",
+  "pt": [
+   "Home: botão para as notícias oficiais do Global; no PC abre numa janela do tamanho de um celular"
+  ],
+  "en": [
+   "Home: button to the official Global news; on PC it opens in a phone-sized window"
+  ]
+ },
+ {
+  "versao": "1.14.3",
+  "data": "2026-12-30",
+  "pt": [
+   "Ícone próprio na aba, nos favoritos e no atalho do celular"
+  ],
+  "en": [
+   "Site icon in the browser tab, bookmarks and phone shortcut"
+  ]
+ },
+ {
+  "versao": "1.14.2",
+  "data": "2026-12-30",
+  "pt": [
+   "Caixinha Fast Learner em Make a Uma e no SP Optimizer: desconta 10% do preço base de cada skill, somado à dica",
+   "Importar por print: percebe pelos preços se a uma tinha Fast Learner e marca a caixinha"
+  ],
+  "en": [
+   "Fast Learner checkbox in Make a Uma and in the SP Optimizer: takes 10% of each skill's base price off, added to the hint discount",
+   "Screenshot import: tells from the prices whether the Uma had Fast Learner and ticks the box"
+  ]
+ },
+ {
+  "versao": "1.14.1",
+  "data": "2026-12-30",
+  "pt": [
+   "SP Optimizer: botão para adicionar as skills do resultado à uma ao lado e ver o rating dela, com opção de remover"
+  ],
+  "en": [
+   "SP Optimizer: button to add the resulting skills to the Uma on the side and see her rating, with an option to remove them"
+  ]
+ },
+ {
+  "versao": "1.14",
+  "data": "2026-12-30",
+  "pt": [
+   "SP Optimizer com dois modos: por desempenho na corrida ou por rating",
+   "Make a Uma: botão para levar a uma e as skills direto ao SP Optimizer",
+   "Celular: botão com a bandeira do idioma atual ao lado do menu"
+  ],
+  "en": [
+   "SP Optimizer with two modes: by race performance or by rating",
+   "Make a Uma: button to take the Uma and her skills straight to the SP Optimizer",
+   "Mobile: button with the current language flag next to the menu"
+  ]
+ },
+ {
+  "versao": "1.13.3",
+  "data": "2026-12-30",
+  "pt": [
+   "Importar por print: funciona com o jogo em tela cheia no PC, com o painel Career Profile aberto ao lado",
+   "Importar por print: lê também a dica no nível máximo (Hint Lvl Max)"
+  ],
+  "en": [
+   "Screenshot import: works with the game in full screen on PC, with the Career Profile panel open on the side",
+   "Screenshot import: also reads hints at max level (Hint Lvl Max)"
+  ]
+ },
+ {
+  "versao": "1.13.2",
+  "data": "2026-12-30",
+  "pt": [
+   "Celular: menu retrátil, numa linha que acompanha a rolagem",
+   "Tocar em Dream Uma volta para a página inicial",
+   "Celular: no comparador, os valores não aparecem mais por baixo da coluna de nomes ao arrastar"
+  ],
+  "en": [
+   "Mobile: collapsible menu, in a single line that follows the scroll",
+   "Tapping Dream Uma goes back to the home page",
+   "Mobile: in card compare, values no longer show under the names column when scrolling sideways"
+  ]
+ },
+ {
+  "versao": "1.13.1",
+  "data": "2026-12-30",
+  "pt": [
+   "Celular: o topo das janelas não fica mais cortado quando a barra de endereço está visível"
+  ],
+  "en": [
+   "Mobile: the top of windows is no longer cut off while the address bar is visible"
+  ]
+ },
+ {
+  "versao": "1.13",
+  "data": "2026-12-30",
+  "pt": [
+   "Biblioteca: nova aba Corridas, com 320 corridas",
+   "Em cada corrida: em que metros cada requisito e cada skill ativa, e quantos corpos ela rende",
+   "Biblioteca em ordem de lançamento, e a data em cada servidor na janela da uma e do card",
+   "Banners: a imagem não cobre mais o nome ao passar o mouse",
+   "A página inicial abre com as imagens prontas, e as outras telas carregam primeiro o que você está vendo"
+  ],
+  "en": [
+   "Library: new Races tab, with 320 races",
+   "For each race: where each requirement and each skill activates, in meters, and how many lengths it gains",
+   "Library sorted by release, with each server's date in the Uma and card window",
+   "Banners: the picture no longer covers the name on hover",
+   "The home page opens with its pictures ready, and other screens load what you are looking at first"
+  ]
+ },
+ {
+  "versao": "1.12",
+  "data": "2026-12-30",
+  "pt": [
+   "Página inicial com os banners atuais do Global e do Japão",
+   "Botão de versão com este log de alterações",
+   "Botão para reportar erro, ao lado da versão",
+   "Aba Corrida agora se chama Teste de corrida",
+   "Make a Uma: a lista Selecionadas agora se chama Disponíveis",
+   "Novas: Verxina e Win Variation de Ano Novo, cards Katsuragi Ace, Mejiro Bright e Tsurumaru Tsuyoshi, e 19 skills",
+   "Corrigidas skills trocadas em 62 cards (dicas), 17 cards (eventos) e 34 umas",
+   "Simulador com as fórmulas atuais do jogo: 50 skills atualizadas e 282 que antes não rodavam",
+   "Skill única e versão herdada aparecem na janela da uma em inglês",
+   "Aba de adicionar dados fora do site público"
+  ],
+  "en": [
+   "Home page with the current Global and Japan banners",
+   "Version button with this change log",
+   "Report a bug button next to the version",
+   "The Race tab is now called Race Test",
+   "Make a Uma: the Selected list is now called Available",
+   "New: New Year Verxina and Win Variation, support cards Katsuragi Ace, Mejiro Bright and Tsurumaru Tsuyoshi, and 19 skills",
+   "Fixed wrong skills on 62 cards (hints), 17 cards (events) and 34 Umas",
+   "Simulator now uses the game's current formulas: 50 skills updated and 282 that could not run before",
+   "Unique and inherited skills show in the Uma window in English",
+   "Add data tab removed from the public site"
+  ]
+ },
+ {
+  "versao": "1.11",
+  "data": "2026-12-29",
+  "pt": [
+   "Layout compacto e com largura fixa em todas as páginas",
+   "Race e SP Optimizer: rank sobre a foto da uma",
+   "Comparador: 6 espaços fixos, limit break em losangos, só os status que algum card tem"
+  ],
+  "en": [
+   "Compact, fixed-width layout on every page",
+   "Race and SP Optimizer: rank badge on the Uma's picture",
+   "Card compare: 6 fixed slots, limit break diamonds, only stats that a chosen card has"
+  ]
+ },
+ {
+  "versao": "1.10",
+  "data": "2026-12-29",
+  "pt": [
+   "Comparador de support cards",
+   "Janelas de detalhes em duas colunas"
+  ],
+  "en": [
+   "Support card comparison",
+   "Two-column detail windows"
+  ]
+ },
+ {
+  "versao": "1.9",
+  "data": "2026-12-29",
+  "pt": [
+   "Aba Otimização de SP, com importação das skills à venda por print"
+  ],
+  "en": [
+   "SP Optimizer tab, with import of skills on sale from screenshots"
+  ]
+ },
+ {
+  "versao": "1.8",
+  "data": "2026-12-29",
+  "pt": [
+   "Make a Uma avançado: iniciais e finais em abas, skills ao lado"
+  ],
+  "en": [
+   "Advanced Make a Uma: initial and final in tabs, skills on the side"
+  ]
+ },
+ {
+  "versao": "1.7",
+  "data": "2026-12-28",
+  "pt": [
+   "Importar do jogo por prints, no celular e no PC"
+  ],
+  "en": [
+   "Import from the game with screenshots, mobile and PC"
+  ]
+ },
+ {
+  "versao": "1.6",
+  "data": "2026-12-28",
+  "pt": [
+   "Cores mais vivas nas skills e temporada na corrida",
+   "Sparks brancas de corridas G1 nos parentes"
+  ],
+  "en": [
+   "Brighter skill colors and race season",
+   "White sparks from G1 races on parents"
+  ]
+ },
+ {
+  "versao": "1.5",
+  "data": "2026-12-28",
+  "pt": [
+   "Melhor uso do SP: sugere quais skills comprar para a corrida"
+  ],
+  "en": [
+   "Best use of SP: suggests which skills to buy for the race"
+  ]
+ },
+ {
+  "versao": "1.4",
+  "data": "2026-12-28",
+  "pt": [
+   "Avaliação geral (rank) da uma",
+   "Filtros por tipo de corrida, servidor e status"
+  ],
+  "en": [
+   "Overall Uma rating (rank)",
+   "Filters by race type, server and stat"
+  ]
+ },
+ {
+  "versao": "1.3",
+  "data": "2026-12-28",
+  "pt": [
+   "Carregamento mais rápido e tela de abertura",
+   "Adicionar skill manualmente e importar receita em JSON"
+  ],
+  "en": [
+   "Faster loading and splash screen",
+   "Add skills manually and import a build from JSON"
+  ]
+ },
+ {
+  "versao": "1.2",
+  "data": "2026-12-28",
+  "pt": [
+   "Site em inglês e português, com inglês como padrão",
+   "Descrições das skills traduzidas"
+  ],
+  "en": [
+   "Site in English and Portuguese, English by default",
+   "Skill descriptions translated"
+  ]
+ },
+ {
+  "versao": "1.0",
+  "data": "2026-12-28",
+  "pt": [
+   "Primeira versão pública: biblioteca, criação de uma e simulador de corrida"
+  ],
+  "en": [
+   "First public version: library, Uma builder and race simulator"
+  ]
+ }
 ]
