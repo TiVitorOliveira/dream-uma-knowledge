@@ -26,7 +26,7 @@ A licença **não** cobre o que é de terceiros:
 - Avaliação (rank): fórmula, faixas e valor das skills da calculadora da UmaTools, GPL-3.0.
 - Afinidade: GameTora, sem licença declarada.
 - Leitura de prints: tesseract.js, Apache-2.0.
-- Unique Effect condicional dos support cards: `master.mdb` publicado por [SimpleSandman](https://github.com/SimpleSandman/UmaMusumeMetaMasterMDB).
+- Unique Effect condicional dos support cards e ligação entre evento e card: `master.mdb` publicado por [SimpleSandman](https://github.com/SimpleSandman/UmaMusumeMetaMasterMDB).
 - Ganho por treino usado no Deck Maker: tabela da umamusumedb, MIT.
 - Imagens: umamusumedb (MIT vale para o repositório, não para as artes).
 

@@ -6,7 +6,7 @@ if(/^du:/.test(window.name))lang=window.name.slice(3);
 try{saved=JSON.parse(sessionStorage.getItem('dreamUmaState'))}catch(e){}
 const en=lang=='en';
 if(en){
- const R=[[/Energia máxima/g,'Max energy'],[/Energia/g,'Energy'],[/Humor/g,'Mood'],[/Vínculo/g,'Bond'],[/Condição/g,'Condition'],[/Dica/g,'Hint'],[/Todos os status/g,'All stats'],[/Aleatório/g,'Random'],[/Especial/g,'Special'],[/Sequência, parte/g,'Chain, part'],[/% de chance/g,'% chance'],[/cura uma condição negativa/g,'heals a negative status'],[/Sem efeito/g,'No effect']];
+ const R=[[/Energia máxima/g,'Max energy'],[/Energia/g,'Energy'],[/Humor/g,'Mood'],[/Vínculo/g,'Bond'],[/Condição/g,'Condition'],[/Dica/g,'Hint'],[/Todos os status/g,'All stats'],[/Aleatório/g,'Random'],[/Especial/g,'Special'],[/Sequência, parte/g,'Chain, part'],[/% de chance/g,'% chance'],[/cura uma condição negativa/g,'heals a negative status'],[/Sem efeito/g,'No effect'],[/A fonte não detalha este resultado/g,'The source does not detail this result'],[/(part \d+) de (\d+)/g,'$1 of $2']];
  const tr=v=>typeof v=='string'?R.reduce((s,[a,b])=>s.replace(a,b),v):Array.isArray(v)?v.map(tr):v;
  for(const k in D.EV)D.EV[k]=tr(D.EV[k]);D.GEN=tr(D.GEN);
  const TAG={Velocidade:'Speed','Aceleração':'Acceleration','Recuperação':'Recovery',Passiva:'Passive'};
@@ -35,7 +35,7 @@ const items=[
  [L('Leitura de prints','Screenshot reading'),`tesseract.js, Apache-2.0. ${L('Baixado do jsDelivr só ao importar fotos.','Downloaded from jsDelivr only when importing screenshots.')} ${a('https://github.com/naptha/tesseract.js')}`],
  [L('Motor de corrida','Race engine'),`uma-skill-tools, Copyright © 2022 pecan (alpha123), GPL-3.0-or-later. ${L('Modificado para o Dream Uma (skills próprias e Spot Struggle), em 2026.','Modified for Dream Uma (custom skills and Spot Struggle) in 2026.')} ${a('https://github.com/alpha123/uma-skill-tools')}`],
  [L('Cavalas, skills, cards, corridas e avaliação (rank)','Umas, skills, cards, races and rating (rank)'),`UmaTools (daftuyda), GPL-3.0. ${a('https://github.com/daftuyda/UmaTools')}. ${L('Dados originais de','Original data from')} ${a('https://gametora.com/umamusume','GameTora')} ${L('e','and')} ${a('https://gamewith.jp','GameWith')}.`],
- [L('Unique Effect dos cards','Card Unique Effects'),`${a('https://github.com/SimpleSandman/UmaMusumeMetaMasterMDB','SimpleSandman')}. ${L('Dados do jogo, propriedade da Cygames.','Game data, property of Cygames.')}`],
+ [L('Unique Effect dos cards e a qual card cada evento pertence','Card Unique Effects and which card each event belongs to'),`${a('https://github.com/SimpleSandman/UmaMusumeMetaMasterMDB','SimpleSandman')}. ${L('Dados do jogo, propriedade da Cygames.','Game data, property of Cygames.')}`],
  [L('Ganho por treino (Deck Maker)','Training gains (Deck Maker)'),`umamusumedb, MIT. ${a('https://github.com/shiyuzi-ship-it/umamusumedb')}`],
  [L('Afinidade','Affinity'),`${a('https://gametora.com/umamusume/compatibility','GameTora')}. ${L('Dados do jogo, propriedade da Cygames.','Game data, property of Cygames.')}`],
  [L('Imagens e ícones','Images and icons'),`umamusumedb (MIT, © 2025 UmamusumeDB Contributors) ${a('https://github.com/shiyuzi-ship-it/umamusumedb')}. ${L('As artes são da Cygames e vieram do GameTora; a licença MIT não vale para elas.','The artwork belongs to Cygames and came from GameTora; the MIT license does not cover it.')}`],

@@ -40,3 +40,5 @@ const r={lv:u?.[0]||0,on,fixo,add,tx:[...on.length?[on.map(([k,v])=>uqN(k,v)).jo
 const uqOnAt=(c,l)=>+l.slice(2)>=(uqOf(c).lv||0);
 function uqBase(c,k,l){const v=c[9][k]?.[l]||0,u=uqOnAt(c,l)?uqOf(c).fixo[k]||0:0;return!u||!v?v:UQM.includes(k)?Math.round((100+v)/(100+u)*100-100):v-u}
 const uqBox=c=>{const u=uqOf(c);return u.has?`<section class="uqbox"><h4>Unique Effect${u.lv>1?` <small>a partir do Lv ${u.lv}</small>`:''}</h4>${u.miss?'<p>A fonte ainda não descreve este efeito.</p>':u.tx.map(t=>`<p>${esc(t)}</p>`).join('')}</section>`:''};
+/* eventos do card; skills de evento que nenhum deles mostra vêm de eventos que as fontes não trazem */
+function cardEvs(c){const l=D.EV['C'+c[0]]||[],t=JSON.stringify(l),f=[...new Set(c[8])].filter(i=>!t.includes(JSON.stringify(sn(i)).slice(1,-1)+' +'));return(l.length?evs(l)+(l.some(e=>e[2].some(o=>o[1].length>1))?'<p class="hint">"ou" separa resultados possíveis. A fonte não informa a chance de cada um.</p>':''):'<p class="hint">As fontes ainda não trazem os eventos deste card.</p>')+(f.length?`<h4>${l.length?'Skills de outros eventos, sem detalhes na fonte':'Skills que ele dá em eventos'}</h4>${chips(f)}`:'')}
