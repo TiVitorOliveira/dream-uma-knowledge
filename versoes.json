@@ -1,5 +1,15 @@
 [
   {
+    "versao": "1.16.1",
+    "data": "2027-01-01",
+    "pt": [
+      "SP Optimizer: sugestão das 3 melhores únicas para herdar na corrida e no estilo escolhidos"
+    ],
+    "en": [
+      "SP Optimizer: suggests the 3 best uniques to inherit for the chosen race and style"
+    ]
+  },
+  {
     "versao": "1.16",
     "data": "2027-01-01",
     "pt": [
